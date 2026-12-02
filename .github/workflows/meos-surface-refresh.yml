@@ -31,7 +31,9 @@ jobs:
       # any other; with GITHUB_TOKEN its pull_request runs wait for approval, so the action
       # dispatches tools/refresh.conf's CHECKS on the refresh branch (hence `actions: write`).
       - name: Refresh from MobilityDB master
-        uses: MobilityDB/MEOS-API/.github/actions/refresh-binding@master
+        uses: estebanzimanyi/MEOS-API/.github/actions/refresh-binding@ci/refresh-dispatches-checks
         with:
           token: ${{ secrets.MEOS_AUTOBUMP_TOKEN || secrets.GITHUB_TOKEN }}
           title: Regenerate the C# sources from the catalog of MobilityDB master
+          branch: trial/refresh-surface
+          base: trial/refresh-dispatch
