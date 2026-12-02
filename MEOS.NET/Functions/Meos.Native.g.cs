@@ -10105,6 +10105,9 @@ namespace MEOS.NET.Functions
             [LibraryImport(DllPath, EntryPoint = "skiplist_keys_values", StringMarshalling = StringMarshalling.Utf8)]
             internal static partial IntPtr SkiplistKeysValues(IntPtr list, IntPtr values);
 
+            [LibraryImport(DllPath, EntryPoint = "skiplist_copy", StringMarshalling = StringMarshalling.Utf8)]
+            internal static partial IntPtr SkiplistCopy(IntPtr list);
+
             [LibraryImport(DllPath, EntryPoint = "span_bins", StringMarshalling = StringMarshalling.Utf8)]
             internal static partial IntPtr SpanBins(IntPtr s, ulong vsize, ulong vorigin, [MarshalAs(UnmanagedType.U1)] bool border_inc, IntPtr count);
 
