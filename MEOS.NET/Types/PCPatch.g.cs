@@ -195,11 +195,11 @@ namespace MEOS.NET.Types
             return Meos.PcpatchNe(this.Ptr, pa2.Ptr);
         }
 
-        public uint Npoints()
+        public uint NumPoints()
         {
             using var _held = MEOSHold.Of(this);
 
-            return Meos.PcpatchNpoints(this.Ptr);
+            return Meos.PcpatchNumPoints(this.Ptr);
         }
 
         public PCPoint? PointN(int n)

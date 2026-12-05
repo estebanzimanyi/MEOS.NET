@@ -798,6 +798,9 @@ namespace MEOS.NET.Functions
         public static IntPtr DatespanToTstzspan(IntPtr s)
             => SafeExecution<IntPtr>(() => Native.DatespanToTstzspan(s));
 
+        public static IntPtr DatespanWeekdays(IntPtr s, int weekdays)
+            => SafeExecution<IntPtr>(() => Native.DatespanWeekdays(s, weekdays));
+
         public static IntPtr DatespansetToTstzspanset(IntPtr ss)
             => SafeExecution<IntPtr>(() => Native.DatespansetToTstzspanset(ss));
 
@@ -3789,8 +3792,11 @@ namespace MEOS.NET.Functions
         public static int TemporalNumTimestamps(IntPtr temp)
             => SafeExecution<int>(() => Native.TemporalNumTimestamps(temp));
 
-        public static IntPtr TemporalSegmDuration(IntPtr temp, IntPtr duration, bool atleast, bool strict)
-            => SafeExecution<IntPtr>(() => Native.TemporalSegmDuration(temp, duration, atleast, strict));
+        public static IntPtr TemporalSegmentMaxDuration(IntPtr temp, IntPtr duration, bool strict)
+            => SafeExecution<IntPtr>(() => Native.TemporalSegmentMaxDuration(temp, duration, strict));
+
+        public static IntPtr TemporalSegmentMinDuration(IntPtr temp, IntPtr duration, bool strict)
+            => SafeExecution<IntPtr>(() => Native.TemporalSegmentMinDuration(temp, duration, strict));
 
         public static IntPtr[] TemporalSegments(IntPtr temp)
         {
@@ -4162,6 +4168,9 @@ namespace MEOS.NET.Functions
             Marshal.FreeHGlobal(_count_count);
             }
         }
+
+        public static double TemporalOccurrencesRows(double origins, double origins_length, double duration, IntPtr s)
+            => SafeExecution<double>(() => Native.TemporalOccurrencesRows(origins, origins_length, duration, s));
 
         public static IntPtr TemporalRound(IntPtr temp, int maxdd)
             => SafeExecution<IntPtr>(() => Native.TemporalRound(temp, maxdd));
@@ -5735,17 +5744,17 @@ namespace MEOS.NET.Functions
         public static IntPtr TtextTminTransfn(IntPtr state, IntPtr temp)
             => SafeExecution<IntPtr>(() => Native.TtextTminTransfn(state, temp));
 
-        public static IntPtr TemporalSimplifyDp(IntPtr temp, double dist, bool syncdist)
-            => SafeExecution<IntPtr>(() => Native.TemporalSimplifyDp(temp, dist, syncdist));
+        public static IntPtr TemporalDouglasPeuckerSimplify(IntPtr temp, double dist, bool syncdist)
+            => SafeExecution<IntPtr>(() => Native.TemporalDouglasPeuckerSimplify(temp, dist, syncdist));
 
-        public static IntPtr TemporalSimplifyMaxDist(IntPtr temp, double dist, bool syncdist)
-            => SafeExecution<IntPtr>(() => Native.TemporalSimplifyMaxDist(temp, dist, syncdist));
+        public static IntPtr TemporalMaxDistSimplify(IntPtr temp, double dist, bool syncdist)
+            => SafeExecution<IntPtr>(() => Native.TemporalMaxDistSimplify(temp, dist, syncdist));
 
-        public static IntPtr TemporalSimplifyMinDist(IntPtr temp, double dist)
-            => SafeExecution<IntPtr>(() => Native.TemporalSimplifyMinDist(temp, dist));
+        public static IntPtr TemporalMinDistSimplify(IntPtr temp, double dist)
+            => SafeExecution<IntPtr>(() => Native.TemporalMinDistSimplify(temp, dist));
 
-        public static IntPtr TemporalSimplifyMinTdelta(IntPtr temp, IntPtr mint)
-            => SafeExecution<IntPtr>(() => Native.TemporalSimplifyMinTdelta(temp, mint));
+        public static IntPtr TemporalMinTimeDeltaSimplify(IntPtr temp, IntPtr mint)
+            => SafeExecution<IntPtr>(() => Native.TemporalMinTimeDeltaSimplify(temp, mint));
 
         public static IntPtr TemporalTprecision(IntPtr temp, IntPtr duration, long torigin)
             => SafeExecution<IntPtr>(() => Native.TemporalTprecision(temp, duration, torigin));
@@ -5753,15 +5762,15 @@ namespace MEOS.NET.Functions
         public static IntPtr TemporalTsample(IntPtr temp, IntPtr duration, long torigin, int interp)
             => SafeExecution<IntPtr>(() => Native.TemporalTsample(temp, duration, torigin, interp));
 
-        public static double TemporalDyntimewarpDistance(IntPtr temp1, IntPtr temp2, bool spheroid)
-            => SafeExecution<double>(() => Native.TemporalDyntimewarpDistance(temp1, temp2, spheroid));
+        public static double TemporalDynTimeWarpDistance(IntPtr temp1, IntPtr temp2, bool spheroid)
+            => SafeExecution<double>(() => Native.TemporalDynTimeWarpDistance(temp1, temp2, spheroid));
 
-        public static IntPtr[] TemporalDyntimewarpPath(IntPtr temp1, IntPtr temp2, bool spheroid)
+        public static IntPtr[] TemporalDynTimeWarpPath(IntPtr temp1, IntPtr temp2, bool spheroid)
         {
             IntPtr _cnt = Marshal.AllocHGlobal(sizeof(int));
             try
             {
-                IntPtr _p = SafeExecution<IntPtr>(() => Native.TemporalDyntimewarpPath(temp1, temp2, spheroid, _cnt));
+                IntPtr _p = SafeExecution<IntPtr>(() => Native.TemporalDynTimeWarpPath(temp1, temp2, spheroid, _cnt));
                 int _n = Marshal.ReadInt32(_cnt);
                 IntPtr[] _out = new IntPtr[_n];
                 for (int _i = 0; _i < _n; _i++)
@@ -5774,12 +5783,12 @@ namespace MEOS.NET.Functions
         public static double TemporalFrechetDistance(IntPtr temp1, IntPtr temp2, bool spheroid)
             => SafeExecution<double>(() => Native.TemporalFrechetDistance(temp1, temp2, spheroid));
 
-        public static IntPtr[] TemporalFrechetPath(IntPtr temp1, IntPtr temp2, bool spheroid)
+        public static IntPtr[] TemporalFrechetDistancePath(IntPtr temp1, IntPtr temp2, bool spheroid)
         {
             IntPtr _cnt = Marshal.AllocHGlobal(sizeof(int));
             try
             {
-                IntPtr _p = SafeExecution<IntPtr>(() => Native.TemporalFrechetPath(temp1, temp2, spheroid, _cnt));
+                IntPtr _p = SafeExecution<IntPtr>(() => Native.TemporalFrechetDistancePath(temp1, temp2, spheroid, _cnt));
                 int _n = Marshal.ReadInt32(_cnt);
                 IntPtr[] _out = new IntPtr[_n];
                 for (int _i = 0; _i < _n; _i++)
@@ -5798,8 +5807,8 @@ namespace MEOS.NET.Functions
         public static double TemporalLcssDistance(IntPtr temp1, IntPtr temp2, double epsilon, bool spheroid)
             => SafeExecution<double>(() => Native.TemporalLcssDistance(temp1, temp2, epsilon, spheroid));
 
-        public static IntPtr TemporalExtKalmanFilter(IntPtr temp, double gate, double q, double variance, bool to_drop)
-            => SafeExecution<IntPtr>(() => Native.TemporalExtKalmanFilter(temp, gate, q, variance, to_drop));
+        public static IntPtr TemporalExtendedKalmanFilter(IntPtr temp, double gate, double q, double variance, bool to_drop)
+            => SafeExecution<IntPtr>(() => Native.TemporalExtendedKalmanFilter(temp, gate, q, variance, to_drop));
 
         public static IntPtr TemporalReachabilityFilter(IntPtr temp, double maxspeed)
             => SafeExecution<IntPtr>(() => Native.TemporalReachabilityFilter(temp, maxspeed));

@@ -278,8 +278,8 @@ namespace MEOS.NET.Functions
         public static bool GeomAzimuth(IntPtr gs1, IntPtr gs2, IntPtr result)
             => SafeExecution<bool>(() => Native.GeomAzimuth(gs1, gs2, result));
 
-        public static int LineNumpoints(IntPtr gs)
-            => SafeExecution<int>(() => Native.LineNumpoints(gs));
+        public static int LineNumPoints(IntPtr gs)
+            => SafeExecution<int>(() => Native.LineNumPoints(gs));
 
         public static IntPtr LinePointN(IntPtr geom, int n)
             => SafeExecution<IntPtr>(() => Native.LinePointN(geom, n));
@@ -293,8 +293,8 @@ namespace MEOS.NET.Functions
         public static IntPtr GeoRotate(IntPtr gs, double angle, double x0, double y0)
             => SafeExecution<IntPtr>(() => Native.GeoRotate(gs, angle, x0, y0));
 
-        public static IntPtr GeoRotateGeo(IntPtr gs, double angle, IntPtr origin)
-            => SafeExecution<IntPtr>(() => Native.GeoRotateGeo(gs, angle, origin));
+        public static IntPtr GeoRotateOrigin(IntPtr gs, double angle, IntPtr origin)
+            => SafeExecution<IntPtr>(() => Native.GeoRotateOrigin(gs, angle, origin));
 
         public static IntPtr GeoRotateX(IntPtr gs, double angle)
             => SafeExecution<IntPtr>(() => Native.GeoRotateX(gs, angle));
@@ -347,11 +347,11 @@ namespace MEOS.NET.Functions
         public static int GeoNumPoints(IntPtr gs)
             => SafeExecution<int>(() => Native.GeoNumPoints(gs));
 
-        public static int GeoNumGeos(IntPtr gs)
-            => SafeExecution<int>(() => Native.GeoNumGeos(gs));
+        public static int GeoNumGeometries(IntPtr gs)
+            => SafeExecution<int>(() => Native.GeoNumGeometries(gs));
 
-        public static IntPtr GeoGeoN(IntPtr geom, int n)
-            => SafeExecution<IntPtr>(() => Native.GeoGeoN(geom, n));
+        public static IntPtr GeoGeometryN(IntPtr geom, int n)
+            => SafeExecution<IntPtr>(() => Native.GeoGeometryN(geom, n));
 
         public static IntPtr[] GeoPointarr(IntPtr gs)
         {
@@ -1454,8 +1454,8 @@ namespace MEOS.NET.Functions
         public static IntPtr TgeoRotate(IntPtr temp, double angle, double x0, double y0)
             => SafeExecution<IntPtr>(() => Native.TgeoRotate(temp, angle, x0, y0));
 
-        public static IntPtr TgeoRotateGeo(IntPtr temp, double angle, IntPtr origin)
-            => SafeExecution<IntPtr>(() => Native.TgeoRotateGeo(temp, angle, origin));
+        public static IntPtr TgeoRotateOrigin(IntPtr temp, double angle, IntPtr origin)
+            => SafeExecution<IntPtr>(() => Native.TgeoRotateOrigin(temp, angle, origin));
 
         public static IntPtr TgeoRotateX(IntPtr temp, double angle)
             => SafeExecution<IntPtr>(() => Native.TgeoRotateX(temp, angle));

@@ -9,6 +9,9 @@ namespace MEOS.NET.Functions
     /// <summary>The MEOS functions <c>pgsql_compat.h</c> declares.</summary>
     public static partial class Meos
     {
+        public static bool MeosPcPointEnsureFinite(IntPtr pcpt)
+            => SafeExecution<bool>(() => Native.MeosPcPointEnsureFinite(pcpt));
+
         public static IntPtr MeosPcPointSerialize(IntPtr pcpt)
             => SafeExecution<IntPtr>(() => Native.MeosPcPointSerialize(pcpt));
 

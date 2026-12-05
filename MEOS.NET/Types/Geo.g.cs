@@ -259,11 +259,11 @@ namespace MEOS.NET.Types
             return Meos.EverNeGeoTgeo(this.Ptr, temp.Ptr);
         }
 
-        public Geo? GeoN(int n)
+        public Geo? GeometryN(int n)
         {
             using var _held = MEOSHold.Of(this);
 
-            return MEOSFactory.WrapGeo(Meos.GeoGeoN(this.Ptr, n));
+            return MEOSFactory.WrapGeo(Meos.GeoGeometryN(this.Ptr, n));
         }
 
         public Set? Intersection(GeoSet s)
@@ -329,11 +329,11 @@ namespace MEOS.NET.Types
             return MEOSFactory.WrapSet(Meos.MinusGeoSet(this.Ptr, s.Ptr));
         }
 
-        public int NumGeos()
+        public int NumGeometries()
         {
             using var _held = MEOSHold.Of(this);
 
-            return Meos.GeoNumGeos(this.Ptr);
+            return Meos.GeoNumGeometries(this.Ptr);
         }
 
         public int NumPoints()
@@ -378,11 +378,11 @@ namespace MEOS.NET.Types
             return MEOSFactory.WrapGeo(Meos.GeoRotate(this.Ptr, angle, x0, y0));
         }
 
-        public Geo? RotateGeo(double angle, Geo origin)
+        public Geo? RotateOrigin(double angle, Geo origin)
         {
             using var _held = MEOSHold.Of(this, origin);
 
-            return MEOSFactory.WrapGeo(Meos.GeoRotateGeo(this.Ptr, angle, origin.Ptr));
+            return MEOSFactory.WrapGeo(Meos.GeoRotateOrigin(this.Ptr, angle, origin.Ptr));
         }
 
         public Geo? RotateX(double angle)
