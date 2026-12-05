@@ -310,6 +310,13 @@ namespace MEOS.NET.Types
             return MEOSConvert.ToDateOnly(Meos.DatespanUpper(this.Ptr));
         }
 
+        public Set? Weekdays(int weekdays)
+        {
+            using var _held = MEOSHold.Of(this);
+
+            return MEOSFactory.WrapSet(Meos.DatespanWeekdays(this.Ptr, weekdays));
+        }
+
         public static Span? FromDate(DateOnly d)
             => MEOSFactory.WrapSpan(Meos.DateToSpan(MEOSConvert.ToDateADT(d)));
 

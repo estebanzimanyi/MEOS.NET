@@ -329,11 +329,11 @@ namespace MEOS.NET.Types
             return MEOSFactory.WrapTemporal(Meos.TgeoRotate(this.Ptr, angle, x0, y0));
         }
 
-        public Temporal? RotateGeo(double angle, Geo origin)
+        public Temporal? RotateOrigin(double angle, Geo origin)
         {
             using var _held = MEOSHold.Of(this, origin);
 
-            return MEOSFactory.WrapTemporal(Meos.TgeoRotateGeo(this.Ptr, angle, origin.Ptr));
+            return MEOSFactory.WrapTemporal(Meos.TgeoRotateOrigin(this.Ptr, angle, origin.Ptr));
         }
 
         public Temporal? RotateX(double angle)

@@ -2161,6 +2161,9 @@ namespace MEOS.NET.Functions
         public static IntPtr SkiplistKeysValues(IntPtr list, IntPtr values)
             => SafeExecution<IntPtr>(() => Native.SkiplistKeysValues(list, values));
 
+        public static IntPtr SkiplistCopy(IntPtr list)
+            => SafeExecution<IntPtr>(() => Native.SkiplistCopy(list));
+
         public static IntPtr[] SpanBins(IntPtr s, ulong vsize, ulong vorigin, bool border_inc)
         {
             IntPtr _cnt = Marshal.AllocHGlobal(sizeof(int));
