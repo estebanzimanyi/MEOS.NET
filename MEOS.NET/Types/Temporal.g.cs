@@ -14,11 +14,67 @@ namespace MEOS.NET.Types
     {
         internal Temporal(IntPtr ptr, MEOSHandle? owner = null) : base(ptr, owner) { }
 
+        public int AEqual(Temporal temp2)
+        {
+            using var _held = MEOSHold.Of(this, temp2);
+
+            return Meos.AlwaysEqTemporalTemporal(this.Ptr, temp2.Ptr);
+        }
+
+        public int AGreaterEqual(Temporal temp2)
+        {
+            using var _held = MEOSHold.Of(this, temp2);
+
+            return Meos.AlwaysGeTemporalTemporal(this.Ptr, temp2.Ptr);
+        }
+
+        public int AGreaterThan(Temporal temp2)
+        {
+            using var _held = MEOSHold.Of(this, temp2);
+
+            return Meos.AlwaysGtTemporalTemporal(this.Ptr, temp2.Ptr);
+        }
+
+        public int ALessEqual(Temporal temp2)
+        {
+            using var _held = MEOSHold.Of(this, temp2);
+
+            return Meos.AlwaysLeTemporalTemporal(this.Ptr, temp2.Ptr);
+        }
+
+        public int ALessThan(Temporal temp2)
+        {
+            using var _held = MEOSHold.Of(this, temp2);
+
+            return Meos.AlwaysLtTemporalTemporal(this.Ptr, temp2.Ptr);
+        }
+
+        public int ANotEqual(Temporal temp2)
+        {
+            using var _held = MEOSHold.Of(this, temp2);
+
+            return Meos.AlwaysNeTemporalTemporal(this.Ptr, temp2.Ptr);
+        }
+
+        public int AOverlaps(Temporal temp2)
+        {
+            using var _held = MEOSHold.Of(this, temp2);
+
+            return Meos.AlwaysOverlapsTemporalTemporal(this.Ptr, temp2.Ptr);
+        }
+
         public bool Adjacent(TsTzSpan s)
         {
             using var _held = MEOSHold.Of(this, s);
 
             return Meos.AdjacentTemporalTstzspan(this.Ptr, s.Ptr);
+        }
+
+        public bool Adjacent(TsTzSpanSet ss)
+        {
+            using var _held = MEOSHold.Of(this, ss);
+
+            return Meos.AdjacentTemporalTstzspanset(this.Ptr, ss.Ptr);
         }
 
         public bool After(TsTzSpan s)
@@ -28,60 +84,18 @@ namespace MEOS.NET.Types
             return Meos.AfterTemporalTstzspan(this.Ptr, s.Ptr);
         }
 
+        public bool After(TsTzSpanSet ss)
+        {
+            using var _held = MEOSHold.Of(this, ss);
+
+            return Meos.AfterTemporalTstzspanset(this.Ptr, ss.Ptr);
+        }
+
         public Temporal? AfterTimestamptz(DateTime t, bool strict)
         {
             using var _held = MEOSHold.Of(this);
 
             return MEOSFactory.WrapTemporal(Meos.TemporalAfterTimestamptz(this.Ptr, MEOSConvert.ToTimestampTz(t), strict));
-        }
-
-        public int AlwaysEq(Temporal temp2)
-        {
-            using var _held = MEOSHold.Of(this, temp2);
-
-            return Meos.AlwaysEqTemporalTemporal(this.Ptr, temp2.Ptr);
-        }
-
-        public int AlwaysGe(Temporal temp2)
-        {
-            using var _held = MEOSHold.Of(this, temp2);
-
-            return Meos.AlwaysGeTemporalTemporal(this.Ptr, temp2.Ptr);
-        }
-
-        public int AlwaysGt(Temporal temp2)
-        {
-            using var _held = MEOSHold.Of(this, temp2);
-
-            return Meos.AlwaysGtTemporalTemporal(this.Ptr, temp2.Ptr);
-        }
-
-        public int AlwaysLe(Temporal temp2)
-        {
-            using var _held = MEOSHold.Of(this, temp2);
-
-            return Meos.AlwaysLeTemporalTemporal(this.Ptr, temp2.Ptr);
-        }
-
-        public int AlwaysLt(Temporal temp2)
-        {
-            using var _held = MEOSHold.Of(this, temp2);
-
-            return Meos.AlwaysLtTemporalTemporal(this.Ptr, temp2.Ptr);
-        }
-
-        public int AlwaysNe(Temporal temp2)
-        {
-            using var _held = MEOSHold.Of(this, temp2);
-
-            return Meos.AlwaysNeTemporalTemporal(this.Ptr, temp2.Ptr);
-        }
-
-        public int AlwaysOverlaps(Temporal temp2)
-        {
-            using var _held = MEOSHold.Of(this, temp2);
-
-            return Meos.AlwaysOverlapsTemporalTemporal(this.Ptr, temp2.Ptr);
         }
 
         public Temporal? AppendTinstant(Temporal inst, string interp, double maxdist, Interval? maxt, bool expand)
@@ -148,11 +162,11 @@ namespace MEOS.NET.Types
             return Meos.TemporalAsHexwkb(this.Ptr, variant);
         }
 
-        public string AsMFJSON(int option, int flags, int precision, string srs)
+        public string AsMFJSON(int option, int flags, int maxdd, string srs)
         {
             using var _held = MEOSHold.Of(this);
 
-            return Meos.TemporalAsMfjson(this.Ptr, option, flags, precision, srs);
+            return Meos.TemporalAsMfjson(this.Ptr, option, flags, maxdd, srs);
         }
 
         public string AsText(int maxdd)
@@ -253,6 +267,13 @@ namespace MEOS.NET.Types
             return Meos.BeforeTemporalTstzspan(this.Ptr, s.Ptr);
         }
 
+        public bool Before(TsTzSpanSet ss)
+        {
+            using var _held = MEOSHold.Of(this, ss);
+
+            return Meos.BeforeTemporalTstzspanset(this.Ptr, ss.Ptr);
+        }
+
         public Temporal? BeforeTimestamptz(DateTime t, bool strict)
         {
             using var _held = MEOSHold.Of(this);
@@ -274,11 +295,25 @@ namespace MEOS.NET.Types
             return Meos.ContainedTemporalTstzspan(this.Ptr, s.Ptr);
         }
 
+        public bool Contained(TsTzSpanSet ss)
+        {
+            using var _held = MEOSHold.Of(this, ss);
+
+            return Meos.ContainedTemporalTstzspanset(this.Ptr, ss.Ptr);
+        }
+
         public bool Contains(TsTzSpan s)
         {
             using var _held = MEOSHold.Of(this, s);
 
             return Meos.ContainsTemporalTstzspan(this.Ptr, s.Ptr);
+        }
+
+        public bool Contains(TsTzSpanSet ss)
+        {
+            using var _held = MEOSHold.Of(this, ss);
+
+            return Meos.ContainsTemporalTstzspanset(this.Ptr, ss.Ptr);
         }
 
         public Temporal? Copy()
@@ -323,6 +358,13 @@ namespace MEOS.NET.Types
             return MEOSFactory.WrapTemporal(Meos.TemporalDerivative(this.Ptr));
         }
 
+        public Temporal? DouglasPeuckerSimplify(double dist, bool syncdist)
+        {
+            using var _held = MEOSHold.Of(this);
+
+            return MEOSFactory.WrapTemporal(Meos.TemporalDouglasPeuckerSimplify(this.Ptr, dist, syncdist));
+        }
+
         public Interval? Duration(bool boundspan)
         {
             using var _held = MEOSHold.Of(this);
@@ -334,14 +376,63 @@ namespace MEOS.NET.Types
         {
             using var _held = MEOSHold.Of(this, temp2);
 
-            return Meos.TemporalDyntimewarpDistance(this.Ptr, temp2.Ptr, spheroid);
+            return Meos.TemporalDynTimeWarpDistance(this.Ptr, temp2.Ptr, spheroid);
         }
 
         public Match[] DynTimeWarpPath(Temporal temp2, bool spheroid)
         {
             using var _held = MEOSHold.Of(this, temp2);
 
-            return MEOSConvert.ToStructArray<Match>(Meos.TemporalDyntimewarpPath(this.Ptr, temp2.Ptr, spheroid), true);
+            return MEOSConvert.ToStructArray<Match>(Meos.TemporalDynTimeWarpPath(this.Ptr, temp2.Ptr, spheroid), true);
+        }
+
+        public int EEqual(Temporal temp2)
+        {
+            using var _held = MEOSHold.Of(this, temp2);
+
+            return Meos.EverEqTemporalTemporal(this.Ptr, temp2.Ptr);
+        }
+
+        public int EGreaterEqual(Temporal temp2)
+        {
+            using var _held = MEOSHold.Of(this, temp2);
+
+            return Meos.EverGeTemporalTemporal(this.Ptr, temp2.Ptr);
+        }
+
+        public int EGreaterThan(Temporal temp2)
+        {
+            using var _held = MEOSHold.Of(this, temp2);
+
+            return Meos.EverGtTemporalTemporal(this.Ptr, temp2.Ptr);
+        }
+
+        public int ELessEqual(Temporal temp2)
+        {
+            using var _held = MEOSHold.Of(this, temp2);
+
+            return Meos.EverLeTemporalTemporal(this.Ptr, temp2.Ptr);
+        }
+
+        public int ELessThan(Temporal temp2)
+        {
+            using var _held = MEOSHold.Of(this, temp2);
+
+            return Meos.EverLtTemporalTemporal(this.Ptr, temp2.Ptr);
+        }
+
+        public int ENotEqual(Temporal temp2)
+        {
+            using var _held = MEOSHold.Of(this, temp2);
+
+            return Meos.EverNeTemporalTemporal(this.Ptr, temp2.Ptr);
+        }
+
+        public int EOverlaps(Temporal temp2)
+        {
+            using var _held = MEOSHold.Of(this, temp2);
+
+            return Meos.EverOverlapsTemporalTemporal(this.Ptr, temp2.Ptr);
         }
 
         public Temporal? EndInstant()
@@ -372,60 +463,11 @@ namespace MEOS.NET.Types
             return Meos.TemporalEq(this.Ptr, temp2.Ptr);
         }
 
-        public int EverEq(Temporal temp2)
-        {
-            using var _held = MEOSHold.Of(this, temp2);
-
-            return Meos.EverEqTemporalTemporal(this.Ptr, temp2.Ptr);
-        }
-
-        public int EverGe(Temporal temp2)
-        {
-            using var _held = MEOSHold.Of(this, temp2);
-
-            return Meos.EverGeTemporalTemporal(this.Ptr, temp2.Ptr);
-        }
-
-        public int EverGt(Temporal temp2)
-        {
-            using var _held = MEOSHold.Of(this, temp2);
-
-            return Meos.EverGtTemporalTemporal(this.Ptr, temp2.Ptr);
-        }
-
-        public int EverLe(Temporal temp2)
-        {
-            using var _held = MEOSHold.Of(this, temp2);
-
-            return Meos.EverLeTemporalTemporal(this.Ptr, temp2.Ptr);
-        }
-
-        public int EverLt(Temporal temp2)
-        {
-            using var _held = MEOSHold.Of(this, temp2);
-
-            return Meos.EverLtTemporalTemporal(this.Ptr, temp2.Ptr);
-        }
-
-        public int EverNe(Temporal temp2)
-        {
-            using var _held = MEOSHold.Of(this, temp2);
-
-            return Meos.EverNeTemporalTemporal(this.Ptr, temp2.Ptr);
-        }
-
-        public int EverOverlaps(Temporal temp2)
-        {
-            using var _held = MEOSHold.Of(this, temp2);
-
-            return Meos.EverOverlapsTemporalTemporal(this.Ptr, temp2.Ptr);
-        }
-
-        public Temporal? ExtKalmanFilter(double gate, double q, double variance, bool to_drop)
+        public Temporal? ExtendedKalmanFilter(double gate, double q, double variance, bool to_drop)
         {
             using var _held = MEOSHold.Of(this);
 
-            return MEOSFactory.WrapTemporal(Meos.TemporalExtKalmanFilter(this.Ptr, gate, q, variance, to_drop));
+            return MEOSFactory.WrapTemporal(Meos.TemporalExtendedKalmanFilter(this.Ptr, gate, q, variance, to_drop));
         }
 
         public double FrechetDistance(Temporal temp2, bool spheroid)
@@ -435,11 +477,11 @@ namespace MEOS.NET.Types
             return Meos.TemporalFrechetDistance(this.Ptr, temp2.Ptr, spheroid);
         }
 
-        public Match[] FrechetPath(Temporal temp2, bool spheroid)
+        public Match[] FrechetDistancePath(Temporal temp2, bool spheroid)
         {
             using var _held = MEOSHold.Of(this, temp2);
 
-            return MEOSConvert.ToStructArray<Match>(Meos.TemporalFrechetPath(this.Ptr, temp2.Ptr, spheroid), true);
+            return MEOSConvert.ToStructArray<Match>(Meos.TemporalFrechetDistancePath(this.Ptr, temp2.Ptr, spheroid), true);
         }
 
         public bool Ge(Temporal temp2)
@@ -533,6 +575,13 @@ namespace MEOS.NET.Types
             return Meos.TemporalLt(this.Ptr, temp2.Ptr);
         }
 
+        public Temporal? MaxDistSimplify(double dist, bool syncdist)
+        {
+            using var _held = MEOSHold.Of(this);
+
+            return MEOSFactory.WrapTemporal(Meos.TemporalMaxDistSimplify(this.Ptr, dist, syncdist));
+        }
+
         public Temporal? MaxInstant()
         {
             using var _held = MEOSHold.Of(this);
@@ -575,11 +624,34 @@ namespace MEOS.NET.Types
             return MEOSFactory.WrapSpanBlock(Meos.TemporalMergeQuerySpans(this.Ptr, query.Ptr));
         }
 
+        public Temporal? MinDistSimplify(double dist)
+        {
+            using var _held = MEOSHold.Of(this);
+
+            return MEOSFactory.WrapTemporal(Meos.TemporalMinDistSimplify(this.Ptr, dist));
+        }
+
         public Temporal? MinInstant()
         {
             using var _held = MEOSHold.Of(this);
 
             return MEOSFactory.WrapTemporal(Meos.TemporalMinInstant(this.Ptr));
+        }
+
+        public Temporal? MinTimeDeltaSimplify(Interval mint)
+        {
+            using var _held = MEOSHold.Of(this);
+
+            IntPtr _mint = Marshal.AllocHGlobal(Marshal.SizeOf<Interval>());
+            try
+            {
+                Marshal.StructureToPtr(mint, _mint, false);
+                return MEOSFactory.WrapTemporal(Meos.TemporalMinTimeDeltaSimplify(this.Ptr, _mint));
+            }
+            finally
+            {
+                Marshal.FreeHGlobal(_mint);
+            }
         }
 
         public Temporal? MinusMax()
@@ -689,6 +761,13 @@ namespace MEOS.NET.Types
             return Meos.OverafterTemporalTstzspan(this.Ptr, s.Ptr);
         }
 
+        public bool Overafter(TsTzSpanSet ss)
+        {
+            using var _held = MEOSHold.Of(this, ss);
+
+            return Meos.OverafterTemporalTstzspanset(this.Ptr, ss.Ptr);
+        }
+
         public bool Overbefore(TsTzSpan s)
         {
             using var _held = MEOSHold.Of(this, s);
@@ -696,11 +775,25 @@ namespace MEOS.NET.Types
             return Meos.OverbeforeTemporalTstzspan(this.Ptr, s.Ptr);
         }
 
+        public bool Overbefore(TsTzSpanSet ss)
+        {
+            using var _held = MEOSHold.Of(this, ss);
+
+            return Meos.OverbeforeTemporalTstzspanset(this.Ptr, ss.Ptr);
+        }
+
         public bool Overlaps(TsTzSpan s)
         {
             using var _held = MEOSHold.Of(this, s);
 
             return Meos.OverlapsTemporalTstzspan(this.Ptr, s.Ptr);
+        }
+
+        public bool Overlaps(TsTzSpanSet ss)
+        {
+            using var _held = MEOSHold.Of(this, ss);
+
+            return Meos.OverlapsTemporalTstzspanset(this.Ptr, ss.Ptr);
         }
 
         public Temporal? ReachabilityFilter(double maxspeed)
@@ -724,6 +817,13 @@ namespace MEOS.NET.Types
             return Meos.SameTemporalTstzspan(this.Ptr, s.Ptr);
         }
 
+        public bool Same(TsTzSpanSet ss)
+        {
+            using var _held = MEOSHold.Of(this, ss);
+
+            return Meos.SameTemporalTstzspanset(this.Ptr, ss.Ptr);
+        }
+
         public Temporal? ScaleTime(Interval duration)
         {
             using var _held = MEOSHold.Of(this);
@@ -740,7 +840,7 @@ namespace MEOS.NET.Types
             }
         }
 
-        public Temporal? SegmDuration(Interval duration, bool atleast, bool strict)
+        public Temporal? SegmentMaxDuration(Interval duration, bool strict)
         {
             using var _held = MEOSHold.Of(this);
 
@@ -748,7 +848,23 @@ namespace MEOS.NET.Types
             try
             {
                 Marshal.StructureToPtr(duration, _duration, false);
-                return MEOSFactory.WrapTemporal(Meos.TemporalSegmDuration(this.Ptr, _duration, atleast, strict));
+                return MEOSFactory.WrapTemporal(Meos.TemporalSegmentMaxDuration(this.Ptr, _duration, strict));
+            }
+            finally
+            {
+                Marshal.FreeHGlobal(_duration);
+            }
+        }
+
+        public Temporal? SegmentMinDuration(Interval duration, bool strict)
+        {
+            using var _held = MEOSHold.Of(this);
+
+            IntPtr _duration = Marshal.AllocHGlobal(Marshal.SizeOf<Interval>());
+            try
+            {
+                Marshal.StructureToPtr(duration, _duration, false);
+                return MEOSFactory.WrapTemporal(Meos.TemporalSegmentMinDuration(this.Ptr, _duration, strict));
             }
             finally
             {
@@ -816,43 +932,6 @@ namespace MEOS.NET.Types
             finally
             {
                 Marshal.FreeHGlobal(_shift);
-            }
-        }
-
-        public Temporal? SimplifyDp(double dist, bool syncdist)
-        {
-            using var _held = MEOSHold.Of(this);
-
-            return MEOSFactory.WrapTemporal(Meos.TemporalSimplifyDp(this.Ptr, dist, syncdist));
-        }
-
-        public Temporal? SimplifyMaxDist(double dist, bool syncdist)
-        {
-            using var _held = MEOSHold.Of(this);
-
-            return MEOSFactory.WrapTemporal(Meos.TemporalSimplifyMaxDist(this.Ptr, dist, syncdist));
-        }
-
-        public Temporal? SimplifyMinDist(double dist)
-        {
-            using var _held = MEOSHold.Of(this);
-
-            return MEOSFactory.WrapTemporal(Meos.TemporalSimplifyMinDist(this.Ptr, dist));
-        }
-
-        public Temporal? SimplifyMinTdelta(Interval mint)
-        {
-            using var _held = MEOSHold.Of(this);
-
-            IntPtr _mint = Marshal.AllocHGlobal(Marshal.SizeOf<Interval>());
-            try
-            {
-                Marshal.StructureToPtr(mint, _mint, false);
-                return MEOSFactory.WrapTemporal(Meos.TemporalSimplifyMinTdelta(this.Ptr, _mint));
-            }
-            finally
-            {
-                Marshal.FreeHGlobal(_mint);
             }
         }
 
@@ -951,25 +1030,46 @@ namespace MEOS.NET.Types
             return Meos.TemporalSubtype(this.Ptr);
         }
 
-        public Temporal? Teq(Temporal temp2)
+        public Temporal? TEqual(Temporal temp2)
         {
             using var _held = MEOSHold.Of(this, temp2);
 
             return MEOSFactory.WrapTemporal(Meos.TeqTemporalTemporal(this.Ptr, temp2.Ptr));
         }
 
-        public Temporal? Tge(Temporal temp2)
+        public Temporal? TGreaterEqual(Temporal temp2)
         {
             using var _held = MEOSHold.Of(this, temp2);
 
             return MEOSFactory.WrapTemporal(Meos.TgeTemporalTemporal(this.Ptr, temp2.Ptr));
         }
 
-        public Temporal? Tgt(Temporal temp2)
+        public Temporal? TGreaterThan(Temporal temp2)
         {
             using var _held = MEOSHold.Of(this, temp2);
 
             return MEOSFactory.WrapTemporal(Meos.TgtTemporalTemporal(this.Ptr, temp2.Ptr));
+        }
+
+        public Temporal? TLessEqual(Temporal temp2)
+        {
+            using var _held = MEOSHold.Of(this, temp2);
+
+            return MEOSFactory.WrapTemporal(Meos.TleTemporalTemporal(this.Ptr, temp2.Ptr));
+        }
+
+        public Temporal? TLessThan(Temporal temp2)
+        {
+            using var _held = MEOSHold.Of(this, temp2);
+
+            return MEOSFactory.WrapTemporal(Meos.TltTemporalTemporal(this.Ptr, temp2.Ptr));
+        }
+
+        public Temporal? TNotEqual(Temporal temp2)
+        {
+            using var _held = MEOSHold.Of(this, temp2);
+
+            return MEOSFactory.WrapTemporal(Meos.TneTemporalTemporal(this.Ptr, temp2.Ptr));
         }
 
         public SpanSet? Time()
@@ -1038,27 +1138,6 @@ namespace MEOS.NET.Types
             {
                 Marshal.FreeHGlobal(_result);
             }
-        }
-
-        public Temporal? Tle(Temporal temp2)
-        {
-            using var _held = MEOSHold.Of(this, temp2);
-
-            return MEOSFactory.WrapTemporal(Meos.TleTemporalTemporal(this.Ptr, temp2.Ptr));
-        }
-
-        public Temporal? Tlt(Temporal temp2)
-        {
-            using var _held = MEOSHold.Of(this, temp2);
-
-            return MEOSFactory.WrapTemporal(Meos.TltTemporalTemporal(this.Ptr, temp2.Ptr));
-        }
-
-        public Temporal? Tne(Temporal temp2)
-        {
-            using var _held = MEOSHold.Of(this, temp2);
-
-            return MEOSFactory.WrapTemporal(Meos.TneTemporalTemporal(this.Ptr, temp2.Ptr));
         }
 
         public SkipList? ToTaggstate()
@@ -1163,6 +1242,13 @@ namespace MEOS.NET.Types
             {
                 _temparr.Free();
             }
+        }
+
+        public static double OccurrencesRows(double origins, double origins_length, double duration, Span s)
+        {
+            using var _held = MEOSHold.Of(s);
+
+            return Meos.TemporalOccurrencesRows(origins, origins_length, duration, s.Ptr);
         }
 
     }

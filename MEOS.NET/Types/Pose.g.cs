@@ -18,14 +18,14 @@ namespace MEOS.NET.Types
         public override string ToString()
             => this.AsText(15);
 
-        public int AlwaysEq(TPose temp)
+        public int AEqual(TPose temp)
         {
             using var _held = MEOSHold.Of(this, temp);
 
             return Meos.AlwaysEqPoseTpose(this.Ptr, temp.Ptr);
         }
 
-        public int AlwaysNe(TPose temp)
+        public int ANotEqual(TPose temp)
         {
             using var _held = MEOSHold.Of(this, temp);
 
@@ -113,11 +113,11 @@ namespace MEOS.NET.Types
             return Meos.PoseAsEwkt(this.Ptr, maxdd);
         }
 
-        public string AsGeoPose(int conformance, int precision)
+        public string AsGeoPose(int conformance, int maxdd)
         {
             using var _held = MEOSHold.Of(this);
 
-            return Meos.PoseAsGeopose(this.Ptr, conformance, precision);
+            return Meos.PoseAsGeopose(this.Ptr, conformance, maxdd);
         }
 
         public string AsHexEWKB(byte variant)
@@ -211,25 +211,25 @@ namespace MEOS.NET.Types
             return Meos.DistancePoseGeo(this.Ptr, gs.Ptr);
         }
 
-        public bool Eq(Pose pose2)
-        {
-            using var _held = MEOSHold.Of(this, pose2);
-
-            return Meos.PoseEq(this.Ptr, pose2.Ptr);
-        }
-
-        public int EverEq(TPose temp)
+        public int EEqual(TPose temp)
         {
             using var _held = MEOSHold.Of(this, temp);
 
             return Meos.EverEqPoseTpose(this.Ptr, temp.Ptr);
         }
 
-        public int EverNe(TPose temp)
+        public int ENotEqual(TPose temp)
         {
             using var _held = MEOSHold.Of(this, temp);
 
             return Meos.EverNePoseTpose(this.Ptr, temp.Ptr);
+        }
+
+        public bool Eq(Pose pose2)
+        {
+            using var _held = MEOSHold.Of(this, pose2);
+
+            return Meos.PoseEq(this.Ptr, pose2.Ptr);
         }
 
         public bool Ge(Pose pose2)
@@ -358,21 +358,14 @@ namespace MEOS.NET.Types
             return MEOSFactory.WrapPose(Meos.PoseSetSrid(this.Ptr, srid));
         }
 
-        public Temporal? Teq(TPose temp)
+        public Temporal? TEqual(TPose temp)
         {
             using var _held = MEOSHold.Of(this, temp);
 
             return MEOSFactory.WrapTemporal(Meos.TeqPoseTpose(this.Ptr, temp.Ptr));
         }
 
-        public STBox? TimestamptzToStbox(DateTime t)
-        {
-            using var _held = MEOSHold.Of(this);
-
-            return MEOSFactory.WrapSTBox(Meos.PoseTimestamptzToStbox(this.Ptr, MEOSConvert.ToTimestampTz(t)));
-        }
-
-        public Temporal? Tne(TPose temp)
+        public Temporal? TNotEqual(TPose temp)
         {
             using var _held = MEOSHold.Of(this, temp);
 
@@ -426,13 +419,6 @@ namespace MEOS.NET.Types
             using var _held = MEOSHold.Of(this);
 
             return MEOSFactory.WrapPose(Meos.PoseTransformPipeline(this.Ptr, pipelinestr, srid, is_forward));
-        }
-
-        public STBox? TstzspanToStbox(Span s)
-        {
-            using var _held = MEOSHold.Of(this, s);
-
-            return MEOSFactory.WrapSTBox(Meos.PoseTstzspanToStbox(this.Ptr, s.Ptr));
         }
 
         public Set? Union(PoseSet s)

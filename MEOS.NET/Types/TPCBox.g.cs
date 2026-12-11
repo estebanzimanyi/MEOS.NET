@@ -18,6 +18,20 @@ namespace MEOS.NET.Types
         public override string ToString()
             => this.AsText(15);
 
+        public int AOverlaps(TPCPoint temp)
+        {
+            using var _held = MEOSHold.Of(this, temp);
+
+            return Meos.AlwaysOverlapsTpcboxTpcpoint(this.Ptr, temp.Ptr);
+        }
+
+        public int AOverlaps(TPCPatch temp)
+        {
+            using var _held = MEOSHold.Of(this, temp);
+
+            return Meos.AlwaysOverlapsTpcboxTpcpatch(this.Ptr, temp.Ptr);
+        }
+
         public bool Above(TPCBox box2)
         {
             using var _held = MEOSHold.Of(this, box2);
@@ -100,20 +114,6 @@ namespace MEOS.NET.Types
             using var _held = MEOSHold.Of(this, temp);
 
             return Meos.AfterTpcboxTpointcloud(this.Ptr, temp.Ptr);
-        }
-
-        public int AlwaysOverlaps(TPCPoint temp)
-        {
-            using var _held = MEOSHold.Of(this, temp);
-
-            return Meos.AlwaysOverlapsTpcboxTpcpoint(this.Ptr, temp.Ptr);
-        }
-
-        public int AlwaysOverlaps(TPCPatch temp)
-        {
-            using var _held = MEOSHold.Of(this, temp);
-
-            return Meos.AlwaysOverlapsTpcboxTpcpatch(this.Ptr, temp.Ptr);
         }
 
         public byte[]? AsBinary(byte variant)
@@ -358,25 +358,25 @@ namespace MEOS.NET.Types
             return MEOSFactory.WrapTPCBox(Meos.TpcboxCopy(this.Ptr));
         }
 
-        public bool Eq(TPCBox box2)
-        {
-            using var _held = MEOSHold.Of(this, box2);
-
-            return Meos.TpcboxEq(this.Ptr, box2.Ptr);
-        }
-
-        public int EverOverlaps(TPCPoint temp)
+        public int EOverlaps(TPCPoint temp)
         {
             using var _held = MEOSHold.Of(this, temp);
 
             return Meos.EverOverlapsTpcboxTpcpoint(this.Ptr, temp.Ptr);
         }
 
-        public int EverOverlaps(TPCPatch temp)
+        public int EOverlaps(TPCPatch temp)
         {
             using var _held = MEOSHold.Of(this, temp);
 
             return Meos.EverOverlapsTpcboxTpcpatch(this.Ptr, temp.Ptr);
+        }
+
+        public bool Eq(TPCBox box2)
+        {
+            using var _held = MEOSHold.Of(this, box2);
+
+            return Meos.TpcboxEq(this.Ptr, box2.Ptr);
         }
 
         public bool Front(TPCBox box2)

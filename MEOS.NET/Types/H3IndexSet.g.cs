@@ -18,7 +18,7 @@ namespace MEOS.NET.Types
         public override string ToString()
             => this.AsText(15);
 
-        public int AlwaysEq(TH3Index th3idx)
+        public int AEqual(TH3Index th3idx)
         {
             using var _held = MEOSHold.Of(this, th3idx);
 
@@ -53,18 +53,18 @@ namespace MEOS.NET.Types
             return MEOSFactory.WrapSet(Meos.H3indexsetCoverCells(this.Ptr, resolution));
         }
 
+        public int EEqual(TH3Index th3idx)
+        {
+            using var _held = MEOSHold.Of(this, th3idx);
+
+            return Meos.EverEqH3indexsetTh3index(this.Ptr, th3idx.Ptr);
+        }
+
         public H3Index EndValue()
         {
             using var _held = MEOSHold.Of(this);
 
             return new H3Index(Meos.H3indexsetEndValue(this.Ptr));
-        }
-
-        public int EverEq(TH3Index th3idx)
-        {
-            using var _held = MEOSHold.Of(this, th3idx);
-
-            return Meos.EverEqH3indexsetTh3index(this.Ptr, th3idx.Ptr);
         }
 
         public Set? GridDisk(int k)

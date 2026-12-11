@@ -46,6 +46,20 @@ namespace MEOS.NET.Types
             return Meos.DistanceIntsetIntset(this.Ptr, s2.Ptr);
         }
 
+        public int Distance(IntSpan s)
+        {
+            using var _held = MEOSHold.Of(this, s);
+
+            return Meos.DistanceIntsetIntspan(this.Ptr, s.Ptr);
+        }
+
+        public int Distance(IntSpanSet ss)
+        {
+            using var _held = MEOSHold.Of(this, ss);
+
+            return Meos.DistanceIntsetIntspanset(this.Ptr, ss.Ptr);
+        }
+
         public int Distance(int i)
         {
             using var _held = MEOSHold.Of(this);
@@ -74,6 +88,20 @@ namespace MEOS.NET.Types
             return MEOSFactory.WrapSet(Meos.IntersectionSetSet(this.Ptr, s2.Ptr));
         }
 
+        public SpanSet? Intersection(IntSpan s)
+        {
+            using var _held = MEOSHold.Of(this, s);
+
+            return MEOSFactory.WrapSpanSet(Meos.IntersectionSetSpan(this.Ptr, s.Ptr));
+        }
+
+        public SpanSet? Intersection(IntSpanSet ss)
+        {
+            using var _held = MEOSHold.Of(this, ss);
+
+            return MEOSFactory.WrapSpanSet(Meos.IntersectionSetSpanset(this.Ptr, ss.Ptr));
+        }
+
         public bool Left(int i)
         {
             using var _held = MEOSHold.Of(this);
@@ -100,6 +128,20 @@ namespace MEOS.NET.Types
             using var _held = MEOSHold.Of(this, s2);
 
             return MEOSFactory.WrapSet(Meos.MinusSetSet(this.Ptr, s2.Ptr));
+        }
+
+        public SpanSet? Minus(IntSpan s)
+        {
+            using var _held = MEOSHold.Of(this, s);
+
+            return MEOSFactory.WrapSpanSet(Meos.MinusSetSpan(this.Ptr, s.Ptr));
+        }
+
+        public SpanSet? Minus(IntSpanSet ss)
+        {
+            using var _held = MEOSHold.Of(this, ss);
+
+            return MEOSFactory.WrapSpanSet(Meos.MinusSetSpanset(this.Ptr, ss.Ptr));
         }
 
         public bool Overlaps(IntSet s2)
@@ -198,6 +240,20 @@ namespace MEOS.NET.Types
             using var _held = MEOSHold.Of(this, s2);
 
             return MEOSFactory.WrapSet(Meos.UnionSetSet(this.Ptr, s2.Ptr));
+        }
+
+        public SpanSet? Union(IntSpan s)
+        {
+            using var _held = MEOSHold.Of(this, s);
+
+            return MEOSFactory.WrapSpanSet(Meos.UnionSetSpan(this.Ptr, s.Ptr));
+        }
+
+        public SpanSet? Union(IntSpanSet ss)
+        {
+            using var _held = MEOSHold.Of(this, ss);
+
+            return MEOSFactory.WrapSpanSet(Meos.UnionSetSpanset(this.Ptr, ss.Ptr));
         }
 
         public int? ValueN(int n)

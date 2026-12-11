@@ -120,18 +120,18 @@ namespace MEOS.NET.Functions
         public static uint S2cellGetFace(ulong cell)
             => SafeExecution<uint>(() => Native.S2cellGetFace(cell));
 
-        public static ulong S2cellCellToParent(ulong cell, uint level)
-            => SafeExecution<ulong>(() => Native.S2cellCellToParent(cell, level));
+        public static ulong S2cellCellToParent(ulong cell, uint resolution)
+            => SafeExecution<ulong>(() => Native.S2cellCellToParent(cell, resolution));
 
-        public static ulong S2cellCellToChild(ulong cell, uint level, uint position)
-            => SafeExecution<ulong>(() => Native.S2cellCellToChild(cell, level, position));
+        public static ulong S2cellCellToChild(ulong cell, uint resolution, uint position)
+            => SafeExecution<ulong>(() => Native.S2cellCellToChild(cell, resolution, position));
 
-        public static ulong[] S2cellCellToChildren(ulong cell, uint level)
+        public static ulong[] S2cellCellToChildren(ulong cell, uint resolution)
         {
             IntPtr _cnt = Marshal.AllocHGlobal(sizeof(int));
             try
             {
-                IntPtr _p = SafeExecution<IntPtr>(() => Native.S2cellCellToChildren(cell, level, _cnt));
+                IntPtr _p = SafeExecution<IntPtr>(() => Native.S2cellCellToChildren(cell, resolution, _cnt));
                 int _n = Marshal.ReadInt32(_cnt);
                 ulong[] _out = new ulong[_n];
                 for (int _i = 0; _i < _n; _i++)
@@ -168,8 +168,8 @@ namespace MEOS.NET.Functions
             finally { Marshal.FreeHGlobal(_cnt); }
         }
 
-        public static ulong S2cellPointToCell(double longitude, double latitude, uint level)
-            => SafeExecution<ulong>(() => Native.S2cellPointToCell(longitude, latitude, level));
+        public static ulong S2cellPointToCell(double longitude, double latitude, uint resolution)
+            => SafeExecution<ulong>(() => Native.S2cellPointToCell(longitude, latitude, resolution));
 
         public static double S2cellCellArea(ulong cell)
             => SafeExecution<double>(() => Native.S2cellCellArea(cell));
@@ -177,11 +177,11 @@ namespace MEOS.NET.Functions
         public static double S2cellEdgeLength(ulong cell, uint edge)
             => SafeExecution<double>(() => Native.S2cellEdgeLength(cell, edge));
 
-        public static ulong GeoToS2cellCell(IntPtr point, int level)
-            => SafeExecution<ulong>(() => Native.GeoToS2cellCell(point, level));
+        public static ulong GeoToS2cellCell(IntPtr point, int resolution)
+            => SafeExecution<ulong>(() => Native.GeoToS2cellCell(point, resolution));
 
-        public static IntPtr GeoToS2cellSet(IntPtr gs, int level)
-            => SafeExecution<IntPtr>(() => Native.GeoToS2cellSet(gs, level));
+        public static IntPtr GeoToS2cellSet(IntPtr gs, int resolution)
+            => SafeExecution<IntPtr>(() => Native.GeoToS2cellSet(gs, resolution));
 
         public static IntPtr S2cellCellToGeogpoint(ulong cell)
             => SafeExecution<IntPtr>(() => Native.S2cellCellToGeogpoint(cell));
@@ -213,8 +213,8 @@ namespace MEOS.NET.Functions
         public static IntPtr S2cellEdgeNeighborsSet(ulong cell)
             => SafeExecution<IntPtr>(() => Native.S2cellEdgeNeighborsSet(cell));
 
-        public static IntPtr S2cellCellToChildrenSet(ulong cell, int children_level)
-            => SafeExecution<IntPtr>(() => Native.S2cellCellToChildrenSet(cell, children_level));
+        public static IntPtr S2cellCellToChildrenSet(ulong cell, int resolution)
+            => SafeExecution<IntPtr>(() => Native.S2cellCellToChildrenSet(cell, resolution));
 
         public static IntPtr S2cellsetCompactCells(IntPtr cells)
             => SafeExecution<IntPtr>(() => Native.S2cellsetCompactCells(cells));
@@ -387,19 +387,19 @@ namespace MEOS.NET.Functions
         public static IntPtr Ts2cellToTgeompoint(IntPtr temp)
             => SafeExecution<IntPtr>(() => Native.Ts2cellToTgeompoint(temp));
 
-        public static IntPtr TgeogpointToTs2cell(IntPtr temp, int level, bool border_inc)
-            => SafeExecution<IntPtr>(() => Native.TgeogpointToTs2cell(temp, level, border_inc));
+        public static IntPtr TgeogpointToTs2cell(IntPtr temp, int resolution, bool border_inc)
+            => SafeExecution<IntPtr>(() => Native.TgeogpointToTs2cell(temp, resolution, border_inc));
 
-        public static IntPtr TgeompointToTs2cell(IntPtr temp, int level, bool border_inc)
-            => SafeExecution<IntPtr>(() => Native.TgeompointToTs2cell(temp, level, border_inc));
+        public static IntPtr TgeompointToTs2cell(IntPtr temp, int resolution, bool border_inc)
+            => SafeExecution<IntPtr>(() => Native.TgeompointToTs2cell(temp, resolution, border_inc));
 
-        public static (IntPtr[], ulong[]) TgeogpointS2cellSplit(IntPtr temp, int level, bool border_inc)
+        public static (IntPtr[], ulong[]) TgeogpointS2cellSplit(IntPtr temp, int resolution, bool border_inc)
         {
             IntPtr _out_cells = Marshal.AllocHGlobal(IntPtr.Size);
             IntPtr _count_count = Marshal.AllocHGlobal(sizeof(int));
             try
             {
-                IntPtr _resultPtr = SafeExecution<IntPtr>(() => Native.TgeogpointS2cellSplit(temp, level, border_inc, _out_cells, _count_count));
+                IntPtr _resultPtr = SafeExecution<IntPtr>(() => Native.TgeogpointS2cellSplit(temp, resolution, border_inc, _out_cells, _count_count));
                 int _n = Marshal.ReadInt32(_count_count);
                 IntPtr[] _resultArr = new IntPtr[_n];
                 for (int _i = 0; _i < _n; _i++)
@@ -417,13 +417,13 @@ namespace MEOS.NET.Functions
             }
         }
 
-        public static (IntPtr[], ulong[]) TgeompointS2cellSplit(IntPtr temp, int level, bool border_inc)
+        public static (IntPtr[], ulong[]) TgeompointS2cellSplit(IntPtr temp, int resolution, bool border_inc)
         {
             IntPtr _out_cells = Marshal.AllocHGlobal(IntPtr.Size);
             IntPtr _count_count = Marshal.AllocHGlobal(sizeof(int));
             try
             {
-                IntPtr _resultPtr = SafeExecution<IntPtr>(() => Native.TgeompointS2cellSplit(temp, level, border_inc, _out_cells, _count_count));
+                IntPtr _resultPtr = SafeExecution<IntPtr>(() => Native.TgeompointS2cellSplit(temp, resolution, border_inc, _out_cells, _count_count));
                 int _n = Marshal.ReadInt32(_count_count);
                 IntPtr[] _resultArr = new IntPtr[_n];
                 for (int _i = 0; _i < _n; _i++)

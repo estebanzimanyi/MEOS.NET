@@ -10,12 +10,12 @@ namespace MEOS.NET.Types
 {
     /// <summary>The dimension schema a point cloud value is read through. Every pcpoint and pcpatch accessor takes one, and the process-global cache answers it for a pcid. MEOS registers it in no enum, so it names no temptype.</summary>
     [System.CodeDom.Compiler.GeneratedCode("MEOS.NET.ObjectGen", "0.1.0")]
-    public class Pcschema : Value
+    public class PCSchema : Value
     {
         /// <summary>The value at <paramref name="ptr"/>, owned by
         /// <paramref name="owner"/>, or by an owner that releases nothing
         /// where none is given: the catalog states no release of it.</summary>
-        internal Pcschema(IntPtr ptr, MEOSHandle? owner = null)
+        internal PCSchema(IntPtr ptr, MEOSHandle? owner = null)
             : base(ptr, owner ?? MEOSHandle.Unreleased(ptr)) { }
 
         public static void Clear()
@@ -24,14 +24,14 @@ namespace MEOS.NET.Types
         public static string? Compression(uint pcid)
             => Meos.MeosPcSchemaCompression(pcid);
 
-        public static Pcschema? FromDims(uint pcid, int srid, string compression, PCDimensionSpec[] dims)
+        public static PCSchema? FromDims(uint pcid, int srid, string compression, PCDimensionSpec[] dims)
         {
             var _dimsStrings = new List<IntPtr>();
             IntPtr _dims = PCDimensionSpec.ToBlock(dims, _dimsStrings);
 
             try
             {
-                return MEOSFactory.WrapPcschema(Meos.MeosPcSchemaFromDims(pcid, srid, compression, _dims, dims.Length));
+                return MEOSFactory.WrapPCSchema(Meos.MeosPcSchemaFromDims(pcid, srid, compression, _dims, dims.Length));
             }
             finally
             {
@@ -43,13 +43,13 @@ namespace MEOS.NET.Types
             }
         }
 
-        public static Pcschema? Get(uint pcid)
-            => MEOSFactory.WrapPcschema(Meos.MeosPcSchema(pcid));
+        public static PCSchema? Get(uint pcid)
+            => MEOSFactory.WrapPCSchema(Meos.MeosPcSchema(pcid));
 
         public static int NDims(uint pcid)
             => Meos.MeosPcSchemaNdims(pcid);
 
-        public static void Register(uint pcid, Pcschema schema)
+        public static void Register(uint pcid, PCSchema schema)
         {
             using var _held = MEOSHold.Of(schema);
 
@@ -75,7 +75,7 @@ namespace MEOS.NET.Types
             }
         }
 
-        public static void RegisterXml(uint pcid, Pcschema schema, string xml_text)
+        public static void RegisterXml(uint pcid, PCSchema schema, string xml_text)
         {
             using var _held = MEOSHold.Of(schema);
 
