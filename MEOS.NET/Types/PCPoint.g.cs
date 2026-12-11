@@ -18,14 +18,14 @@ namespace MEOS.NET.Types
         public override string ToString()
             => this.AsText(15);
 
-        public int AlwaysEq(TPCPoint temp)
+        public int AEqual(TPCPoint temp)
         {
             using var _held = MEOSHold.Of(this, temp);
 
             return Meos.AlwaysEqPcpointTpcpoint(this.Ptr, temp.Ptr);
         }
 
-        public int AlwaysNe(TPCPoint temp)
+        public int ANotEqual(TPCPoint temp)
         {
             using var _held = MEOSHold.Of(this, temp);
 
@@ -97,25 +97,25 @@ namespace MEOS.NET.Types
             return MEOSFactory.WrapPCPoint(Meos.PcpointCopy(this.Ptr));
         }
 
-        public bool Eq(PCPoint pt2)
-        {
-            using var _held = MEOSHold.Of(this, pt2);
-
-            return Meos.PcpointEq(this.Ptr, pt2.Ptr);
-        }
-
-        public int EverEq(TPCPoint temp)
+        public int EEqual(TPCPoint temp)
         {
             using var _held = MEOSHold.Of(this, temp);
 
             return Meos.EverEqPcpointTpcpoint(this.Ptr, temp.Ptr);
         }
 
-        public int EverNe(TPCPoint temp)
+        public int ENotEqual(TPCPoint temp)
         {
             using var _held = MEOSHold.Of(this, temp);
 
             return Meos.EverNePcpointTpcpoint(this.Ptr, temp.Ptr);
+        }
+
+        public bool Eq(PCPoint pt2)
+        {
+            using var _held = MEOSHold.Of(this, pt2);
+
+            return Meos.PcpointEq(this.Ptr, pt2.Ptr);
         }
 
         public bool Ge(PCPoint pt2)
@@ -275,14 +275,14 @@ namespace MEOS.NET.Types
             return Meos.PcpointNe(this.Ptr, pt2.Ptr);
         }
 
-        public Temporal? Teq(TPCPoint temp)
+        public Temporal? TEqual(TPCPoint temp)
         {
             using var _held = MEOSHold.Of(this, temp);
 
             return MEOSFactory.WrapTemporal(Meos.TeqPcpointTpcpoint(this.Ptr, temp.Ptr));
         }
 
-        public Temporal? Tne(TPCPoint temp)
+        public Temporal? TNotEqual(TPCPoint temp)
         {
             using var _held = MEOSHold.Of(this, temp);
 

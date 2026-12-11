@@ -798,6 +798,9 @@ namespace MEOS.NET.Functions
         public static IntPtr DatespanToTstzspan(IntPtr s)
             => SafeExecution<IntPtr>(() => Native.DatespanToTstzspan(s));
 
+        public static IntPtr DatespanWeekdays(IntPtr s, int weekdays)
+            => SafeExecution<IntPtr>(() => Native.DatespanWeekdays(s, weekdays));
+
         public static IntPtr DatespansetToTstzspanset(IntPtr ss)
             => SafeExecution<IntPtr>(() => Native.DatespansetToTstzspanset(ss));
 
@@ -2407,6 +2410,12 @@ namespace MEOS.NET.Functions
         public static IntPtr IntersectionSetSet(IntPtr s1, IntPtr s2)
             => SafeExecution<IntPtr>(() => Native.IntersectionSetSet(s1, s2));
 
+        public static IntPtr IntersectionSetSpan(IntPtr set, IntPtr s)
+            => SafeExecution<IntPtr>(() => Native.IntersectionSetSpan(set, s));
+
+        public static IntPtr IntersectionSetSpanset(IntPtr set, IntPtr ss)
+            => SafeExecution<IntPtr>(() => Native.IntersectionSetSpanset(set, ss));
+
         public static IntPtr IntersectionSetText(IntPtr s, IntPtr txt)
             => SafeExecution<IntPtr>(() => Native.IntersectionSetText(s, txt));
 
@@ -2424,6 +2433,9 @@ namespace MEOS.NET.Functions
 
         public static IntPtr IntersectionSpanInt(IntPtr s, int i)
             => SafeExecution<IntPtr>(() => Native.IntersectionSpanInt(s, i));
+
+        public static IntPtr IntersectionSpanSet(IntPtr s, IntPtr set)
+            => SafeExecution<IntPtr>(() => Native.IntersectionSpanSet(s, set));
 
         public static IntPtr IntersectionSpanSpan(IntPtr s1, IntPtr s2)
             => SafeExecution<IntPtr>(() => Native.IntersectionSpanSpan(s1, s2));
@@ -2445,6 +2457,9 @@ namespace MEOS.NET.Functions
 
         public static IntPtr IntersectionSpansetInt(IntPtr ss, int i)
             => SafeExecution<IntPtr>(() => Native.IntersectionSpansetInt(ss, i));
+
+        public static IntPtr IntersectionSpansetSet(IntPtr ss, IntPtr set)
+            => SafeExecution<IntPtr>(() => Native.IntersectionSpansetSet(ss, set));
 
         public static IntPtr IntersectionSpansetSpan(IntPtr ss, IntPtr s)
             => SafeExecution<IntPtr>(() => Native.IntersectionSpansetSpan(ss, s));
@@ -2518,6 +2533,12 @@ namespace MEOS.NET.Functions
         public static IntPtr MinusSetSet(IntPtr s1, IntPtr s2)
             => SafeExecution<IntPtr>(() => Native.MinusSetSet(s1, s2));
 
+        public static IntPtr MinusSetSpan(IntPtr set, IntPtr s)
+            => SafeExecution<IntPtr>(() => Native.MinusSetSpan(set, s));
+
+        public static IntPtr MinusSetSpanset(IntPtr set, IntPtr ss)
+            => SafeExecution<IntPtr>(() => Native.MinusSetSpanset(set, ss));
+
         public static IntPtr MinusSetText(IntPtr s, IntPtr txt)
             => SafeExecution<IntPtr>(() => Native.MinusSetText(s, txt));
 
@@ -2535,6 +2556,9 @@ namespace MEOS.NET.Functions
 
         public static IntPtr MinusSpanInt(IntPtr s, int i)
             => SafeExecution<IntPtr>(() => Native.MinusSpanInt(s, i));
+
+        public static IntPtr MinusSpanSet(IntPtr s, IntPtr set)
+            => SafeExecution<IntPtr>(() => Native.MinusSpanSet(s, set));
 
         public static IntPtr MinusSpanSpan(IntPtr s1, IntPtr s2)
             => SafeExecution<IntPtr>(() => Native.MinusSpanSpan(s1, s2));
@@ -2556,6 +2580,9 @@ namespace MEOS.NET.Functions
 
         public static IntPtr MinusSpansetInt(IntPtr ss, int i)
             => SafeExecution<IntPtr>(() => Native.MinusSpansetInt(ss, i));
+
+        public static IntPtr MinusSpansetSet(IntPtr ss, IntPtr set)
+            => SafeExecution<IntPtr>(() => Native.MinusSpansetSet(ss, set));
 
         public static IntPtr MinusSpansetSpan(IntPtr ss, IntPtr s)
             => SafeExecution<IntPtr>(() => Native.MinusSpansetSpan(ss, s));
@@ -2629,6 +2656,12 @@ namespace MEOS.NET.Functions
         public static IntPtr UnionSetSet(IntPtr s1, IntPtr s2)
             => SafeExecution<IntPtr>(() => Native.UnionSetSet(s1, s2));
 
+        public static IntPtr UnionSetSpan(IntPtr set, IntPtr s)
+            => SafeExecution<IntPtr>(() => Native.UnionSetSpan(set, s));
+
+        public static IntPtr UnionSetSpanset(IntPtr set, IntPtr ss)
+            => SafeExecution<IntPtr>(() => Native.UnionSetSpanset(set, ss));
+
         public static IntPtr UnionSetText(IntPtr s, IntPtr txt)
             => SafeExecution<IntPtr>(() => Native.UnionSetText(s, txt));
 
@@ -2646,6 +2679,9 @@ namespace MEOS.NET.Functions
 
         public static IntPtr UnionSpanInt(IntPtr s, int i)
             => SafeExecution<IntPtr>(() => Native.UnionSpanInt(s, i));
+
+        public static IntPtr UnionSpanSet(IntPtr s, IntPtr set)
+            => SafeExecution<IntPtr>(() => Native.UnionSpanSet(s, set));
 
         public static IntPtr UnionSpanSpan(IntPtr s1, IntPtr s2)
             => SafeExecution<IntPtr>(() => Native.UnionSpanSpan(s1, s2));
@@ -2667,6 +2703,9 @@ namespace MEOS.NET.Functions
 
         public static IntPtr UnionSpansetInt(IntPtr ss, int i)
             => SafeExecution<IntPtr>(() => Native.UnionSpansetInt(ss, i));
+
+        public static IntPtr UnionSpansetSet(IntPtr ss, IntPtr set)
+            => SafeExecution<IntPtr>(() => Native.UnionSpansetSet(ss, set));
 
         public static IntPtr UnionSpansetSpan(IntPtr ss, IntPtr s)
             => SafeExecution<IntPtr>(() => Native.UnionSpansetSpan(ss, s));
@@ -2692,6 +2731,12 @@ namespace MEOS.NET.Functions
         public static long DistanceBigintsetBigintset(IntPtr s1, IntPtr s2)
             => SafeExecution<long>(() => Native.DistanceBigintsetBigintset(s1, s2));
 
+        public static long DistanceBigintsetBigintspan(IntPtr set, IntPtr s)
+            => SafeExecution<long>(() => Native.DistanceBigintsetBigintspan(set, s));
+
+        public static long DistanceBigintsetBigintspanset(IntPtr set, IntPtr ss)
+            => SafeExecution<long>(() => Native.DistanceBigintsetBigintspanset(set, ss));
+
         public static long DistanceBigintspanBigintspan(IntPtr s1, IntPtr s2)
             => SafeExecution<long>(() => Native.DistanceBigintspanBigintspan(s1, s2));
 
@@ -2703,6 +2748,12 @@ namespace MEOS.NET.Functions
 
         public static int DistanceDatesetDateset(IntPtr s1, IntPtr s2)
             => SafeExecution<int>(() => Native.DistanceDatesetDateset(s1, s2));
+
+        public static int DistanceDatesetDatespan(IntPtr set, IntPtr s)
+            => SafeExecution<int>(() => Native.DistanceDatesetDatespan(set, s));
+
+        public static int DistanceDatesetDatespanset(IntPtr set, IntPtr ss)
+            => SafeExecution<int>(() => Native.DistanceDatesetDatespanset(set, ss));
 
         public static int DistanceDatespanDatespan(IntPtr s1, IntPtr s2)
             => SafeExecution<int>(() => Native.DistanceDatespanDatespan(s1, s2));
@@ -2716,6 +2767,12 @@ namespace MEOS.NET.Functions
         public static double DistanceFloatsetFloatset(IntPtr s1, IntPtr s2)
             => SafeExecution<double>(() => Native.DistanceFloatsetFloatset(s1, s2));
 
+        public static double DistanceFloatsetFloatspan(IntPtr set, IntPtr s)
+            => SafeExecution<double>(() => Native.DistanceFloatsetFloatspan(set, s));
+
+        public static double DistanceFloatsetFloatspanset(IntPtr set, IntPtr ss)
+            => SafeExecution<double>(() => Native.DistanceFloatsetFloatspanset(set, ss));
+
         public static double DistanceFloatspanFloatspan(IntPtr s1, IntPtr s2)
             => SafeExecution<double>(() => Native.DistanceFloatspanFloatspan(s1, s2));
 
@@ -2727,6 +2784,12 @@ namespace MEOS.NET.Functions
 
         public static int DistanceIntsetIntset(IntPtr s1, IntPtr s2)
             => SafeExecution<int>(() => Native.DistanceIntsetIntset(s1, s2));
+
+        public static int DistanceIntsetIntspan(IntPtr set, IntPtr s)
+            => SafeExecution<int>(() => Native.DistanceIntsetIntspan(set, s));
+
+        public static int DistanceIntsetIntspanset(IntPtr set, IntPtr ss)
+            => SafeExecution<int>(() => Native.DistanceIntsetIntspanset(set, ss));
 
         public static int DistanceIntspanIntspan(IntPtr s1, IntPtr s2)
             => SafeExecution<int>(() => Native.DistanceIntspanIntspan(s1, s2));
@@ -2784,6 +2847,12 @@ namespace MEOS.NET.Functions
 
         public static IntPtr DistanceTstzsetTstzset(IntPtr s1, IntPtr s2)
             => SafeExecution<IntPtr>(() => Native.DistanceTstzsetTstzset(s1, s2));
+
+        public static IntPtr DistanceTstzsetTstzspan(IntPtr set, IntPtr s)
+            => SafeExecution<IntPtr>(() => Native.DistanceTstzsetTstzspan(set, s));
+
+        public static IntPtr DistanceTstzsetTstzspanset(IntPtr set, IntPtr ss)
+            => SafeExecution<IntPtr>(() => Native.DistanceTstzsetTstzspanset(set, ss));
 
         public static IntPtr DistanceTstzspanTstzspan(IntPtr s1, IntPtr s2)
             => SafeExecution<IntPtr>(() => Native.DistanceTstzspanTstzspan(s1, s2));
@@ -3156,6 +3225,9 @@ namespace MEOS.NET.Functions
         public static IntPtr TboxToFloatspan(IntPtr bbox)
             => SafeExecution<IntPtr>(() => Native.TboxToFloatspan(bbox));
 
+        public static IntPtr TboxToSpan(IntPtr bbox)
+            => SafeExecution<IntPtr>(() => Native.TboxToSpan(bbox));
+
         public static IntPtr TboxToTstzspan(IntPtr bbox)
             => SafeExecution<IntPtr>(() => Native.TboxToTstzspan(bbox));
 
@@ -3420,6 +3492,60 @@ namespace MEOS.NET.Functions
         public static bool RightTboxNumspan(IntPtr bbox, IntPtr s)
             => SafeExecution<bool>(() => Native.RightTboxNumspan(bbox, s));
 
+        public static bool AdjacentTboxTstzspanset(IntPtr bbox, IntPtr ss)
+            => SafeExecution<bool>(() => Native.AdjacentTboxTstzspanset(bbox, ss));
+
+        public static bool AdjacentTstzspansetTbox(IntPtr ss, IntPtr bbox)
+            => SafeExecution<bool>(() => Native.AdjacentTstzspansetTbox(ss, bbox));
+
+        public static bool ContainedTboxTstzspanset(IntPtr bbox, IntPtr ss)
+            => SafeExecution<bool>(() => Native.ContainedTboxTstzspanset(bbox, ss));
+
+        public static bool ContainedTstzspansetTbox(IntPtr ss, IntPtr bbox)
+            => SafeExecution<bool>(() => Native.ContainedTstzspansetTbox(ss, bbox));
+
+        public static bool ContainsTboxTstzspanset(IntPtr bbox, IntPtr ss)
+            => SafeExecution<bool>(() => Native.ContainsTboxTstzspanset(bbox, ss));
+
+        public static bool ContainsTstzspansetTbox(IntPtr ss, IntPtr bbox)
+            => SafeExecution<bool>(() => Native.ContainsTstzspansetTbox(ss, bbox));
+
+        public static bool OverlapsTboxTstzspanset(IntPtr bbox, IntPtr ss)
+            => SafeExecution<bool>(() => Native.OverlapsTboxTstzspanset(bbox, ss));
+
+        public static bool OverlapsTstzspansetTbox(IntPtr ss, IntPtr bbox)
+            => SafeExecution<bool>(() => Native.OverlapsTstzspansetTbox(ss, bbox));
+
+        public static bool SameTboxTstzspanset(IntPtr bbox, IntPtr ss)
+            => SafeExecution<bool>(() => Native.SameTboxTstzspanset(bbox, ss));
+
+        public static bool SameTstzspansetTbox(IntPtr ss, IntPtr bbox)
+            => SafeExecution<bool>(() => Native.SameTstzspansetTbox(ss, bbox));
+
+        public static bool AfterTboxTstzspanset(IntPtr bbox, IntPtr ss)
+            => SafeExecution<bool>(() => Native.AfterTboxTstzspanset(bbox, ss));
+
+        public static bool AfterTstzspansetTbox(IntPtr ss, IntPtr bbox)
+            => SafeExecution<bool>(() => Native.AfterTstzspansetTbox(ss, bbox));
+
+        public static bool BeforeTboxTstzspanset(IntPtr bbox, IntPtr ss)
+            => SafeExecution<bool>(() => Native.BeforeTboxTstzspanset(bbox, ss));
+
+        public static bool BeforeTstzspansetTbox(IntPtr ss, IntPtr bbox)
+            => SafeExecution<bool>(() => Native.BeforeTstzspansetTbox(ss, bbox));
+
+        public static bool OverafterTboxTstzspanset(IntPtr bbox, IntPtr ss)
+            => SafeExecution<bool>(() => Native.OverafterTboxTstzspanset(bbox, ss));
+
+        public static bool OverafterTstzspansetTbox(IntPtr ss, IntPtr bbox)
+            => SafeExecution<bool>(() => Native.OverafterTstzspansetTbox(ss, bbox));
+
+        public static bool OverbeforeTboxTstzspanset(IntPtr bbox, IntPtr ss)
+            => SafeExecution<bool>(() => Native.OverbeforeTboxTstzspanset(bbox, ss));
+
+        public static bool OverbeforeTstzspansetTbox(IntPtr ss, IntPtr bbox)
+            => SafeExecution<bool>(() => Native.OverbeforeTstzspansetTbox(ss, bbox));
+
         public static int TboxCmp(IntPtr box1, IntPtr box2)
             => SafeExecution<int>(() => Native.TboxCmp(box1, box2));
 
@@ -3469,10 +3595,10 @@ namespace MEOS.NET.Functions
             }
         }
 
-        public static string TemporalAsMfjson(IntPtr temp, int option, int flags, int precision, string srs)
+        public static string TemporalAsMfjson(IntPtr temp, int option, int flags, int maxdd, string srs)
         {
             nuint _size = 0;
-            IntPtr _p = SafeExecution<IntPtr>(() => Native.TemporalAsMfjson(temp, option, flags, precision, srs, out _size));
+            IntPtr _p = SafeExecution<IntPtr>(() => Native.TemporalAsMfjson(temp, option, flags, maxdd, srs, out _size));
             if (_p == IntPtr.Zero)
             {
                 return null!;
@@ -3499,6 +3625,12 @@ namespace MEOS.NET.Functions
 
         public static int InterptypeFromString(string str)
             => SafeExecution<int>(() => Native.InterptypeFromString(str));
+
+        public static string? TempsubtypeName(int subtype)
+            => Marshal.PtrToStringUTF8(SafeExecution<IntPtr>(() => Native.TempsubtypeName(subtype)));
+
+        public static int TempsubtypeFromString(string str)
+            => SafeExecution<int>(() => Native.TempsubtypeFromString(str));
 
         public static IntPtr TemporalFromHexwkb(string hexwkb)
             => SafeExecution<IntPtr>(() => Native.TemporalFromHexwkb(hexwkb));
@@ -3789,8 +3921,11 @@ namespace MEOS.NET.Functions
         public static int TemporalNumTimestamps(IntPtr temp)
             => SafeExecution<int>(() => Native.TemporalNumTimestamps(temp));
 
-        public static IntPtr TemporalSegmDuration(IntPtr temp, IntPtr duration, bool atleast, bool strict)
-            => SafeExecution<IntPtr>(() => Native.TemporalSegmDuration(temp, duration, atleast, strict));
+        public static IntPtr TemporalSegmentMaxDuration(IntPtr temp, IntPtr duration, bool strict)
+            => SafeExecution<IntPtr>(() => Native.TemporalSegmentMaxDuration(temp, duration, strict));
+
+        public static IntPtr TemporalSegmentMinDuration(IntPtr temp, IntPtr duration, bool strict)
+            => SafeExecution<IntPtr>(() => Native.TemporalSegmentMinDuration(temp, duration, strict));
 
         public static IntPtr[] TemporalSegments(IntPtr temp)
         {
@@ -4162,6 +4297,9 @@ namespace MEOS.NET.Functions
             Marshal.FreeHGlobal(_count_count);
             }
         }
+
+        public static double TemporalOccurrencesRows(double origins, double origins_length, double duration, IntPtr s)
+            => SafeExecution<double>(() => Native.TemporalOccurrencesRows(origins, origins_length, duration, s));
 
         public static IntPtr TemporalRound(IntPtr temp, int maxdd)
             => SafeExecution<IntPtr>(() => Native.TemporalRound(temp, maxdd));
@@ -4559,11 +4697,17 @@ namespace MEOS.NET.Functions
         public static int AlwaysOverlapsTemporalTstzspan(IntPtr temp, IntPtr s)
             => SafeExecution<int>(() => Native.AlwaysOverlapsTemporalTstzspan(temp, s));
 
+        public static int AlwaysOverlapsTemporalTstzspanset(IntPtr temp, IntPtr ss)
+            => SafeExecution<int>(() => Native.AlwaysOverlapsTemporalTstzspanset(temp, ss));
+
         public static int AlwaysOverlapsTnumberTbox(IntPtr temp, IntPtr bbox)
             => SafeExecution<int>(() => Native.AlwaysOverlapsTnumberTbox(temp, bbox));
 
         public static int AlwaysOverlapsTstzspanTemporal(IntPtr s, IntPtr temp)
             => SafeExecution<int>(() => Native.AlwaysOverlapsTstzspanTemporal(s, temp));
+
+        public static int AlwaysOverlapsTstzspansetTemporal(IntPtr ss, IntPtr temp)
+            => SafeExecution<int>(() => Native.AlwaysOverlapsTstzspansetTemporal(ss, temp));
 
         public static int EverEqBoolTbool(bool b, IntPtr temp)
             => SafeExecution<int>(() => Native.EverEqBoolTbool(b, temp));
@@ -4748,11 +4892,17 @@ namespace MEOS.NET.Functions
         public static int EverOverlapsTemporalTstzspan(IntPtr temp, IntPtr s)
             => SafeExecution<int>(() => Native.EverOverlapsTemporalTstzspan(temp, s));
 
+        public static int EverOverlapsTemporalTstzspanset(IntPtr temp, IntPtr ss)
+            => SafeExecution<int>(() => Native.EverOverlapsTemporalTstzspanset(temp, ss));
+
         public static int EverOverlapsTnumberTbox(IntPtr temp, IntPtr bbox)
             => SafeExecution<int>(() => Native.EverOverlapsTnumberTbox(temp, bbox));
 
         public static int EverOverlapsTstzspanTemporal(IntPtr s, IntPtr temp)
             => SafeExecution<int>(() => Native.EverOverlapsTstzspanTemporal(s, temp));
+
+        public static int EverOverlapsTstzspansetTemporal(IntPtr ss, IntPtr temp)
+            => SafeExecution<int>(() => Native.EverOverlapsTstzspansetTemporal(ss, temp));
 
         public static IntPtr TeqBigintTbigint(long i, IntPtr temp)
             => SafeExecution<IntPtr>(() => Native.TeqBigintTbigint(i, temp));
@@ -5120,6 +5270,9 @@ namespace MEOS.NET.Functions
         public static bool AdjacentTemporalTstzspan(IntPtr temp, IntPtr s)
             => SafeExecution<bool>(() => Native.AdjacentTemporalTstzspan(temp, s));
 
+        public static bool AdjacentTemporalTstzspanset(IntPtr temp, IntPtr ss)
+            => SafeExecution<bool>(() => Native.AdjacentTemporalTstzspanset(temp, ss));
+
         public static bool AdjacentTnumberNumspan(IntPtr temp, IntPtr s)
             => SafeExecution<bool>(() => Native.AdjacentTnumberNumspan(temp, s));
 
@@ -5131,6 +5284,9 @@ namespace MEOS.NET.Functions
 
         public static bool AdjacentTstzspanTemporal(IntPtr s, IntPtr temp)
             => SafeExecution<bool>(() => Native.AdjacentTstzspanTemporal(s, temp));
+
+        public static bool AdjacentTstzspansetTemporal(IntPtr ss, IntPtr temp)
+            => SafeExecution<bool>(() => Native.AdjacentTstzspansetTemporal(ss, temp));
 
         public static bool ContainedNumspanTnumber(IntPtr s, IntPtr temp)
             => SafeExecution<bool>(() => Native.ContainedNumspanTnumber(s, temp));
@@ -5144,6 +5300,9 @@ namespace MEOS.NET.Functions
         public static bool ContainedTemporalTstzspan(IntPtr temp, IntPtr s)
             => SafeExecution<bool>(() => Native.ContainedTemporalTstzspan(temp, s));
 
+        public static bool ContainedTemporalTstzspanset(IntPtr temp, IntPtr ss)
+            => SafeExecution<bool>(() => Native.ContainedTemporalTstzspanset(temp, ss));
+
         public static bool ContainedTnumberNumspan(IntPtr temp, IntPtr s)
             => SafeExecution<bool>(() => Native.ContainedTnumberNumspan(temp, s));
 
@@ -5156,6 +5315,9 @@ namespace MEOS.NET.Functions
         public static bool ContainedTstzspanTemporal(IntPtr s, IntPtr temp)
             => SafeExecution<bool>(() => Native.ContainedTstzspanTemporal(s, temp));
 
+        public static bool ContainedTstzspansetTemporal(IntPtr ss, IntPtr temp)
+            => SafeExecution<bool>(() => Native.ContainedTstzspansetTemporal(ss, temp));
+
         public static bool ContainsNumspanTnumber(IntPtr s, IntPtr temp)
             => SafeExecution<bool>(() => Native.ContainsNumspanTnumber(s, temp));
 
@@ -5164,6 +5326,9 @@ namespace MEOS.NET.Functions
 
         public static bool ContainsTemporalTstzspan(IntPtr temp, IntPtr s)
             => SafeExecution<bool>(() => Native.ContainsTemporalTstzspan(temp, s));
+
+        public static bool ContainsTemporalTstzspanset(IntPtr temp, IntPtr ss)
+            => SafeExecution<bool>(() => Native.ContainsTemporalTstzspanset(temp, ss));
 
         public static bool ContainsTemporalTemporal(IntPtr temp1, IntPtr temp2)
             => SafeExecution<bool>(() => Native.ContainsTemporalTemporal(temp1, temp2));
@@ -5180,6 +5345,9 @@ namespace MEOS.NET.Functions
         public static bool ContainsTstzspanTemporal(IntPtr s, IntPtr temp)
             => SafeExecution<bool>(() => Native.ContainsTstzspanTemporal(s, temp));
 
+        public static bool ContainsTstzspansetTemporal(IntPtr ss, IntPtr temp)
+            => SafeExecution<bool>(() => Native.ContainsTstzspansetTemporal(ss, temp));
+
         public static bool OverlapsNumspanTnumber(IntPtr s, IntPtr temp)
             => SafeExecution<bool>(() => Native.OverlapsNumspanTnumber(s, temp));
 
@@ -5195,6 +5363,9 @@ namespace MEOS.NET.Functions
         public static bool OverlapsTemporalTstzspan(IntPtr temp, IntPtr s)
             => SafeExecution<bool>(() => Native.OverlapsTemporalTstzspan(temp, s));
 
+        public static bool OverlapsTemporalTstzspanset(IntPtr temp, IntPtr ss)
+            => SafeExecution<bool>(() => Native.OverlapsTemporalTstzspanset(temp, ss));
+
         public static bool OverlapsTnumberNumspan(IntPtr temp, IntPtr s)
             => SafeExecution<bool>(() => Native.OverlapsTnumberNumspan(temp, s));
 
@@ -5206,6 +5377,9 @@ namespace MEOS.NET.Functions
 
         public static bool OverlapsTstzspanTemporal(IntPtr s, IntPtr temp)
             => SafeExecution<bool>(() => Native.OverlapsTstzspanTemporal(s, temp));
+
+        public static bool OverlapsTstzspansetTemporal(IntPtr ss, IntPtr temp)
+            => SafeExecution<bool>(() => Native.OverlapsTstzspansetTemporal(ss, temp));
 
         public static bool SameNumspanTnumber(IntPtr s, IntPtr temp)
             => SafeExecution<bool>(() => Native.SameNumspanTnumber(s, temp));
@@ -5219,6 +5393,9 @@ namespace MEOS.NET.Functions
         public static bool SameTemporalTstzspan(IntPtr temp, IntPtr s)
             => SafeExecution<bool>(() => Native.SameTemporalTstzspan(temp, s));
 
+        public static bool SameTemporalTstzspanset(IntPtr temp, IntPtr ss)
+            => SafeExecution<bool>(() => Native.SameTemporalTstzspanset(temp, ss));
+
         public static bool SameTnumberNumspan(IntPtr temp, IntPtr s)
             => SafeExecution<bool>(() => Native.SameTnumberNumspan(temp, s));
 
@@ -5231,11 +5408,17 @@ namespace MEOS.NET.Functions
         public static bool SameTstzspanTemporal(IntPtr s, IntPtr temp)
             => SafeExecution<bool>(() => Native.SameTstzspanTemporal(s, temp));
 
+        public static bool SameTstzspansetTemporal(IntPtr ss, IntPtr temp)
+            => SafeExecution<bool>(() => Native.SameTstzspansetTemporal(ss, temp));
+
         public static bool AfterTboxTnumber(IntPtr bbox, IntPtr temp)
             => SafeExecution<bool>(() => Native.AfterTboxTnumber(bbox, temp));
 
         public static bool AfterTemporalTstzspan(IntPtr temp, IntPtr s)
             => SafeExecution<bool>(() => Native.AfterTemporalTstzspan(temp, s));
+
+        public static bool AfterTemporalTstzspanset(IntPtr temp, IntPtr ss)
+            => SafeExecution<bool>(() => Native.AfterTemporalTstzspanset(temp, ss));
 
         public static bool AfterTemporalTemporal(IntPtr temp1, IntPtr temp2)
             => SafeExecution<bool>(() => Native.AfterTemporalTemporal(temp1, temp2));
@@ -5249,11 +5432,17 @@ namespace MEOS.NET.Functions
         public static bool AfterTstzspanTemporal(IntPtr s, IntPtr temp)
             => SafeExecution<bool>(() => Native.AfterTstzspanTemporal(s, temp));
 
+        public static bool AfterTstzspansetTemporal(IntPtr ss, IntPtr temp)
+            => SafeExecution<bool>(() => Native.AfterTstzspansetTemporal(ss, temp));
+
         public static bool BeforeTboxTnumber(IntPtr bbox, IntPtr temp)
             => SafeExecution<bool>(() => Native.BeforeTboxTnumber(bbox, temp));
 
         public static bool BeforeTemporalTstzspan(IntPtr temp, IntPtr s)
             => SafeExecution<bool>(() => Native.BeforeTemporalTstzspan(temp, s));
+
+        public static bool BeforeTemporalTstzspanset(IntPtr temp, IntPtr ss)
+            => SafeExecution<bool>(() => Native.BeforeTemporalTstzspanset(temp, ss));
 
         public static bool BeforeTemporalTemporal(IntPtr temp1, IntPtr temp2)
             => SafeExecution<bool>(() => Native.BeforeTemporalTemporal(temp1, temp2));
@@ -5266,6 +5455,9 @@ namespace MEOS.NET.Functions
 
         public static bool BeforeTstzspanTemporal(IntPtr s, IntPtr temp)
             => SafeExecution<bool>(() => Native.BeforeTstzspanTemporal(s, temp));
+
+        public static bool BeforeTstzspansetTemporal(IntPtr ss, IntPtr temp)
+            => SafeExecution<bool>(() => Native.BeforeTstzspansetTemporal(ss, temp));
 
         public static bool LeftTboxTnumber(IntPtr bbox, IntPtr temp)
             => SafeExecution<bool>(() => Native.LeftTboxTnumber(bbox, temp));
@@ -5288,6 +5480,9 @@ namespace MEOS.NET.Functions
         public static bool OverafterTemporalTstzspan(IntPtr temp, IntPtr s)
             => SafeExecution<bool>(() => Native.OverafterTemporalTstzspan(temp, s));
 
+        public static bool OverafterTemporalTstzspanset(IntPtr temp, IntPtr ss)
+            => SafeExecution<bool>(() => Native.OverafterTemporalTstzspanset(temp, ss));
+
         public static bool OverafterTemporalTemporal(IntPtr temp1, IntPtr temp2)
             => SafeExecution<bool>(() => Native.OverafterTemporalTemporal(temp1, temp2));
 
@@ -5300,11 +5495,17 @@ namespace MEOS.NET.Functions
         public static bool OverafterTstzspanTemporal(IntPtr s, IntPtr temp)
             => SafeExecution<bool>(() => Native.OverafterTstzspanTemporal(s, temp));
 
+        public static bool OverafterTstzspansetTemporal(IntPtr ss, IntPtr temp)
+            => SafeExecution<bool>(() => Native.OverafterTstzspansetTemporal(ss, temp));
+
         public static bool OverbeforeTboxTnumber(IntPtr bbox, IntPtr temp)
             => SafeExecution<bool>(() => Native.OverbeforeTboxTnumber(bbox, temp));
 
         public static bool OverbeforeTemporalTstzspan(IntPtr temp, IntPtr s)
             => SafeExecution<bool>(() => Native.OverbeforeTemporalTstzspan(temp, s));
+
+        public static bool OverbeforeTemporalTstzspanset(IntPtr temp, IntPtr ss)
+            => SafeExecution<bool>(() => Native.OverbeforeTemporalTstzspanset(temp, ss));
 
         public static bool OverbeforeTemporalTemporal(IntPtr temp1, IntPtr temp2)
             => SafeExecution<bool>(() => Native.OverbeforeTemporalTemporal(temp1, temp2));
@@ -5317,6 +5518,9 @@ namespace MEOS.NET.Functions
 
         public static bool OverbeforeTstzspanTemporal(IntPtr s, IntPtr temp)
             => SafeExecution<bool>(() => Native.OverbeforeTstzspanTemporal(s, temp));
+
+        public static bool OverbeforeTstzspansetTemporal(IntPtr ss, IntPtr temp)
+            => SafeExecution<bool>(() => Native.OverbeforeTstzspansetTemporal(ss, temp));
 
         public static bool OverleftNumspanTnumber(IntPtr s, IntPtr temp)
             => SafeExecution<bool>(() => Native.OverleftNumspanTnumber(s, temp));
@@ -5534,6 +5738,18 @@ namespace MEOS.NET.Functions
         public static IntPtr TdistanceTnumberTnumber(IntPtr temp1, IntPtr temp2)
             => SafeExecution<IntPtr>(() => Native.TdistanceTnumberTnumber(temp1, temp2));
 
+        public static IntPtr DistanceTstzspanTemporal(IntPtr s, IntPtr temp)
+            => SafeExecution<IntPtr>(() => Native.DistanceTstzspanTemporal(s, temp));
+
+        public static IntPtr DistanceTstzspansetTemporal(IntPtr ss, IntPtr temp)
+            => SafeExecution<IntPtr>(() => Native.DistanceTstzspansetTemporal(ss, temp));
+
+        public static IntPtr DistanceTstzspanTbox(IntPtr s, IntPtr bbox)
+            => SafeExecution<IntPtr>(() => Native.DistanceTstzspanTbox(s, bbox));
+
+        public static IntPtr DistanceTstzspansetTbox(IntPtr ss, IntPtr bbox)
+            => SafeExecution<IntPtr>(() => Native.DistanceTstzspansetTbox(ss, bbox));
+
         public static long NadBigintspanTbox(IntPtr s, IntPtr bbox)
             => SafeExecution<long>(() => Native.NadBigintspanTbox(s, bbox));
 
@@ -5735,17 +5951,17 @@ namespace MEOS.NET.Functions
         public static IntPtr TtextTminTransfn(IntPtr state, IntPtr temp)
             => SafeExecution<IntPtr>(() => Native.TtextTminTransfn(state, temp));
 
-        public static IntPtr TemporalSimplifyDp(IntPtr temp, double dist, bool syncdist)
-            => SafeExecution<IntPtr>(() => Native.TemporalSimplifyDp(temp, dist, syncdist));
+        public static IntPtr TemporalDouglasPeuckerSimplify(IntPtr temp, double dist, bool syncdist)
+            => SafeExecution<IntPtr>(() => Native.TemporalDouglasPeuckerSimplify(temp, dist, syncdist));
 
-        public static IntPtr TemporalSimplifyMaxDist(IntPtr temp, double dist, bool syncdist)
-            => SafeExecution<IntPtr>(() => Native.TemporalSimplifyMaxDist(temp, dist, syncdist));
+        public static IntPtr TemporalMaxDistSimplify(IntPtr temp, double dist, bool syncdist)
+            => SafeExecution<IntPtr>(() => Native.TemporalMaxDistSimplify(temp, dist, syncdist));
 
-        public static IntPtr TemporalSimplifyMinDist(IntPtr temp, double dist)
-            => SafeExecution<IntPtr>(() => Native.TemporalSimplifyMinDist(temp, dist));
+        public static IntPtr TemporalMinDistSimplify(IntPtr temp, double dist)
+            => SafeExecution<IntPtr>(() => Native.TemporalMinDistSimplify(temp, dist));
 
-        public static IntPtr TemporalSimplifyMinTdelta(IntPtr temp, IntPtr mint)
-            => SafeExecution<IntPtr>(() => Native.TemporalSimplifyMinTdelta(temp, mint));
+        public static IntPtr TemporalMinTimeDeltaSimplify(IntPtr temp, IntPtr mint)
+            => SafeExecution<IntPtr>(() => Native.TemporalMinTimeDeltaSimplify(temp, mint));
 
         public static IntPtr TemporalTprecision(IntPtr temp, IntPtr duration, long torigin)
             => SafeExecution<IntPtr>(() => Native.TemporalTprecision(temp, duration, torigin));
@@ -5753,15 +5969,15 @@ namespace MEOS.NET.Functions
         public static IntPtr TemporalTsample(IntPtr temp, IntPtr duration, long torigin, int interp)
             => SafeExecution<IntPtr>(() => Native.TemporalTsample(temp, duration, torigin, interp));
 
-        public static double TemporalDyntimewarpDistance(IntPtr temp1, IntPtr temp2, bool spheroid)
-            => SafeExecution<double>(() => Native.TemporalDyntimewarpDistance(temp1, temp2, spheroid));
+        public static double TemporalDynTimeWarpDistance(IntPtr temp1, IntPtr temp2, bool spheroid)
+            => SafeExecution<double>(() => Native.TemporalDynTimeWarpDistance(temp1, temp2, spheroid));
 
-        public static IntPtr[] TemporalDyntimewarpPath(IntPtr temp1, IntPtr temp2, bool spheroid)
+        public static IntPtr[] TemporalDynTimeWarpPath(IntPtr temp1, IntPtr temp2, bool spheroid)
         {
             IntPtr _cnt = Marshal.AllocHGlobal(sizeof(int));
             try
             {
-                IntPtr _p = SafeExecution<IntPtr>(() => Native.TemporalDyntimewarpPath(temp1, temp2, spheroid, _cnt));
+                IntPtr _p = SafeExecution<IntPtr>(() => Native.TemporalDynTimeWarpPath(temp1, temp2, spheroid, _cnt));
                 int _n = Marshal.ReadInt32(_cnt);
                 IntPtr[] _out = new IntPtr[_n];
                 for (int _i = 0; _i < _n; _i++)
@@ -5774,12 +5990,12 @@ namespace MEOS.NET.Functions
         public static double TemporalFrechetDistance(IntPtr temp1, IntPtr temp2, bool spheroid)
             => SafeExecution<double>(() => Native.TemporalFrechetDistance(temp1, temp2, spheroid));
 
-        public static IntPtr[] TemporalFrechetPath(IntPtr temp1, IntPtr temp2, bool spheroid)
+        public static IntPtr[] TemporalFrechetDistancePath(IntPtr temp1, IntPtr temp2, bool spheroid)
         {
             IntPtr _cnt = Marshal.AllocHGlobal(sizeof(int));
             try
             {
-                IntPtr _p = SafeExecution<IntPtr>(() => Native.TemporalFrechetPath(temp1, temp2, spheroid, _cnt));
+                IntPtr _p = SafeExecution<IntPtr>(() => Native.TemporalFrechetDistancePath(temp1, temp2, spheroid, _cnt));
                 int _n = Marshal.ReadInt32(_cnt);
                 IntPtr[] _out = new IntPtr[_n];
                 for (int _i = 0; _i < _n; _i++)
@@ -5798,8 +6014,8 @@ namespace MEOS.NET.Functions
         public static double TemporalLcssDistance(IntPtr temp1, IntPtr temp2, double epsilon, bool spheroid)
             => SafeExecution<double>(() => Native.TemporalLcssDistance(temp1, temp2, epsilon, spheroid));
 
-        public static IntPtr TemporalExtKalmanFilter(IntPtr temp, double gate, double q, double variance, bool to_drop)
-            => SafeExecution<IntPtr>(() => Native.TemporalExtKalmanFilter(temp, gate, q, variance, to_drop));
+        public static IntPtr TemporalExtendedKalmanFilter(IntPtr temp, double gate, double q, double variance, bool to_drop)
+            => SafeExecution<IntPtr>(() => Native.TemporalExtendedKalmanFilter(temp, gate, q, variance, to_drop));
 
         public static IntPtr TemporalReachabilityFilter(IntPtr temp, double maxspeed)
             => SafeExecution<IntPtr>(() => Native.TemporalReachabilityFilter(temp, maxspeed));

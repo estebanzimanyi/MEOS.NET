@@ -433,53 +433,53 @@ namespace MEOS.NET.Types
             return wrapped;
         }
 
-        /// <summary>The value at <paramref name="ptr"/> as the Pcschema
+        /// <summary>The value at <paramref name="ptr"/> as the PCSchema
         /// class the model gives its runtime type, owning it: the pointer is
         /// a value a MEOS function answered and nothing else releases. A value
         /// this layer already holds is read as another class by a C# cast,
         /// never wrapped again: two owners of one value release it twice.</summary>
-        public static Pcschema? WrapPcschema(IntPtr ptr)
-            => WrapPcschema(ptr, null);
+        public static PCSchema? WrapPCSchema(IntPtr ptr)
+            => WrapPCSchema(ptr, null);
 
-        /// <summary>The value at <paramref name="ptr"/> as the Pcschema
+        /// <summary>The value at <paramref name="ptr"/> as the PCSchema
         /// class the model gives its runtime type, owned by
         /// <paramref name="owner"/>, or by a new owner where none is
         /// given.</summary>
-        internal static Pcschema? WrapPcschema(IntPtr ptr, MEOSHandle? owner)
+        internal static PCSchema? WrapPCSchema(IntPtr ptr, MEOSHandle? owner)
         {
             if (ptr == IntPtr.Zero)
             {
                 return null;
             }
 
-            return new Pcschema(ptr, owner);
+            return new PCSchema(ptr, owner);
         }
 
-        /// <summary>Every element of a C array of Pcschema pointers, wrapped.</summary>
-        public static Pcschema?[] WrapPcschemaArray(IntPtr[] ptrs)
+        /// <summary>Every element of a C array of PCSchema pointers, wrapped.</summary>
+        public static PCSchema?[] WrapPCSchemaArray(IntPtr[] ptrs)
         {
-            Pcschema?[] wrapped = new Pcschema?[ptrs.Length];
+            PCSchema?[] wrapped = new PCSchema?[ptrs.Length];
             for (int i = 0; i < ptrs.Length; i++)
             {
-                wrapped[i] = WrapPcschema(ptrs[i]);
+                wrapped[i] = WrapPCSchema(ptrs[i]);
             }
 
             return wrapped;
         }
 
-        /// <summary>Every element of a C array of Pcschema values MEOS answers
+        /// <summary>Every element of a C array of PCSchema values MEOS answers
         /// one after another in one block, wrapped: each element is an address
         /// inside the block, which is released once, with the C allocator's
         /// free, when no element holds it any more, so the elements share
         /// one owner of it.</summary>
-        internal static Pcschema?[] WrapPcschemaBlock(IntPtr[] ptrs)
+        internal static PCSchema?[] WrapPCSchemaBlock(IntPtr[] ptrs)
         {
             MEOSHandle? owner = ptrs.Length > 0 && ptrs[0] != IntPtr.Zero
                 ? new MEOSHandle(ptrs[0], MEOSHandle.FreeWithC) : null;
-            Pcschema?[] wrapped = new Pcschema?[ptrs.Length];
+            PCSchema?[] wrapped = new PCSchema?[ptrs.Length];
             for (int i = 0; i < ptrs.Length; i++)
             {
-                wrapped[i] = WrapPcschema(ptrs[i], owner);
+                wrapped[i] = WrapPCSchema(ptrs[i], owner);
             }
 
             return wrapped;

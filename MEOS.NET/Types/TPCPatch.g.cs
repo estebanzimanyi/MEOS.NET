@@ -18,35 +18,35 @@ namespace MEOS.NET.Types
         public override string ToString()
             => this.AsText(15);
 
-        public int AlwaysEq(PCPatch pa)
+        public int AEqual(PCPatch pa)
         {
             using var _held = MEOSHold.Of(this, pa);
 
             return Meos.AlwaysEqTpcpatchPcpatch(this.Ptr, pa.Ptr);
         }
 
-        public int AlwaysEq(TPCPatch temp2)
+        public int AEqual(TPCPatch temp2)
         {
             using var _held = MEOSHold.Of(this, temp2);
 
             return Meos.AlwaysEqTpcpatchTpcpatch(this.Ptr, temp2.Ptr);
         }
 
-        public int AlwaysNe(PCPatch pa)
+        public int ANotEqual(PCPatch pa)
         {
             using var _held = MEOSHold.Of(this, pa);
 
             return Meos.AlwaysNeTpcpatchPcpatch(this.Ptr, pa.Ptr);
         }
 
-        public int AlwaysNe(TPCPatch temp2)
+        public int ANotEqual(TPCPatch temp2)
         {
             using var _held = MEOSHold.Of(this, temp2);
 
             return Meos.AlwaysNeTpcpatchTpcpatch(this.Ptr, temp2.Ptr);
         }
 
-        public int AlwaysOverlaps(TPCBox bbox)
+        public int AOverlaps(TPCBox bbox)
         {
             using var _held = MEOSHold.Of(this, bbox);
 
@@ -74,11 +74,46 @@ namespace MEOS.NET.Types
             return MEOSFactory.WrapTemporal(Meos.TpcpatchAtValue(this.Ptr, pa.Ptr));
         }
 
-        public uint EndNpoints()
+        public int EEqual(PCPatch pa)
+        {
+            using var _held = MEOSHold.Of(this, pa);
+
+            return Meos.EverEqTpcpatchPcpatch(this.Ptr, pa.Ptr);
+        }
+
+        public int EEqual(TPCPatch temp2)
+        {
+            using var _held = MEOSHold.Of(this, temp2);
+
+            return Meos.EverEqTpcpatchTpcpatch(this.Ptr, temp2.Ptr);
+        }
+
+        public int ENotEqual(PCPatch pa)
+        {
+            using var _held = MEOSHold.Of(this, pa);
+
+            return Meos.EverNeTpcpatchPcpatch(this.Ptr, pa.Ptr);
+        }
+
+        public int ENotEqual(TPCPatch temp2)
+        {
+            using var _held = MEOSHold.Of(this, temp2);
+
+            return Meos.EverNeTpcpatchTpcpatch(this.Ptr, temp2.Ptr);
+        }
+
+        public int EOverlaps(TPCBox bbox)
+        {
+            using var _held = MEOSHold.Of(this, bbox);
+
+            return Meos.EverOverlapsTpcpatchTpcbox(this.Ptr, bbox.Ptr);
+        }
+
+        public uint EndNumPoints()
         {
             using var _held = MEOSHold.Of(this);
 
-            return Meos.TpcpatchEndNpoints(this.Ptr);
+            return Meos.TpcpatchEndNumPoints(this.Ptr);
         }
 
         public PCPatch? EndValue()
@@ -86,41 +121,6 @@ namespace MEOS.NET.Types
             using var _held = MEOSHold.Of(this);
 
             return MEOSFactory.WrapPCPatch(Meos.TpcpatchEndValue(this.Ptr));
-        }
-
-        public int EverEq(PCPatch pa)
-        {
-            using var _held = MEOSHold.Of(this, pa);
-
-            return Meos.EverEqTpcpatchPcpatch(this.Ptr, pa.Ptr);
-        }
-
-        public int EverEq(TPCPatch temp2)
-        {
-            using var _held = MEOSHold.Of(this, temp2);
-
-            return Meos.EverEqTpcpatchTpcpatch(this.Ptr, temp2.Ptr);
-        }
-
-        public int EverNe(PCPatch pa)
-        {
-            using var _held = MEOSHold.Of(this, pa);
-
-            return Meos.EverNeTpcpatchPcpatch(this.Ptr, pa.Ptr);
-        }
-
-        public int EverNe(TPCPatch temp2)
-        {
-            using var _held = MEOSHold.Of(this, temp2);
-
-            return Meos.EverNeTpcpatchTpcpatch(this.Ptr, temp2.Ptr);
-        }
-
-        public int EverOverlaps(TPCBox bbox)
-        {
-            using var _held = MEOSHold.Of(this, bbox);
-
-            return Meos.EverOverlapsTpcpatchTpcbox(this.Ptr, bbox.Ptr);
         }
 
         public Temporal? MinusTpcbox(TPCBox bbox, bool border_inc)
@@ -144,11 +144,11 @@ namespace MEOS.NET.Types
             return MEOSFactory.WrapTemporal(Meos.TpcpatchMinusValue(this.Ptr, pa.Ptr));
         }
 
-        public long Npoints()
+        public long NumPoints()
         {
             using var _held = MEOSHold.Of(this);
 
-            return Meos.TpcpatchNpoints(this.Ptr);
+            return Meos.TpcpatchNumPoints(this.Ptr);
         }
 
         public uint Pcid()
@@ -158,11 +158,11 @@ namespace MEOS.NET.Types
             return Meos.TpcpatchPcid(this.Ptr);
         }
 
-        public uint StartNpoints()
+        public uint StartNumPoints()
         {
             using var _held = MEOSHold.Of(this);
 
-            return Meos.TpcpatchStartNpoints(this.Ptr);
+            return Meos.TpcpatchStartNumPoints(this.Ptr);
         }
 
         public PCPatch? StartValue()
@@ -188,28 +188,28 @@ namespace MEOS.NET.Types
             }
         }
 
-        public Temporal? Teq(PCPatch pa)
+        public Temporal? TEqual(PCPatch pa)
         {
             using var _held = MEOSHold.Of(this, pa);
 
             return MEOSFactory.WrapTemporal(Meos.TeqTpcpatchPcpatch(this.Ptr, pa.Ptr));
         }
 
-        public Temporal? Teq(TPCPatch temp2)
+        public Temporal? TEqual(TPCPatch temp2)
         {
             using var _held = MEOSHold.Of(this, temp2);
 
             return MEOSFactory.WrapTemporal(Meos.TeqTemporalTemporal(this.Ptr, temp2.Ptr));
         }
 
-        public Temporal? Tne(PCPatch pa)
+        public Temporal? TNotEqual(PCPatch pa)
         {
             using var _held = MEOSHold.Of(this, pa);
 
             return MEOSFactory.WrapTemporal(Meos.TneTpcpatchPcpatch(this.Ptr, pa.Ptr));
         }
 
-        public Temporal? Tne(TPCPatch temp2)
+        public Temporal? TNotEqual(TPCPatch temp2)
         {
             using var _held = MEOSHold.Of(this, temp2);
 
@@ -376,7 +376,7 @@ namespace MEOS.NET.Types
             return MEOSFactory.WrapTemporal(Meos.TemporalTaggFinalfn(_state));
         }
 
-        public static Temporal? Tdensity(TPCPatch[] values)
+        public static Temporal? TDensity(TPCPatch[] values)
         {
             using var _held = MEOSHold.Of([.. values]);
 
@@ -389,14 +389,14 @@ namespace MEOS.NET.Types
             return MEOSFactory.WrapTemporal(Meos.TemporalTaggFinalfn(_state));
         }
 
-        public static Temporal? Tnpoints(TPCPatch[] values)
+        public static Temporal? TNumPoints(TPCPatch[] values)
         {
             using var _held = MEOSHold.Of([.. values]);
 
             IntPtr _state = IntPtr.Zero;
             foreach (var _v in values)
             {
-                _state = Meos.TpcpatchTnpointsTransfn(_state, _v.Ptr);
+                _state = Meos.TpcpatchTnumPointsTransfn(_state, _v.Ptr);
             }
 
             return MEOSFactory.WrapTemporal(Meos.TemporalTaggFinalfn(_state));

@@ -71,8 +71,8 @@ namespace MEOS.NET.Types
         public Set? CellToCover(int resolution)
             => MEOSFactory.WrapSet(Meos.H3indexCellToCover(this.value, resolution));
 
-        public H3Index CellToParent(uint parent_resolution)
-            => new H3Index(Meos.H3indexCellToParent(this.value, parent_resolution));
+        public H3Index CellToParent(uint resolution)
+            => new H3Index(Meos.H3indexCellToParent(this.value, resolution));
 
         public Geo? CellToPoint()
             => MEOSFactory.WrapGeo(Meos.H3indexCellToPoint(this.value));
@@ -107,21 +107,11 @@ namespace MEOS.NET.Types
         public bool Ne(H3Index b)
             => Meos.H3indexNe(this.value, b.value);
 
-        public STBox? TimestamptzToStbox(DateTime t)
-            => MEOSFactory.WrapSTBox(Meos.H3indexTimestamptzToStbox(this.value, MEOSConvert.ToTimestampTz(t)));
-
         public Set? ToSet()
             => MEOSFactory.WrapSet(Meos.H3indexToSet(this.value));
 
         public STBox? ToStbox()
             => MEOSFactory.WrapSTBox(Meos.H3indexToStbox(this.value));
-
-        public STBox? TstzspanToStbox(Span s)
-        {
-            using var _held = MEOSHold.Of(s);
-
-            return MEOSFactory.WrapSTBox(Meos.H3indexTstzspanToStbox(this.value, s.Ptr));
-        }
 
         public static H3Index FromBinary(byte[] wkb)
         {

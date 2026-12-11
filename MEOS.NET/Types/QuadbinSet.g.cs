@@ -18,7 +18,7 @@ namespace MEOS.NET.Types
         public override string ToString()
             => this.AsText(15);
 
-        public int AlwaysEq(TQuadbin tqb)
+        public int AEqual(TQuadbin tqb)
         {
             using var _held = MEOSHold.Of(this, tqb);
 
@@ -60,18 +60,18 @@ namespace MEOS.NET.Types
             return MEOSFactory.WrapSet(Meos.QuadbinsetCoverCells(this.Ptr, resolution));
         }
 
+        public int EEqual(TQuadbin tqb)
+        {
+            using var _held = MEOSHold.Of(this, tqb);
+
+            return Meos.EverEqQuadbinsetTquadbin(this.Ptr, tqb.Ptr);
+        }
+
         public Quadbin EndValue()
         {
             using var _held = MEOSHold.Of(this);
 
             return new Quadbin(Meos.QuadbinsetEndValue(this.Ptr));
-        }
-
-        public int EverEq(TQuadbin tqb)
-        {
-            using var _held = MEOSHold.Of(this, tqb);
-
-            return Meos.EverEqQuadbinsetTquadbin(this.Ptr, tqb.Ptr);
         }
 
         public Set? GridDisk(int k)

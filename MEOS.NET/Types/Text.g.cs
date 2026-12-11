@@ -18,46 +18,53 @@ namespace MEOS.NET.Types
         public override string ToString()
             => Meos.TextOut(this.Ptr);
 
-        public int AlwaysEq(TText temp)
+        public int AEqual(TText temp)
         {
             using var _held = MEOSHold.Of(this, temp);
 
             return Meos.AlwaysEqTextTtext(this.Ptr, temp.Ptr);
         }
 
-        public int AlwaysGe(TText temp)
+        public int AGreaterEqual(TText temp)
         {
             using var _held = MEOSHold.Of(this, temp);
 
             return Meos.AlwaysGeTextTtext(this.Ptr, temp.Ptr);
         }
 
-        public int AlwaysGt(TText temp)
+        public int AGreaterThan(TText temp)
         {
             using var _held = MEOSHold.Of(this, temp);
 
             return Meos.AlwaysGtTextTtext(this.Ptr, temp.Ptr);
         }
 
-        public int AlwaysLe(TText temp)
+        public int ALessEqual(TText temp)
         {
             using var _held = MEOSHold.Of(this, temp);
 
             return Meos.AlwaysLeTextTtext(this.Ptr, temp.Ptr);
         }
 
-        public int AlwaysLt(TText temp)
+        public int ALessThan(TText temp)
         {
             using var _held = MEOSHold.Of(this, temp);
 
             return Meos.AlwaysLtTextTtext(this.Ptr, temp.Ptr);
         }
 
-        public int AlwaysNe(TText temp)
+        public int ANotEqual(TText temp)
         {
             using var _held = MEOSHold.Of(this, temp);
 
             return Meos.AlwaysNeTextTtext(this.Ptr, temp.Ptr);
+        }
+
+        public Set? Concat(TextSet s)
+        {
+            using var _held = MEOSHold.Of(this, s);
+
+            return MEOSFactory.WrapSet(Meos.TextcatTextTextset(this.Ptr, s.Ptr));
         }
 
         public bool Contained(TextSet s)
@@ -67,42 +74,42 @@ namespace MEOS.NET.Types
             return Meos.ContainedTextSet(this.Ptr, s.Ptr);
         }
 
-        public int EverEq(TText temp)
+        public int EEqual(TText temp)
         {
             using var _held = MEOSHold.Of(this, temp);
 
             return Meos.EverEqTextTtext(this.Ptr, temp.Ptr);
         }
 
-        public int EverGe(TText temp)
+        public int EGreaterEqual(TText temp)
         {
             using var _held = MEOSHold.Of(this, temp);
 
             return Meos.EverGeTextTtext(this.Ptr, temp.Ptr);
         }
 
-        public int EverGt(TText temp)
+        public int EGreaterThan(TText temp)
         {
             using var _held = MEOSHold.Of(this, temp);
 
             return Meos.EverGtTextTtext(this.Ptr, temp.Ptr);
         }
 
-        public int EverLe(TText temp)
+        public int ELessEqual(TText temp)
         {
             using var _held = MEOSHold.Of(this, temp);
 
             return Meos.EverLeTextTtext(this.Ptr, temp.Ptr);
         }
 
-        public int EverLt(TText temp)
+        public int ELessThan(TText temp)
         {
             using var _held = MEOSHold.Of(this, temp);
 
             return Meos.EverLtTextTtext(this.Ptr, temp.Ptr);
         }
 
-        public int EverNe(TText temp)
+        public int ENotEqual(TText temp)
         {
             using var _held = MEOSHold.Of(this, temp);
 
@@ -179,11 +186,53 @@ namespace MEOS.NET.Types
             return Meos.RightTextSet(this.Ptr, s.Ptr);
         }
 
-        public Temporal? Teq(TText temp)
+        public Temporal? TConcat(TText temp)
+        {
+            using var _held = MEOSHold.Of(this, temp);
+
+            return MEOSFactory.WrapTemporal(Meos.TextcatTextTtext(this.Ptr, temp.Ptr));
+        }
+
+        public Temporal? TEqual(TText temp)
         {
             using var _held = MEOSHold.Of(this, temp);
 
             return MEOSFactory.WrapTemporal(Meos.TeqTextTtext(this.Ptr, temp.Ptr));
+        }
+
+        public Temporal? TGreaterEqual(TText temp)
+        {
+            using var _held = MEOSHold.Of(this, temp);
+
+            return MEOSFactory.WrapTemporal(Meos.TgeTextTtext(this.Ptr, temp.Ptr));
+        }
+
+        public Temporal? TGreaterThan(TText temp)
+        {
+            using var _held = MEOSHold.Of(this, temp);
+
+            return MEOSFactory.WrapTemporal(Meos.TgtTextTtext(this.Ptr, temp.Ptr));
+        }
+
+        public Temporal? TLessEqual(TText temp)
+        {
+            using var _held = MEOSHold.Of(this, temp);
+
+            return MEOSFactory.WrapTemporal(Meos.TleTextTtext(this.Ptr, temp.Ptr));
+        }
+
+        public Temporal? TLessThan(TText temp)
+        {
+            using var _held = MEOSHold.Of(this, temp);
+
+            return MEOSFactory.WrapTemporal(Meos.TltTextTtext(this.Ptr, temp.Ptr));
+        }
+
+        public Temporal? TNotEqual(TText temp)
+        {
+            using var _held = MEOSHold.Of(this, temp);
+
+            return MEOSFactory.WrapTemporal(Meos.TneTextTtext(this.Ptr, temp.Ptr));
         }
 
         public Text? Textcat(Text txt2)
@@ -191,55 +240,6 @@ namespace MEOS.NET.Types
             using var _held = MEOSHold.Of(this, txt2);
 
             return MEOSFactory.WrapText(Meos.TextcatTextText(this.Ptr, txt2.Ptr));
-        }
-
-        public Set? Textcat(TextSet s)
-        {
-            using var _held = MEOSHold.Of(this, s);
-
-            return MEOSFactory.WrapSet(Meos.TextcatTextTextset(this.Ptr, s.Ptr));
-        }
-
-        public Temporal? Textcat(TText temp)
-        {
-            using var _held = MEOSHold.Of(this, temp);
-
-            return MEOSFactory.WrapTemporal(Meos.TextcatTextTtext(this.Ptr, temp.Ptr));
-        }
-
-        public Temporal? Tge(TText temp)
-        {
-            using var _held = MEOSHold.Of(this, temp);
-
-            return MEOSFactory.WrapTemporal(Meos.TgeTextTtext(this.Ptr, temp.Ptr));
-        }
-
-        public Temporal? Tgt(TText temp)
-        {
-            using var _held = MEOSHold.Of(this, temp);
-
-            return MEOSFactory.WrapTemporal(Meos.TgtTextTtext(this.Ptr, temp.Ptr));
-        }
-
-        public Temporal? Tle(TText temp)
-        {
-            using var _held = MEOSHold.Of(this, temp);
-
-            return MEOSFactory.WrapTemporal(Meos.TleTextTtext(this.Ptr, temp.Ptr));
-        }
-
-        public Temporal? Tlt(TText temp)
-        {
-            using var _held = MEOSHold.Of(this, temp);
-
-            return MEOSFactory.WrapTemporal(Meos.TltTextTtext(this.Ptr, temp.Ptr));
-        }
-
-        public Temporal? Tne(TText temp)
-        {
-            using var _held = MEOSHold.Of(this, temp);
-
-            return MEOSFactory.WrapTemporal(Meos.TneTextTtext(this.Ptr, temp.Ptr));
         }
 
         public Set? ToSet()

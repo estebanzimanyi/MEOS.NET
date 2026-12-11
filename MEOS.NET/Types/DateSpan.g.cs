@@ -128,6 +128,13 @@ namespace MEOS.NET.Types
             return MEOSFactory.WrapSpan(Meos.IntersectionSpanDate(this.Ptr, MEOSConvert.ToDateADT(d)));
         }
 
+        public SpanSet? Intersection(DateSet set)
+        {
+            using var _held = MEOSHold.Of(this, set);
+
+            return MEOSFactory.WrapSpanSet(Meos.IntersectionSpanSet(this.Ptr, set.Ptr));
+        }
+
         public Span? Intersection(DateSpan s2)
         {
             using var _held = MEOSHold.Of(this, s2);
@@ -168,6 +175,13 @@ namespace MEOS.NET.Types
             using var _held = MEOSHold.Of(this);
 
             return MEOSFactory.WrapSpanSet(Meos.MinusSpanDate(this.Ptr, MEOSConvert.ToDateADT(d)));
+        }
+
+        public SpanSet? Minus(DateSet set)
+        {
+            using var _held = MEOSHold.Of(this, set);
+
+            return MEOSFactory.WrapSpanSet(Meos.MinusSpanSet(this.Ptr, set.Ptr));
         }
 
         public SpanSet? Minus(DateSpan s2)
@@ -289,6 +303,13 @@ namespace MEOS.NET.Types
             return MEOSFactory.WrapSpanSet(Meos.UnionSpanDate(this.Ptr, MEOSConvert.ToDateADT(d)));
         }
 
+        public SpanSet? Union(DateSet set)
+        {
+            using var _held = MEOSHold.Of(this, set);
+
+            return MEOSFactory.WrapSpanSet(Meos.UnionSpanSet(this.Ptr, set.Ptr));
+        }
+
         public SpanSet? Union(DateSpan s2)
         {
             using var _held = MEOSHold.Of(this, s2);
@@ -308,6 +329,13 @@ namespace MEOS.NET.Types
             using var _held = MEOSHold.Of(this);
 
             return MEOSConvert.ToDateOnly(Meos.DatespanUpper(this.Ptr));
+        }
+
+        public Set? Weekdays(int weekdays)
+        {
+            using var _held = MEOSHold.Of(this);
+
+            return MEOSFactory.WrapSet(Meos.DatespanWeekdays(this.Ptr, weekdays));
         }
 
         public static Span? FromDate(DateOnly d)
