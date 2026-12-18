@@ -153,6 +153,13 @@ namespace MEOS.NET.Types
             return Meos.SpanHashExtended(this.Ptr, seed);
         }
 
+        public SpanSet? Intersection(Set set)
+        {
+            using var _held = MEOSHold.Of(this, set);
+
+            return MEOSFactory.WrapSpanSet(Meos.IntersectionSpanSet(this.Ptr, set.Ptr));
+        }
+
         public Span? Intersection(Span s2)
         {
             using var _held = MEOSHold.Of(this, s2);
@@ -200,6 +207,13 @@ namespace MEOS.NET.Types
             using var _held = MEOSHold.Of(this, s2);
 
             return Meos.SpanLt(this.Ptr, s2.Ptr);
+        }
+
+        public SpanSet? Minus(Set set)
+        {
+            using var _held = MEOSHold.Of(this, set);
+
+            return MEOSFactory.WrapSpanSet(Meos.MinusSpanSet(this.Ptr, set.Ptr));
         }
 
         public SpanSet? Minus(Span s2)
@@ -328,6 +342,13 @@ namespace MEOS.NET.Types
             using var _held = MEOSHold.Of(this);
 
             return MEOSFactory.WrapTBox(Meos.SpanToTbox(this.Ptr));
+        }
+
+        public SpanSet? Union(Set set)
+        {
+            using var _held = MEOSHold.Of(this, set);
+
+            return MEOSFactory.WrapSpanSet(Meos.UnionSpanSet(this.Ptr, set.Ptr));
         }
 
         public SpanSet? Union(Span s2)

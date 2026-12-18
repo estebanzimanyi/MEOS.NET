@@ -67,6 +67,20 @@ namespace MEOS.NET.Types
             return MEOSConvert.ToStruct<Interval>(Meos.DistanceTstzsetTstzset(this.Ptr, s2.Ptr));
         }
 
+        public Interval? Distance(TsTzSpan s)
+        {
+            using var _held = MEOSHold.Of(this, s);
+
+            return MEOSConvert.ToStruct<Interval>(Meos.DistanceTstzsetTstzspan(this.Ptr, s.Ptr));
+        }
+
+        public Interval? Distance(TsTzSpanSet ss)
+        {
+            using var _held = MEOSHold.Of(this, ss);
+
+            return MEOSConvert.ToStruct<Interval>(Meos.DistanceTstzsetTstzspanset(this.Ptr, ss.Ptr));
+        }
+
         public DateTime EndValue()
         {
             using var _held = MEOSHold.Of(this);
@@ -88,6 +102,20 @@ namespace MEOS.NET.Types
             return MEOSFactory.WrapSet(Meos.IntersectionSetSet(this.Ptr, s2.Ptr));
         }
 
+        public SpanSet? Intersection(TsTzSpan s)
+        {
+            using var _held = MEOSHold.Of(this, s);
+
+            return MEOSFactory.WrapSpanSet(Meos.IntersectionSetSpan(this.Ptr, s.Ptr));
+        }
+
+        public SpanSet? Intersection(TsTzSpanSet ss)
+        {
+            using var _held = MEOSHold.Of(this, ss);
+
+            return MEOSFactory.WrapSpanSet(Meos.IntersectionSetSpanset(this.Ptr, ss.Ptr));
+        }
+
         public bool Left(TsTzSet s2)
         {
             using var _held = MEOSHold.Of(this, s2);
@@ -107,6 +135,20 @@ namespace MEOS.NET.Types
             using var _held = MEOSHold.Of(this, s2);
 
             return MEOSFactory.WrapSet(Meos.MinusSetSet(this.Ptr, s2.Ptr));
+        }
+
+        public SpanSet? Minus(TsTzSpan s)
+        {
+            using var _held = MEOSHold.Of(this, s);
+
+            return MEOSFactory.WrapSpanSet(Meos.MinusSetSpan(this.Ptr, s.Ptr));
+        }
+
+        public SpanSet? Minus(TsTzSpanSet ss)
+        {
+            using var _held = MEOSHold.Of(this, ss);
+
+            return MEOSFactory.WrapSpanSet(Meos.MinusSetSpanset(this.Ptr, ss.Ptr));
         }
 
         public bool Overafter(DateTime t)
@@ -251,6 +293,20 @@ namespace MEOS.NET.Types
             using var _held = MEOSHold.Of(this, s2);
 
             return MEOSFactory.WrapSet(Meos.UnionSetSet(this.Ptr, s2.Ptr));
+        }
+
+        public SpanSet? Union(TsTzSpan s)
+        {
+            using var _held = MEOSHold.Of(this, s);
+
+            return MEOSFactory.WrapSpanSet(Meos.UnionSetSpan(this.Ptr, s.Ptr));
+        }
+
+        public SpanSet? Union(TsTzSpanSet ss)
+        {
+            using var _held = MEOSHold.Of(this, ss);
+
+            return MEOSFactory.WrapSpanSet(Meos.UnionSetSpanset(this.Ptr, ss.Ptr));
         }
 
         public DateTime? ValueN(int n)

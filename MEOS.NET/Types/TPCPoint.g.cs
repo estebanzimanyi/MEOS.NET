@@ -18,35 +18,35 @@ namespace MEOS.NET.Types
         public override string ToString()
             => this.AsText(15);
 
-        public int AlwaysEq(PCPoint pt)
+        public int AEqual(PCPoint pt)
         {
             using var _held = MEOSHold.Of(this, pt);
 
             return Meos.AlwaysEqTpcpointPcpoint(this.Ptr, pt.Ptr);
         }
 
-        public int AlwaysEq(TPCPoint temp2)
+        public int AEqual(TPCPoint temp2)
         {
             using var _held = MEOSHold.Of(this, temp2);
 
             return Meos.AlwaysEqTpcpointTpcpoint(this.Ptr, temp2.Ptr);
         }
 
-        public int AlwaysNe(PCPoint pt)
+        public int ANotEqual(PCPoint pt)
         {
             using var _held = MEOSHold.Of(this, pt);
 
             return Meos.AlwaysNeTpcpointPcpoint(this.Ptr, pt.Ptr);
         }
 
-        public int AlwaysNe(TPCPoint temp2)
+        public int ANotEqual(TPCPoint temp2)
         {
             using var _held = MEOSHold.Of(this, temp2);
 
             return Meos.AlwaysNeTpcpointTpcpoint(this.Ptr, temp2.Ptr);
         }
 
-        public int AlwaysOverlaps(TPCBox bbox)
+        public int AOverlaps(TPCBox bbox)
         {
             using var _held = MEOSHold.Of(this, bbox);
 
@@ -67,6 +67,20 @@ namespace MEOS.NET.Types
             return MEOSFactory.WrapTemporal(Meos.TpcpointAtValue(this.Ptr, pt.Ptr));
         }
 
+        public int EEqual(PCPoint pt)
+        {
+            using var _held = MEOSHold.Of(this, pt);
+
+            return Meos.EverEqTpcpointPcpoint(this.Ptr, pt.Ptr);
+        }
+
+        public int EEqual(TPCPoint temp2)
+        {
+            using var _held = MEOSHold.Of(this, temp2);
+
+            return Meos.EverEqTpcpointTpcpoint(this.Ptr, temp2.Ptr);
+        }
+
         public bool EIntersects(Geometry gs)
         {
             using var _held = MEOSHold.Of(this, gs);
@@ -74,46 +88,32 @@ namespace MEOS.NET.Types
             return Meos.EintersectsTpcpointGeo(this.Ptr, gs.Ptr);
         }
 
-        public PCPoint? EndValue()
-        {
-            using var _held = MEOSHold.Of(this);
-
-            return MEOSFactory.WrapPCPoint(Meos.TpcpointEndValue(this.Ptr));
-        }
-
-        public int EverEq(PCPoint pt)
-        {
-            using var _held = MEOSHold.Of(this, pt);
-
-            return Meos.EverEqTpcpointPcpoint(this.Ptr, pt.Ptr);
-        }
-
-        public int EverEq(TPCPoint temp2)
-        {
-            using var _held = MEOSHold.Of(this, temp2);
-
-            return Meos.EverEqTpcpointTpcpoint(this.Ptr, temp2.Ptr);
-        }
-
-        public int EverNe(PCPoint pt)
+        public int ENotEqual(PCPoint pt)
         {
             using var _held = MEOSHold.Of(this, pt);
 
             return Meos.EverNeTpcpointPcpoint(this.Ptr, pt.Ptr);
         }
 
-        public int EverNe(TPCPoint temp2)
+        public int ENotEqual(TPCPoint temp2)
         {
             using var _held = MEOSHold.Of(this, temp2);
 
             return Meos.EverNeTpcpointTpcpoint(this.Ptr, temp2.Ptr);
         }
 
-        public int EverOverlaps(TPCBox bbox)
+        public int EOverlaps(TPCBox bbox)
         {
             using var _held = MEOSHold.Of(this, bbox);
 
             return Meos.EverOverlapsTpcpointTpcbox(this.Ptr, bbox.Ptr);
+        }
+
+        public PCPoint? EndValue()
+        {
+            using var _held = MEOSHold.Of(this);
+
+            return MEOSFactory.WrapPCPoint(Meos.TpcpointEndValue(this.Ptr));
         }
 
         public Temporal? GetDim(string name)
@@ -179,28 +179,28 @@ namespace MEOS.NET.Types
             return MEOSFactory.WrapPCPoint(Meos.TpcpointStartValue(this.Ptr));
         }
 
-        public Temporal? Teq(PCPoint pt)
+        public Temporal? TEqual(PCPoint pt)
         {
             using var _held = MEOSHold.Of(this, pt);
 
             return MEOSFactory.WrapTemporal(Meos.TeqTpcpointPcpoint(this.Ptr, pt.Ptr));
         }
 
-        public Temporal? Teq(TPCPoint temp2)
+        public Temporal? TEqual(TPCPoint temp2)
         {
             using var _held = MEOSHold.Of(this, temp2);
 
             return MEOSFactory.WrapTemporal(Meos.TeqTemporalTemporal(this.Ptr, temp2.Ptr));
         }
 
-        public Temporal? Tne(PCPoint pt)
+        public Temporal? TNotEqual(PCPoint pt)
         {
             using var _held = MEOSHold.Of(this, pt);
 
             return MEOSFactory.WrapTemporal(Meos.TneTpcpointPcpoint(this.Ptr, pt.Ptr));
         }
 
-        public Temporal? Tne(TPCPoint temp2)
+        public Temporal? TNotEqual(TPCPoint temp2)
         {
             using var _held = MEOSHold.Of(this, temp2);
 

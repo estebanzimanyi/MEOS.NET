@@ -148,6 +148,20 @@ namespace MEOS.NET.Types
             return Meos.NsegmentGt(this.Ptr, ns2.Ptr);
         }
 
+        public uint Hash()
+        {
+            using var _held = MEOSHold.Of(this);
+
+            return Meos.NsegmentHash(this.Ptr);
+        }
+
+        public ulong HashExtended(ulong seed)
+        {
+            using var _held = MEOSHold.Of(this);
+
+            return Meos.NsegmentHashExtended(this.Ptr, seed);
+        }
+
         public bool Le(NSegment ns2)
         {
             using var _held = MEOSHold.Of(this, ns2);
