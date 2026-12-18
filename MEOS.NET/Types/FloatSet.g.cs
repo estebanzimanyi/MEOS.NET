@@ -60,6 +60,20 @@ namespace MEOS.NET.Types
             return Meos.DistanceFloatsetFloatset(this.Ptr, s2.Ptr);
         }
 
+        public double Distance(FloatSpan s)
+        {
+            using var _held = MEOSHold.Of(this, s);
+
+            return Meos.DistanceFloatsetFloatspan(this.Ptr, s.Ptr);
+        }
+
+        public double Distance(FloatSpanSet ss)
+        {
+            using var _held = MEOSHold.Of(this, ss);
+
+            return Meos.DistanceFloatsetFloatspanset(this.Ptr, ss.Ptr);
+        }
+
         public double Distance(double d)
         {
             using var _held = MEOSHold.Of(this);
@@ -95,6 +109,20 @@ namespace MEOS.NET.Types
             return MEOSFactory.WrapSet(Meos.IntersectionSetSet(this.Ptr, s2.Ptr));
         }
 
+        public SpanSet? Intersection(FloatSpan s)
+        {
+            using var _held = MEOSHold.Of(this, s);
+
+            return MEOSFactory.WrapSpanSet(Meos.IntersectionSetSpan(this.Ptr, s.Ptr));
+        }
+
+        public SpanSet? Intersection(FloatSpanSet ss)
+        {
+            using var _held = MEOSHold.Of(this, ss);
+
+            return MEOSFactory.WrapSpanSet(Meos.IntersectionSetSpanset(this.Ptr, ss.Ptr));
+        }
+
         public bool Left(double d)
         {
             using var _held = MEOSHold.Of(this);
@@ -121,6 +149,20 @@ namespace MEOS.NET.Types
             using var _held = MEOSHold.Of(this, s2);
 
             return MEOSFactory.WrapSet(Meos.MinusSetSet(this.Ptr, s2.Ptr));
+        }
+
+        public SpanSet? Minus(FloatSpan s)
+        {
+            using var _held = MEOSHold.Of(this, s);
+
+            return MEOSFactory.WrapSpanSet(Meos.MinusSetSpan(this.Ptr, s.Ptr));
+        }
+
+        public SpanSet? Minus(FloatSpanSet ss)
+        {
+            using var _held = MEOSHold.Of(this, ss);
+
+            return MEOSFactory.WrapSpanSet(Meos.MinusSetSpanset(this.Ptr, ss.Ptr));
         }
 
         public bool Overlaps(FloatSet s2)
@@ -226,6 +268,20 @@ namespace MEOS.NET.Types
             using var _held = MEOSHold.Of(this, s2);
 
             return MEOSFactory.WrapSet(Meos.UnionSetSet(this.Ptr, s2.Ptr));
+        }
+
+        public SpanSet? Union(FloatSpan s)
+        {
+            using var _held = MEOSHold.Of(this, s);
+
+            return MEOSFactory.WrapSpanSet(Meos.UnionSetSpan(this.Ptr, s.Ptr));
+        }
+
+        public SpanSet? Union(FloatSpanSet ss)
+        {
+            using var _held = MEOSHold.Of(this, ss);
+
+            return MEOSFactory.WrapSpanSet(Meos.UnionSetSpanset(this.Ptr, ss.Ptr));
         }
 
         public double? ValueN(int n)

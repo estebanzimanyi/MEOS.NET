@@ -60,6 +60,20 @@ namespace MEOS.NET.Types
             return Meos.DistanceDatesetDateset(this.Ptr, s2.Ptr);
         }
 
+        public int Distance(DateSpan s)
+        {
+            using var _held = MEOSHold.Of(this, s);
+
+            return Meos.DistanceDatesetDatespan(this.Ptr, s.Ptr);
+        }
+
+        public int Distance(DateSpanSet ss)
+        {
+            using var _held = MEOSHold.Of(this, ss);
+
+            return Meos.DistanceDatesetDatespanset(this.Ptr, ss.Ptr);
+        }
+
         public int Distance(DateOnly d)
         {
             using var _held = MEOSHold.Of(this);
@@ -88,6 +102,20 @@ namespace MEOS.NET.Types
             return MEOSFactory.WrapSet(Meos.IntersectionSetSet(this.Ptr, s2.Ptr));
         }
 
+        public SpanSet? Intersection(DateSpan s)
+        {
+            using var _held = MEOSHold.Of(this, s);
+
+            return MEOSFactory.WrapSpanSet(Meos.IntersectionSetSpan(this.Ptr, s.Ptr));
+        }
+
+        public SpanSet? Intersection(DateSpanSet ss)
+        {
+            using var _held = MEOSHold.Of(this, ss);
+
+            return MEOSFactory.WrapSpanSet(Meos.IntersectionSetSpanset(this.Ptr, ss.Ptr));
+        }
+
         public bool Left(DateSet s2)
         {
             using var _held = MEOSHold.Of(this, s2);
@@ -107,6 +135,20 @@ namespace MEOS.NET.Types
             using var _held = MEOSHold.Of(this, s2);
 
             return MEOSFactory.WrapSet(Meos.MinusSetSet(this.Ptr, s2.Ptr));
+        }
+
+        public SpanSet? Minus(DateSpan s)
+        {
+            using var _held = MEOSHold.Of(this, s);
+
+            return MEOSFactory.WrapSpanSet(Meos.MinusSetSpan(this.Ptr, s.Ptr));
+        }
+
+        public SpanSet? Minus(DateSpanSet ss)
+        {
+            using var _held = MEOSHold.Of(this, ss);
+
+            return MEOSFactory.WrapSpanSet(Meos.MinusSetSpanset(this.Ptr, ss.Ptr));
         }
 
         public Set? Origins(Text zone)
@@ -205,6 +247,20 @@ namespace MEOS.NET.Types
             using var _held = MEOSHold.Of(this, s2);
 
             return MEOSFactory.WrapSet(Meos.UnionSetSet(this.Ptr, s2.Ptr));
+        }
+
+        public SpanSet? Union(DateSpan s)
+        {
+            using var _held = MEOSHold.Of(this, s);
+
+            return MEOSFactory.WrapSpanSet(Meos.UnionSetSpan(this.Ptr, s.Ptr));
+        }
+
+        public SpanSet? Union(DateSpanSet ss)
+        {
+            using var _held = MEOSHold.Of(this, ss);
+
+            return MEOSFactory.WrapSpanSet(Meos.UnionSetSpanset(this.Ptr, ss.Ptr));
         }
 
         public DateOnly? ValueN(int n)

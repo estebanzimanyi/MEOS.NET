@@ -18,7 +18,7 @@ namespace MEOS.NET.Types
         public override string ToString()
             => this.AsText(15);
 
-        public int AlwaysEq(TS2Cell temp)
+        public int AEqual(TS2Cell temp)
         {
             using var _held = MEOSHold.Of(this, temp);
 
@@ -60,18 +60,18 @@ namespace MEOS.NET.Types
             return MEOSFactory.WrapSet(Meos.S2cellsetCoverCells(this.Ptr, resolution));
         }
 
+        public int EEqual(TS2Cell temp)
+        {
+            using var _held = MEOSHold.Of(this, temp);
+
+            return Meos.EverEqS2cellsetTs2cell(this.Ptr, temp.Ptr);
+        }
+
         public S2Cell EndValue()
         {
             using var _held = MEOSHold.Of(this);
 
             return new S2Cell(Meos.S2cellsetEndValue(this.Ptr));
-        }
-
-        public int EverEq(TS2Cell temp)
-        {
-            using var _held = MEOSHold.Of(this, temp);
-
-            return Meos.EverEqS2cellsetTs2cell(this.Ptr, temp.Ptr);
         }
 
         public Set? Intersection(S2Cell cell)

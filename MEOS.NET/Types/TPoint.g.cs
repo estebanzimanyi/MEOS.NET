@@ -14,6 +14,13 @@ namespace MEOS.NET.Types
     {
         internal TPoint(IntPtr ptr, MEOSHandle? owner = null) : base(ptr, owner) { }
 
+        public int ATouches(Geo gs)
+        {
+            using var _held = MEOSHold.Of(this, gs);
+
+            return Meos.AtouchesTpointGeo(this.Ptr, gs.Ptr);
+        }
+
         public Temporal? AngularDifference()
         {
             using var _held = MEOSHold.Of(this);
@@ -85,6 +92,13 @@ namespace MEOS.NET.Types
             {
                 Marshal.FreeHGlobal(_result);
             }
+        }
+
+        public int ETouches(Geo gs)
+        {
+            using var _held = MEOSHold.Of(this, gs);
+
+            return Meos.EtouchesTpointGeo(this.Ptr, gs.Ptr);
         }
 
         public Temporal? GetX()

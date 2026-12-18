@@ -18,6 +18,13 @@ namespace MEOS.NET.Types
         public override string ToString()
             => this.AsText(15);
 
+        public Set? Concat(Text txt)
+        {
+            using var _held = MEOSHold.Of(this, txt);
+
+            return MEOSFactory.WrapSet(Meos.TextcatTextsetText(this.Ptr, txt.Ptr));
+        }
+
         public bool Contained(TextSet s2)
         {
             using var _held = MEOSHold.Of(this, s2);
@@ -156,13 +163,6 @@ namespace MEOS.NET.Types
             using var _held = MEOSHold.Of(this);
 
             return MEOSFactory.WrapText(Meos.TextsetStartValue(this.Ptr));
-        }
-
-        public Set? Textcat(Text txt)
-        {
-            using var _held = MEOSHold.Of(this, txt);
-
-            return MEOSFactory.WrapSet(Meos.TextcatTextsetText(this.Ptr, txt.Ptr));
         }
 
         public Set? ToJsonbset()
