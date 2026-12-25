@@ -73,14 +73,14 @@ namespace MEOS.NET.Functions
         public static IntPtr H3GridDisk(ulong origin, int k)
             => SafeExecution<IntPtr>(() => Native.H3GridDisk(origin, k));
 
-        public static IntPtr H3CellToChildren(ulong origin, int childRes)
-            => SafeExecution<IntPtr>(() => Native.H3CellToChildren(origin, childRes));
+        public static IntPtr H3CellToChildren(ulong origin, int resolution)
+            => SafeExecution<IntPtr>(() => Native.H3CellToChildren(origin, resolution));
 
         public static IntPtr H3CompactCells(IntPtr cells)
             => SafeExecution<IntPtr>(() => Native.H3CompactCells(cells));
 
-        public static IntPtr H3UncompactCells(IntPtr cells, int res)
-            => SafeExecution<IntPtr>(() => Native.H3UncompactCells(cells, res));
+        public static IntPtr H3UncompactCells(IntPtr cells, int resolution)
+            => SafeExecution<IntPtr>(() => Native.H3UncompactCells(cells, resolution));
 
         public static IntPtr H3GridRing(ulong origin, int k)
             => SafeExecution<IntPtr>(() => Native.H3GridRing(origin, k));
@@ -128,8 +128,8 @@ namespace MEOS.NET.Functions
         public static uint H3indexGetResolution(ulong cell)
             => SafeExecution<uint>(() => Native.H3indexGetResolution(cell));
 
-        public static ulong H3indexCellToParent(ulong cell, uint parent_resolution)
-            => SafeExecution<ulong>(() => Native.H3indexCellToParent(cell, parent_resolution));
+        public static ulong H3indexCellToParent(ulong cell, uint resolution)
+            => SafeExecution<ulong>(() => Native.H3indexCellToParent(cell, resolution));
 
         public static IntPtr H3indexCellToPoint(ulong cell)
             => SafeExecution<IntPtr>(() => Native.H3indexCellToPoint(cell));
@@ -284,17 +284,11 @@ namespace MEOS.NET.Functions
         public static IntPtr TeqTh3indexH3index(IntPtr temp, ulong cell)
             => SafeExecution<IntPtr>(() => Native.TeqTh3indexH3index(temp, cell));
 
-        public static IntPtr TeqTh3indexTh3index(IntPtr temp1, IntPtr temp2)
-            => SafeExecution<IntPtr>(() => Native.TeqTh3indexTh3index(temp1, temp2));
-
         public static IntPtr TneH3indexTh3index(ulong cell, IntPtr temp)
             => SafeExecution<IntPtr>(() => Native.TneH3indexTh3index(cell, temp));
 
         public static IntPtr TneTh3indexH3index(IntPtr temp, ulong cell)
             => SafeExecution<IntPtr>(() => Native.TneTh3indexH3index(temp, cell));
-
-        public static IntPtr TneTh3indexTh3index(IntPtr temp1, IntPtr temp2)
-            => SafeExecution<IntPtr>(() => Native.TneTh3indexTh3index(temp1, temp2));
 
         public static IntPtr Th3indexGetBaseCellNumber(IntPtr temp)
             => SafeExecution<IntPtr>(() => Native.Th3indexGetBaseCellNumber(temp));
@@ -314,11 +308,11 @@ namespace MEOS.NET.Functions
         public static IntPtr Th3indexCellToCenterChildNext(IntPtr temp)
             => SafeExecution<IntPtr>(() => Native.Th3indexCellToCenterChildNext(temp));
 
-        public static IntPtr Th3indexCellToChildPos(IntPtr temp, int parent_res)
-            => SafeExecution<IntPtr>(() => Native.Th3indexCellToChildPos(temp, parent_res));
+        public static IntPtr Th3indexCellToChildPos(IntPtr temp, int resolution)
+            => SafeExecution<IntPtr>(() => Native.Th3indexCellToChildPos(temp, resolution));
 
-        public static IntPtr Th3indexChildPosToCell(IntPtr child_pos, IntPtr parent, int child_res)
-            => SafeExecution<IntPtr>(() => Native.Th3indexChildPosToCell(child_pos, parent, child_res));
+        public static IntPtr Th3indexChildPosToCell(IntPtr child_pos, IntPtr parent, int resolution)
+            => SafeExecution<IntPtr>(() => Native.Th3indexChildPosToCell(child_pos, parent, resolution));
 
         public static IntPtr TgeogpointToTh3index(IntPtr temp, int resolution, bool border_inc)
             => SafeExecution<IntPtr>(() => Native.TgeogpointToTh3index(temp, resolution, border_inc));

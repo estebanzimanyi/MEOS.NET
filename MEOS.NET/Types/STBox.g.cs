@@ -12,11 +12,92 @@ namespace MEOS.NET.Types
     [System.CodeDom.Compiler.GeneratedCode("MEOS.NET.ObjectGen", "0.1.0")]
     public class STBox : Box
     {
-        internal STBox(IntPtr ptr, MEOSHandle? owner = null) : base(ptr, owner) { }
+        /// <summary>The value at <paramref name="ptr"/>, owned by
+        /// <paramref name="owner"/>, or by a new owner releasing it with
+        /// <c>meos_free</c> where none is given.</summary>
+        internal STBox(IntPtr ptr, MEOSHandle? owner = null)
+            : base(ptr, owner ?? new MEOSHandle(ptr, static p => Meos.MeosFree(p))) { }
 
         /// <summary>The text MEOS writes this value as.</summary>
         public override string ToString()
             => this.AsText(15);
+
+        public int AOverlaps(TGeo temp)
+        {
+            using var _held = MEOSHold.Of(this, temp);
+
+            return Meos.AlwaysOverlapsStboxTgeo(this.Ptr, temp.Ptr);
+        }
+
+        public int AOverlaps(TCBuffer temp)
+        {
+            using var _held = MEOSHold.Of(this, temp);
+
+            return Meos.AlwaysOverlapsStboxTcbuffer(this.Ptr, temp.Ptr);
+        }
+
+        public int AOverlaps(TQuadbin temp)
+        {
+            using var _held = MEOSHold.Of(this, temp);
+
+            return Meos.AlwaysOverlapsStboxTcellindex(this.Ptr, temp.Ptr);
+        }
+
+        public int AOverlaps(TNPoint temp)
+        {
+            using var _held = MEOSHold.Of(this, temp);
+
+            return Meos.AlwaysOverlapsStboxTnpoint(this.Ptr, temp.Ptr);
+        }
+
+        public int AOverlaps(TPose temp)
+        {
+            using var _held = MEOSHold.Of(this, temp);
+
+            return Meos.AlwaysOverlapsStboxTpose(this.Ptr, temp.Ptr);
+        }
+
+        public int AOverlaps(TPoseChain temp)
+        {
+            using var _held = MEOSHold.Of(this, temp);
+
+            return Meos.AlwaysOverlapsStboxTposechain(this.Ptr, temp.Ptr);
+        }
+
+        public int AOverlaps(TRGeometry temp)
+        {
+            using var _held = MEOSHold.Of(this, temp);
+
+            return Meos.AlwaysOverlapsStboxTrgeometry(this.Ptr, temp.Ptr);
+        }
+
+        public int AOverlaps(TGeogPoint temp)
+        {
+            using var _held = MEOSHold.Of(this, temp);
+
+            return Meos.AlwaysOverlapsStboxTgeo(this.Ptr, temp.Ptr);
+        }
+
+        public int AOverlaps(TGeography temp)
+        {
+            using var _held = MEOSHold.Of(this, temp);
+
+            return Meos.AlwaysOverlapsStboxTgeo(this.Ptr, temp.Ptr);
+        }
+
+        public int AOverlaps(TGeomPoint temp)
+        {
+            using var _held = MEOSHold.Of(this, temp);
+
+            return Meos.AlwaysOverlapsStboxTgeo(this.Ptr, temp.Ptr);
+        }
+
+        public int AOverlaps(TGeometry temp)
+        {
+            using var _held = MEOSHold.Of(this, temp);
+
+            return Meos.AlwaysOverlapsStboxTgeo(this.Ptr, temp.Ptr);
+        }
 
         public bool Above(STBox box2)
         {
@@ -33,6 +114,20 @@ namespace MEOS.NET.Types
         }
 
         public bool Above(TCBuffer temp)
+        {
+            using var _held = MEOSHold.Of(this, temp);
+
+            return Meos.AboveStboxTspatial(this.Ptr, temp.Ptr);
+        }
+
+        public bool Above(TGeogPoint temp)
+        {
+            using var _held = MEOSHold.Of(this, temp);
+
+            return Meos.AboveStboxTspatial(this.Ptr, temp.Ptr);
+        }
+
+        public bool Above(TGeography temp)
         {
             using var _held = MEOSHold.Of(this, temp);
 
@@ -107,6 +202,20 @@ namespace MEOS.NET.Types
             using var _held = MEOSHold.Of(this, box2);
 
             return Meos.AdjacentStboxStbox(this.Ptr, box2.Ptr);
+        }
+
+        public bool Adjacent(TsTzSpan s)
+        {
+            using var _held = MEOSHold.Of(this, s);
+
+            return Meos.AdjacentStboxTstzspan(this.Ptr, s.Ptr);
+        }
+
+        public bool Adjacent(TsTzSpanSet ss)
+        {
+            using var _held = MEOSHold.Of(this, ss);
+
+            return Meos.AdjacentStboxTstzspanset(this.Ptr, ss.Ptr);
         }
 
         public bool Adjacent(TSpatial temp)
@@ -207,6 +316,20 @@ namespace MEOS.NET.Types
             return Meos.AfterStboxStbox(this.Ptr, box2.Ptr);
         }
 
+        public bool After(TsTzSpan s)
+        {
+            using var _held = MEOSHold.Of(this, s);
+
+            return Meos.AfterStboxTstzspan(this.Ptr, s.Ptr);
+        }
+
+        public bool After(TsTzSpanSet ss)
+        {
+            using var _held = MEOSHold.Of(this, ss);
+
+            return Meos.AfterStboxTstzspanset(this.Ptr, ss.Ptr);
+        }
+
         public bool After(TSpatial temp)
         {
             using var _held = MEOSHold.Of(this, temp);
@@ -296,83 +419,6 @@ namespace MEOS.NET.Types
             using var _held = MEOSHold.Of(this, temp);
 
             return Meos.AfterStboxTspatial(this.Ptr, temp.Ptr);
-        }
-
-        public int AlwaysOverlaps(TGeo temp)
-        {
-            using var _held = MEOSHold.Of(this, temp);
-
-            return Meos.AlwaysOverlapsStboxTgeo(this.Ptr, temp.Ptr);
-        }
-
-        public int AlwaysOverlaps(TCBuffer temp)
-        {
-            using var _held = MEOSHold.Of(this, temp);
-
-            return Meos.AlwaysOverlapsStboxTcbuffer(this.Ptr, temp.Ptr);
-        }
-
-        public int AlwaysOverlaps(TQuadbin temp)
-        {
-            using var _held = MEOSHold.Of(this, temp);
-
-            return Meos.AlwaysOverlapsStboxTcellindex(this.Ptr, temp.Ptr);
-        }
-
-        public int AlwaysOverlaps(TNPoint temp)
-        {
-            using var _held = MEOSHold.Of(this, temp);
-
-            return Meos.AlwaysOverlapsStboxTnpoint(this.Ptr, temp.Ptr);
-        }
-
-        public int AlwaysOverlaps(TPose temp)
-        {
-            using var _held = MEOSHold.Of(this, temp);
-
-            return Meos.AlwaysOverlapsStboxTpose(this.Ptr, temp.Ptr);
-        }
-
-        public int AlwaysOverlaps(TPoseChain temp)
-        {
-            using var _held = MEOSHold.Of(this, temp);
-
-            return Meos.AlwaysOverlapsStboxTposechain(this.Ptr, temp.Ptr);
-        }
-
-        public int AlwaysOverlaps(TRGeometry temp)
-        {
-            using var _held = MEOSHold.Of(this, temp);
-
-            return Meos.AlwaysOverlapsStboxTrgeometry(this.Ptr, temp.Ptr);
-        }
-
-        public int AlwaysOverlaps(TGeogPoint temp)
-        {
-            using var _held = MEOSHold.Of(this, temp);
-
-            return Meos.AlwaysOverlapsStboxTgeo(this.Ptr, temp.Ptr);
-        }
-
-        public int AlwaysOverlaps(TGeography temp)
-        {
-            using var _held = MEOSHold.Of(this, temp);
-
-            return Meos.AlwaysOverlapsStboxTgeo(this.Ptr, temp.Ptr);
-        }
-
-        public int AlwaysOverlaps(TGeomPoint temp)
-        {
-            using var _held = MEOSHold.Of(this, temp);
-
-            return Meos.AlwaysOverlapsStboxTgeo(this.Ptr, temp.Ptr);
-        }
-
-        public int AlwaysOverlaps(TGeometry temp)
-        {
-            using var _held = MEOSHold.Of(this, temp);
-
-            return Meos.AlwaysOverlapsStboxTgeo(this.Ptr, temp.Ptr);
         }
 
         public double Area(bool spheroid)
@@ -526,6 +572,20 @@ namespace MEOS.NET.Types
             return Meos.BeforeStboxStbox(this.Ptr, box2.Ptr);
         }
 
+        public bool Before(TsTzSpan s)
+        {
+            using var _held = MEOSHold.Of(this, s);
+
+            return Meos.BeforeStboxTstzspan(this.Ptr, s.Ptr);
+        }
+
+        public bool Before(TsTzSpanSet ss)
+        {
+            using var _held = MEOSHold.Of(this, ss);
+
+            return Meos.BeforeStboxTstzspanset(this.Ptr, ss.Ptr);
+        }
+
         public bool Before(TSpatial temp)
         {
             using var _held = MEOSHold.Of(this, temp);
@@ -638,6 +698,20 @@ namespace MEOS.NET.Types
             return Meos.BelowStboxTspatial(this.Ptr, temp.Ptr);
         }
 
+        public bool Below(TGeogPoint temp)
+        {
+            using var _held = MEOSHold.Of(this, temp);
+
+            return Meos.BelowStboxTspatial(this.Ptr, temp.Ptr);
+        }
+
+        public bool Below(TGeography temp)
+        {
+            using var _held = MEOSHold.Of(this, temp);
+
+            return Meos.BelowStboxTspatial(this.Ptr, temp.Ptr);
+        }
+
         public bool Below(TGeomPoint temp)
         {
             using var _held = MEOSHold.Of(this, temp);
@@ -713,6 +787,20 @@ namespace MEOS.NET.Types
             using var _held = MEOSHold.Of(this, box2);
 
             return Meos.ContainedStboxStbox(this.Ptr, box2.Ptr);
+        }
+
+        public bool Contained(TsTzSpan s)
+        {
+            using var _held = MEOSHold.Of(this, s);
+
+            return Meos.ContainedStboxTstzspan(this.Ptr, s.Ptr);
+        }
+
+        public bool Contained(TsTzSpanSet ss)
+        {
+            using var _held = MEOSHold.Of(this, ss);
+
+            return Meos.ContainedStboxTstzspanset(this.Ptr, ss.Ptr);
         }
 
         public bool Contained(TSpatial temp)
@@ -813,6 +901,20 @@ namespace MEOS.NET.Types
             return Meos.ContainsStboxStbox(this.Ptr, box2.Ptr);
         }
 
+        public bool Contains(TsTzSpan s)
+        {
+            using var _held = MEOSHold.Of(this, s);
+
+            return Meos.ContainsStboxTstzspan(this.Ptr, s.Ptr);
+        }
+
+        public bool Contains(TsTzSpanSet ss)
+        {
+            using var _held = MEOSHold.Of(this, ss);
+
+            return Meos.ContainsStboxTstzspanset(this.Ptr, ss.Ptr);
+        }
+
         public bool Contains(TSpatial temp)
         {
             using var _held = MEOSHold.Of(this, temp);
@@ -911,88 +1013,88 @@ namespace MEOS.NET.Types
             return MEOSFactory.WrapSTBox(Meos.StboxCopy(this.Ptr));
         }
 
-        public bool Eq(STBox box2)
-        {
-            using var _held = MEOSHold.Of(this, box2);
-
-            return Meos.StboxEq(this.Ptr, box2.Ptr);
-        }
-
-        public int EverOverlaps(TGeo temp)
+        public int EOverlaps(TGeo temp)
         {
             using var _held = MEOSHold.Of(this, temp);
 
             return Meos.EverOverlapsStboxTgeo(this.Ptr, temp.Ptr);
         }
 
-        public int EverOverlaps(TCBuffer temp)
+        public int EOverlaps(TCBuffer temp)
         {
             using var _held = MEOSHold.Of(this, temp);
 
             return Meos.EverOverlapsStboxTcbuffer(this.Ptr, temp.Ptr);
         }
 
-        public int EverOverlaps(TQuadbin temp)
+        public int EOverlaps(TQuadbin temp)
         {
             using var _held = MEOSHold.Of(this, temp);
 
             return Meos.EverOverlapsStboxTcellindex(this.Ptr, temp.Ptr);
         }
 
-        public int EverOverlaps(TNPoint temp)
+        public int EOverlaps(TNPoint temp)
         {
             using var _held = MEOSHold.Of(this, temp);
 
             return Meos.EverOverlapsStboxTnpoint(this.Ptr, temp.Ptr);
         }
 
-        public int EverOverlaps(TPose temp)
+        public int EOverlaps(TPose temp)
         {
             using var _held = MEOSHold.Of(this, temp);
 
             return Meos.EverOverlapsStboxTpose(this.Ptr, temp.Ptr);
         }
 
-        public int EverOverlaps(TPoseChain temp)
+        public int EOverlaps(TPoseChain temp)
         {
             using var _held = MEOSHold.Of(this, temp);
 
             return Meos.EverOverlapsStboxTposechain(this.Ptr, temp.Ptr);
         }
 
-        public int EverOverlaps(TRGeometry temp)
+        public int EOverlaps(TRGeometry temp)
         {
             using var _held = MEOSHold.Of(this, temp);
 
             return Meos.EverOverlapsStboxTrgeometry(this.Ptr, temp.Ptr);
         }
 
-        public int EverOverlaps(TGeogPoint temp)
+        public int EOverlaps(TGeogPoint temp)
         {
             using var _held = MEOSHold.Of(this, temp);
 
             return Meos.EverOverlapsStboxTgeo(this.Ptr, temp.Ptr);
         }
 
-        public int EverOverlaps(TGeography temp)
+        public int EOverlaps(TGeography temp)
         {
             using var _held = MEOSHold.Of(this, temp);
 
             return Meos.EverOverlapsStboxTgeo(this.Ptr, temp.Ptr);
         }
 
-        public int EverOverlaps(TGeomPoint temp)
+        public int EOverlaps(TGeomPoint temp)
         {
             using var _held = MEOSHold.Of(this, temp);
 
             return Meos.EverOverlapsStboxTgeo(this.Ptr, temp.Ptr);
         }
 
-        public int EverOverlaps(TGeometry temp)
+        public int EOverlaps(TGeometry temp)
         {
             using var _held = MEOSHold.Of(this, temp);
 
             return Meos.EverOverlapsStboxTgeo(this.Ptr, temp.Ptr);
+        }
+
+        public bool Eq(STBox box2)
+        {
+            using var _held = MEOSHold.Of(this, box2);
+
+            return Meos.StboxEq(this.Ptr, box2.Ptr);
         }
 
         public STBox? ExpandSpace(double d)
@@ -1179,13 +1281,6 @@ namespace MEOS.NET.Types
             return Meos.LeftStboxTspatial(this.Ptr, temp.Ptr);
         }
 
-        public bool Left(TH3Index temp)
-        {
-            using var _held = MEOSHold.Of(this, temp);
-
-            return Meos.LeftStboxTspatial(this.Ptr, temp.Ptr);
-        }
-
         public bool Left(TNPoint temp)
         {
             using var _held = MEOSHold.Of(this, temp);
@@ -1215,13 +1310,6 @@ namespace MEOS.NET.Types
         }
 
         public bool Left(TRGeometry temp)
-        {
-            using var _held = MEOSHold.Of(this, temp);
-
-            return Meos.LeftStboxTspatial(this.Ptr, temp.Ptr);
-        }
-
-        public bool Left(TS2Cell temp)
         {
             using var _held = MEOSHold.Of(this, temp);
 
@@ -1298,6 +1386,20 @@ namespace MEOS.NET.Types
             return Meos.OveraboveStboxTspatial(this.Ptr, temp.Ptr);
         }
 
+        public bool Overabove(TGeogPoint temp)
+        {
+            using var _held = MEOSHold.Of(this, temp);
+
+            return Meos.OveraboveStboxTspatial(this.Ptr, temp.Ptr);
+        }
+
+        public bool Overabove(TGeography temp)
+        {
+            using var _held = MEOSHold.Of(this, temp);
+
+            return Meos.OveraboveStboxTspatial(this.Ptr, temp.Ptr);
+        }
+
         public bool Overabove(TGeomPoint temp)
         {
             using var _held = MEOSHold.Of(this, temp);
@@ -1366,6 +1468,20 @@ namespace MEOS.NET.Types
             using var _held = MEOSHold.Of(this, box2);
 
             return Meos.OverafterStboxStbox(this.Ptr, box2.Ptr);
+        }
+
+        public bool Overafter(TsTzSpan s)
+        {
+            using var _held = MEOSHold.Of(this, s);
+
+            return Meos.OverafterStboxTstzspan(this.Ptr, s.Ptr);
+        }
+
+        public bool Overafter(TsTzSpanSet ss)
+        {
+            using var _held = MEOSHold.Of(this, ss);
+
+            return Meos.OverafterStboxTstzspanset(this.Ptr, ss.Ptr);
         }
 
         public bool Overafter(TSpatial temp)
@@ -1515,6 +1631,20 @@ namespace MEOS.NET.Types
             return Meos.OverbeforeStboxStbox(this.Ptr, box2.Ptr);
         }
 
+        public bool Overbefore(TsTzSpan s)
+        {
+            using var _held = MEOSHold.Of(this, s);
+
+            return Meos.OverbeforeStboxTstzspan(this.Ptr, s.Ptr);
+        }
+
+        public bool Overbefore(TsTzSpanSet ss)
+        {
+            using var _held = MEOSHold.Of(this, ss);
+
+            return Meos.OverbeforeStboxTstzspanset(this.Ptr, ss.Ptr);
+        }
+
         public bool Overbefore(TSpatial temp)
         {
             using var _held = MEOSHold.Of(this, temp);
@@ -1621,6 +1751,20 @@ namespace MEOS.NET.Types
         }
 
         public bool Overbelow(TCBuffer temp)
+        {
+            using var _held = MEOSHold.Of(this, temp);
+
+            return Meos.OverbelowStboxTspatial(this.Ptr, temp.Ptr);
+        }
+
+        public bool Overbelow(TGeogPoint temp)
+        {
+            using var _held = MEOSHold.Of(this, temp);
+
+            return Meos.OverbelowStboxTspatial(this.Ptr, temp.Ptr);
+        }
+
+        public bool Overbelow(TGeography temp)
         {
             using var _held = MEOSHold.Of(this, temp);
 
@@ -1744,6 +1888,20 @@ namespace MEOS.NET.Types
             using var _held = MEOSHold.Of(this, box2);
 
             return Meos.OverlapsStboxStbox(this.Ptr, box2.Ptr);
+        }
+
+        public bool Overlaps(TsTzSpan s)
+        {
+            using var _held = MEOSHold.Of(this, s);
+
+            return Meos.OverlapsStboxTstzspan(this.Ptr, s.Ptr);
+        }
+
+        public bool Overlaps(TsTzSpanSet ss)
+        {
+            using var _held = MEOSHold.Of(this, ss);
+
+            return Meos.OverlapsStboxTstzspanset(this.Ptr, ss.Ptr);
         }
 
         public bool Overlaps(TSpatial temp)
@@ -1872,13 +2030,6 @@ namespace MEOS.NET.Types
             return Meos.OverleftStboxTspatial(this.Ptr, temp.Ptr);
         }
 
-        public bool Overleft(TH3Index temp)
-        {
-            using var _held = MEOSHold.Of(this, temp);
-
-            return Meos.OverleftStboxTspatial(this.Ptr, temp.Ptr);
-        }
-
         public bool Overleft(TNPoint temp)
         {
             using var _held = MEOSHold.Of(this, temp);
@@ -1908,13 +2059,6 @@ namespace MEOS.NET.Types
         }
 
         public bool Overleft(TRGeometry temp)
-        {
-            using var _held = MEOSHold.Of(this, temp);
-
-            return Meos.OverleftStboxTspatial(this.Ptr, temp.Ptr);
-        }
-
-        public bool Overleft(TS2Cell temp)
         {
             using var _held = MEOSHold.Of(this, temp);
 
@@ -1956,13 +2100,6 @@ namespace MEOS.NET.Types
             return Meos.OverrightStboxTspatial(this.Ptr, temp.Ptr);
         }
 
-        public bool Overright(TH3Index temp)
-        {
-            using var _held = MEOSHold.Of(this, temp);
-
-            return Meos.OverrightStboxTspatial(this.Ptr, temp.Ptr);
-        }
-
         public bool Overright(TNPoint temp)
         {
             using var _held = MEOSHold.Of(this, temp);
@@ -1992,13 +2129,6 @@ namespace MEOS.NET.Types
         }
 
         public bool Overright(TRGeometry temp)
-        {
-            using var _held = MEOSHold.Of(this, temp);
-
-            return Meos.OverrightStboxTspatial(this.Ptr, temp.Ptr);
-        }
-
-        public bool Overright(TS2Cell temp)
         {
             using var _held = MEOSHold.Of(this, temp);
 
@@ -2054,13 +2184,6 @@ namespace MEOS.NET.Types
             return Meos.RightStboxTspatial(this.Ptr, temp.Ptr);
         }
 
-        public bool Right(TH3Index temp)
-        {
-            using var _held = MEOSHold.Of(this, temp);
-
-            return Meos.RightStboxTspatial(this.Ptr, temp.Ptr);
-        }
-
         public bool Right(TNPoint temp)
         {
             using var _held = MEOSHold.Of(this, temp);
@@ -2096,13 +2219,6 @@ namespace MEOS.NET.Types
             return Meos.RightStboxTspatial(this.Ptr, temp.Ptr);
         }
 
-        public bool Right(TS2Cell temp)
-        {
-            using var _held = MEOSHold.Of(this, temp);
-
-            return Meos.RightStboxTspatial(this.Ptr, temp.Ptr);
-        }
-
         public STBox? Round(int maxdd)
         {
             using var _held = MEOSHold.Of(this);
@@ -2122,6 +2238,20 @@ namespace MEOS.NET.Types
             using var _held = MEOSHold.Of(this, box2);
 
             return Meos.SameStboxStbox(this.Ptr, box2.Ptr);
+        }
+
+        public bool Same(TsTzSpan s)
+        {
+            using var _held = MEOSHold.Of(this, s);
+
+            return Meos.SameStboxTstzspan(this.Ptr, s.Ptr);
+        }
+
+        public bool Same(TsTzSpanSet ss)
+        {
+            using var _held = MEOSHold.Of(this, ss);
+
+            return Meos.SameStboxTstzspanset(this.Ptr, ss.Ptr);
         }
 
         public bool Same(TSpatial temp)
@@ -2646,6 +2776,20 @@ namespace MEOS.NET.Types
             }
         }
 
+        public static STBox? FromCbufferTimestamptz(CBuffer cb, DateTime t)
+        {
+            using var _held = MEOSHold.Of(cb);
+
+            return MEOSFactory.WrapSTBox(Meos.CbufferTimestamptzToStbox(cb.Ptr, MEOSConvert.ToTimestampTz(t)));
+        }
+
+        public static STBox? FromCbufferTstzspan(CBuffer cb, Span s)
+        {
+            using var _held = MEOSHold.Of(cb, s);
+
+            return MEOSFactory.WrapSTBox(Meos.CbufferTstzspanToStbox(cb.Ptr, s.Ptr));
+        }
+
         public static STBox? FromEWKB(byte[] wkb)
             => STBox.FromBinary(wkb);
 
@@ -2666,11 +2810,97 @@ namespace MEOS.NET.Types
             }
         }
 
+        public static STBox? FromGeoTimestamptz(Geo gs, DateTime t)
+        {
+            using var _held = MEOSHold.Of(gs);
+
+            return MEOSFactory.WrapSTBox(Meos.GeoTimestamptzToStbox(gs.Ptr, MEOSConvert.ToTimestampTz(t)));
+        }
+
+        public static STBox? FromGeoTstzspan(Geo gs, Span s)
+        {
+            using var _held = MEOSHold.Of(gs, s);
+
+            return MEOSFactory.WrapSTBox(Meos.GeoTstzspanToStbox(gs.Ptr, s.Ptr));
+        }
+
+        public static STBox? FromH3indexTimestamptz(H3Index cell, DateTime t)
+            => MEOSFactory.WrapSTBox(Meos.H3indexTimestamptzToStbox(cell.value, MEOSConvert.ToTimestampTz(t)));
+
+        public static STBox? FromH3indexTstzspan(H3Index cell, Span s)
+        {
+            using var _held = MEOSHold.Of(s);
+
+            return MEOSFactory.WrapSTBox(Meos.H3indexTstzspanToStbox(cell.value, s.Ptr));
+        }
+
         public static STBox? FromHexEWKB(string hexwkb)
             => STBox.FromHexWKB(hexwkb);
 
         public static STBox? FromHexWKB(string hexwkb)
             => MEOSFactory.WrapSTBox(Meos.StboxFromHexwkb(hexwkb));
+
+        public static STBox? FromNpointTimestamptz(NPoint np, DateTime t)
+        {
+            using var _held = MEOSHold.Of(np);
+
+            return MEOSFactory.WrapSTBox(Meos.NpointTimestamptzToStbox(np.Ptr, MEOSConvert.ToTimestampTz(t)));
+        }
+
+        public static STBox? FromNpointTstzspan(NPoint np, Span s)
+        {
+            using var _held = MEOSHold.Of(np, s);
+
+            return MEOSFactory.WrapSTBox(Meos.NpointTstzspanToStbox(np.Ptr, s.Ptr));
+        }
+
+        public static STBox? FromPoseTimestamptz(Pose pose, DateTime t)
+        {
+            using var _held = MEOSHold.Of(pose);
+
+            return MEOSFactory.WrapSTBox(Meos.PoseTimestamptzToStbox(pose.Ptr, MEOSConvert.ToTimestampTz(t)));
+        }
+
+        public static STBox? FromPoseTstzspan(Pose pose, Span s)
+        {
+            using var _held = MEOSHold.Of(pose, s);
+
+            return MEOSFactory.WrapSTBox(Meos.PoseTstzspanToStbox(pose.Ptr, s.Ptr));
+        }
+
+        public static STBox? FromPosechainTimestamptz(PoseChain pc, DateTime t)
+        {
+            using var _held = MEOSHold.Of(pc);
+
+            return MEOSFactory.WrapSTBox(Meos.PosechainTimestamptzToStbox(pc.Ptr, MEOSConvert.ToTimestampTz(t)));
+        }
+
+        public static STBox? FromPosechainTstzspan(PoseChain pc, Span s)
+        {
+            using var _held = MEOSHold.Of(pc, s);
+
+            return MEOSFactory.WrapSTBox(Meos.PosechainTstzspanToStbox(pc.Ptr, s.Ptr));
+        }
+
+        public static STBox? FromQuadbinTimestamptz(Quadbin cell, DateTime t)
+            => MEOSFactory.WrapSTBox(Meos.QuadbinTimestamptzToStbox(cell.value, MEOSConvert.ToTimestampTz(t)));
+
+        public static STBox? FromQuadbinTstzspan(Quadbin cell, Span s)
+        {
+            using var _held = MEOSHold.Of(s);
+
+            return MEOSFactory.WrapSTBox(Meos.QuadbinTstzspanToStbox(cell.value, s.Ptr));
+        }
+
+        public static STBox? FromS2cellTimestamptz(S2Cell cell, DateTime t)
+            => MEOSFactory.WrapSTBox(Meos.S2cellTimestamptzToStbox(cell.value, MEOSConvert.ToTimestampTz(t)));
+
+        public static STBox? FromS2cellTstzspan(S2Cell cell, Span s)
+        {
+            using var _held = MEOSHold.Of(s);
+
+            return MEOSFactory.WrapSTBox(Meos.S2cellTstzspanToStbox(cell.value, s.Ptr));
+        }
 
         public static STBox? FromText(string str)
             => MEOSFactory.WrapSTBox(Meos.StboxIn(str));

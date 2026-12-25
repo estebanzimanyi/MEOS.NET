@@ -12,7 +12,11 @@ namespace MEOS.NET.Types
     [System.CodeDom.Compiler.GeneratedCode("MEOS.NET.ObjectGen", "0.1.0")]
     public class FloatSpan : Span
     {
-        internal FloatSpan(IntPtr ptr, MEOSHandle? owner = null) : base(ptr, owner) { }
+        /// <summary>The value at <paramref name="ptr"/>, owned by
+        /// <paramref name="owner"/>, or by a new owner releasing it with
+        /// <c>meos_free</c> where none is given.</summary>
+        internal FloatSpan(IntPtr ptr, MEOSHandle? owner = null)
+            : base(ptr, owner ?? new MEOSHandle(ptr, static p => Meos.MeosFree(p))) { }
 
         public bool Adjacent(double d)
         {
@@ -126,6 +130,13 @@ namespace MEOS.NET.Types
             return MEOSFactory.WrapSpan(Meos.IntersectionSpanFloat(this.Ptr, d));
         }
 
+        public SpanSet? Intersection(FloatSet set)
+        {
+            using var _held = MEOSHold.Of(this, set);
+
+            return MEOSFactory.WrapSpanSet(Meos.IntersectionSpanSet(this.Ptr, set.Ptr));
+        }
+
         public Span? Intersection(FloatSpan s2)
         {
             using var _held = MEOSHold.Of(this, s2);
@@ -173,6 +184,13 @@ namespace MEOS.NET.Types
             using var _held = MEOSHold.Of(this);
 
             return MEOSFactory.WrapSpanSet(Meos.MinusSpanFloat(this.Ptr, d));
+        }
+
+        public SpanSet? Minus(FloatSet set)
+        {
+            using var _held = MEOSHold.Of(this, set);
+
+            return MEOSFactory.WrapSpanSet(Meos.MinusSpanSet(this.Ptr, set.Ptr));
         }
 
         public SpanSet? Minus(FloatSpan s2)
@@ -327,6 +345,13 @@ namespace MEOS.NET.Types
             using var _held = MEOSHold.Of(this);
 
             return MEOSFactory.WrapSpanSet(Meos.UnionSpanFloat(this.Ptr, d));
+        }
+
+        public SpanSet? Union(FloatSet set)
+        {
+            using var _held = MEOSHold.Of(this, set);
+
+            return MEOSFactory.WrapSpanSet(Meos.UnionSpanSet(this.Ptr, set.Ptr));
         }
 
         public SpanSet? Union(FloatSpan s2)

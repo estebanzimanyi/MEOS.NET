@@ -12,20 +12,24 @@ namespace MEOS.NET.Types
     [System.CodeDom.Compiler.GeneratedCode("MEOS.NET.ObjectGen", "0.1.0")]
     public class PCPatch : Value
     {
-        internal PCPatch(IntPtr ptr, MEOSHandle? owner = null) : base(ptr, owner) { }
+        /// <summary>The value at <paramref name="ptr"/>, owned by
+        /// <paramref name="owner"/>, or by a new owner releasing it with
+        /// <c>meos_free</c> where none is given.</summary>
+        internal PCPatch(IntPtr ptr, MEOSHandle? owner = null)
+            : base(ptr, owner ?? new MEOSHandle(ptr, static p => Meos.MeosFree(p))) { }
 
         /// <summary>The text MEOS writes this value as.</summary>
         public override string ToString()
             => this.AsText(15);
 
-        public int AlwaysEq(TPCPatch temp)
+        public int AEqual(TPCPatch temp)
         {
             using var _held = MEOSHold.Of(this, temp);
 
             return Meos.AlwaysEqPcpatchTpcpatch(this.Ptr, temp.Ptr);
         }
 
-        public int AlwaysNe(TPCPatch temp)
+        public int ANotEqual(TPCPatch temp)
         {
             using var _held = MEOSHold.Of(this, temp);
 
@@ -97,25 +101,25 @@ namespace MEOS.NET.Types
             return MEOSFactory.WrapPCPatch(Meos.PcpatchCopy(this.Ptr));
         }
 
-        public bool Eq(PCPatch pa2)
-        {
-            using var _held = MEOSHold.Of(this, pa2);
-
-            return Meos.PcpatchEq(this.Ptr, pa2.Ptr);
-        }
-
-        public int EverEq(TPCPatch temp)
+        public int EEqual(TPCPatch temp)
         {
             using var _held = MEOSHold.Of(this, temp);
 
             return Meos.EverEqPcpatchTpcpatch(this.Ptr, temp.Ptr);
         }
 
-        public int EverNe(TPCPatch temp)
+        public int ENotEqual(TPCPatch temp)
         {
             using var _held = MEOSHold.Of(this, temp);
 
             return Meos.EverNePcpatchTpcpatch(this.Ptr, temp.Ptr);
+        }
+
+        public bool Eq(PCPatch pa2)
+        {
+            using var _held = MEOSHold.Of(this, pa2);
+
+            return Meos.PcpatchEq(this.Ptr, pa2.Ptr);
         }
 
         public bool Ge(PCPatch pa2)
@@ -195,11 +199,11 @@ namespace MEOS.NET.Types
             return Meos.PcpatchNe(this.Ptr, pa2.Ptr);
         }
 
-        public uint Npoints()
+        public uint NumPoints()
         {
             using var _held = MEOSHold.Of(this);
 
-            return Meos.PcpatchNpoints(this.Ptr);
+            return Meos.PcpatchNumPoints(this.Ptr);
         }
 
         public PCPoint? PointN(int n)
@@ -216,14 +220,14 @@ namespace MEOS.NET.Types
             return MEOSFactory.WrapPCPointArray(Meos.PcpatchPoints(this.Ptr));
         }
 
-        public Temporal? Teq(TPCPatch temp)
+        public Temporal? TEqual(TPCPatch temp)
         {
             using var _held = MEOSHold.Of(this, temp);
 
             return MEOSFactory.WrapTemporal(Meos.TeqPcpatchTpcpatch(this.Ptr, temp.Ptr));
         }
 
-        public Temporal? Tne(TPCPatch temp)
+        public Temporal? TNotEqual(TPCPatch temp)
         {
             using var _held = MEOSHold.Of(this, temp);
 

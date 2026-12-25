@@ -231,9 +231,6 @@ namespace MEOS.NET.Functions
         public static double DistanceCbufferStbox(IntPtr cb, IntPtr bbox)
             => SafeExecution<double>(() => Native.DistanceCbufferStbox(cb, bbox));
 
-        public static double NadCbufferStbox(IntPtr cb, IntPtr bbox)
-            => SafeExecution<double>(() => Native.NadCbufferStbox(cb, bbox));
-
         public static int CbufferCmp(IntPtr cb1, IntPtr cb2)
             => SafeExecution<int>(() => Native.CbufferCmp(cb1, cb2));
 

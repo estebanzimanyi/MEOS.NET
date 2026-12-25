@@ -2,7 +2,7 @@
 
 namespace MEOS.NET.Enums
 {
-    /// <summary>The MEOS <c>spatialRel</c> enum, from <c>meos_geo.h</c>.</summary>
+    /// <summary>The MEOS <c>spatialRel</c> enum, from <c>meos_internal_geo.h</c>.</summary>
     [System.CodeDom.Compiler.GeneratedCode("MEOS.NET.ObjectGen", "0.1.0")]
     public enum SpatialRel
     {

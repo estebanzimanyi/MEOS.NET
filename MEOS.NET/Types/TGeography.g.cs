@@ -12,7 +12,11 @@ namespace MEOS.NET.Types
     [System.CodeDom.Compiler.GeneratedCode("MEOS.NET.ObjectGen", "0.1.0")]
     public class TGeography : TGeo
     {
-        internal TGeography(IntPtr ptr, MEOSHandle? owner = null) : base(ptr, owner) { }
+        /// <summary>The value at <paramref name="ptr"/>, owned by
+        /// <paramref name="owner"/>, or by a new owner releasing it with
+        /// <c>meos_free</c> where none is given.</summary>
+        internal TGeography(IntPtr ptr, MEOSHandle? owner = null)
+            : base(ptr, owner ?? new MEOSHandle(ptr, static p => Meos.MeosFree(p))) { }
 
         /// <summary>The text MEOS writes this value as.</summary>
         public override string ToString()
@@ -46,6 +50,20 @@ namespace MEOS.NET.Types
             return Meos.AdwithinTgeoTgeo(this.Ptr, temp2.Ptr, dist, spheroid);
         }
 
+        public int AEqual(Geography gs)
+        {
+            using var _held = MEOSHold.Of(this, gs);
+
+            return Meos.AlwaysEqTgeoGeo(this.Ptr, gs.Ptr);
+        }
+
+        public int AEqual(TGeography temp2)
+        {
+            using var _held = MEOSHold.Of(this, temp2);
+
+            return Meos.AlwaysEqTgeoTgeo(this.Ptr, temp2.Ptr);
+        }
+
         public int AIntersects(Geography gs)
         {
             using var _held = MEOSHold.Of(this, gs);
@@ -58,6 +76,34 @@ namespace MEOS.NET.Types
             using var _held = MEOSHold.Of(this, temp2);
 
             return Meos.AintersectsTgeoTgeo(this.Ptr, temp2.Ptr);
+        }
+
+        public int ANotEqual(Geography gs)
+        {
+            using var _held = MEOSHold.Of(this, gs);
+
+            return Meos.AlwaysNeTgeoGeo(this.Ptr, gs.Ptr);
+        }
+
+        public int ANotEqual(TGeography temp2)
+        {
+            using var _held = MEOSHold.Of(this, temp2);
+
+            return Meos.AlwaysNeTgeoTgeo(this.Ptr, temp2.Ptr);
+        }
+
+        public int AOverlaps(TGeography temp2)
+        {
+            using var _held = MEOSHold.Of(this, temp2);
+
+            return Meos.AlwaysOverlapsTgeoTgeo(this.Ptr, temp2.Ptr);
+        }
+
+        public bool Above(TGeography temp2)
+        {
+            using var _held = MEOSHold.Of(this, temp2);
+
+            return Meos.AboveTspatialTspatial(this.Ptr, temp2.Ptr);
         }
 
         public bool Adjacent(TGeography temp2)
@@ -74,46 +120,18 @@ namespace MEOS.NET.Types
             return Meos.AfterTspatialTspatial(this.Ptr, temp2.Ptr);
         }
 
-        public int AlwaysEq(Geography gs)
-        {
-            using var _held = MEOSHold.Of(this, gs);
-
-            return Meos.AlwaysEqTgeoGeo(this.Ptr, gs.Ptr);
-        }
-
-        public int AlwaysEq(TGeography temp2)
-        {
-            using var _held = MEOSHold.Of(this, temp2);
-
-            return Meos.AlwaysEqTgeoTgeo(this.Ptr, temp2.Ptr);
-        }
-
-        public int AlwaysNe(Geography gs)
-        {
-            using var _held = MEOSHold.Of(this, gs);
-
-            return Meos.AlwaysNeTgeoGeo(this.Ptr, gs.Ptr);
-        }
-
-        public int AlwaysNe(TGeography temp2)
-        {
-            using var _held = MEOSHold.Of(this, temp2);
-
-            return Meos.AlwaysNeTgeoTgeo(this.Ptr, temp2.Ptr);
-        }
-
-        public int AlwaysOverlaps(TGeography temp2)
-        {
-            using var _held = MEOSHold.Of(this, temp2);
-
-            return Meos.AlwaysOverlapsTgeoTgeo(this.Ptr, temp2.Ptr);
-        }
-
         public bool Before(TGeography temp2)
         {
             using var _held = MEOSHold.Of(this, temp2);
 
             return Meos.BeforeTspatialTspatial(this.Ptr, temp2.Ptr);
+        }
+
+        public bool Below(TGeography temp2)
+        {
+            using var _held = MEOSHold.Of(this, temp2);
+
+            return Meos.BelowTspatialTspatial(this.Ptr, temp2.Ptr);
         }
 
         public bool Contained(TGeography temp2)
@@ -158,6 +176,20 @@ namespace MEOS.NET.Types
             return Meos.EdwithinTgeoTgeo(this.Ptr, temp2.Ptr, dist, spheroid);
         }
 
+        public int EEqual(Geography gs)
+        {
+            using var _held = MEOSHold.Of(this, gs);
+
+            return Meos.EverEqTgeoGeo(this.Ptr, gs.Ptr);
+        }
+
+        public int EEqual(TGeography temp2)
+        {
+            using var _held = MEOSHold.Of(this, temp2);
+
+            return Meos.EverEqTgeoTgeo(this.Ptr, temp2.Ptr);
+        }
+
         public int EIntersects(Geography gs)
         {
             using var _held = MEOSHold.Of(this, gs);
@@ -172,35 +204,21 @@ namespace MEOS.NET.Types
             return Meos.EintersectsTgeoTgeo(this.Ptr, temp2.Ptr);
         }
 
-        public int EverEq(Geography gs)
-        {
-            using var _held = MEOSHold.Of(this, gs);
-
-            return Meos.EverEqTgeoGeo(this.Ptr, gs.Ptr);
-        }
-
-        public int EverEq(TGeography temp2)
-        {
-            using var _held = MEOSHold.Of(this, temp2);
-
-            return Meos.EverEqTgeoTgeo(this.Ptr, temp2.Ptr);
-        }
-
-        public int EverNe(Geography gs)
+        public int ENotEqual(Geography gs)
         {
             using var _held = MEOSHold.Of(this, gs);
 
             return Meos.EverNeTgeoGeo(this.Ptr, gs.Ptr);
         }
 
-        public int EverNe(TGeography temp2)
+        public int ENotEqual(TGeography temp2)
         {
             using var _held = MEOSHold.Of(this, temp2);
 
             return Meos.EverNeTgeoTgeo(this.Ptr, temp2.Ptr);
         }
 
-        public int EverOverlaps(TGeography temp2)
+        public int EOverlaps(TGeography temp2)
         {
             using var _held = MEOSHold.Of(this, temp2);
 
@@ -235,6 +253,13 @@ namespace MEOS.NET.Types
             return MEOSFactory.WrapTemporal(Meos.NaiTgeoTgeo(this.Ptr, temp2.Ptr, spheroid));
         }
 
+        public bool Overabove(TGeography temp2)
+        {
+            using var _held = MEOSHold.Of(this, temp2);
+
+            return Meos.OveraboveTspatialTspatial(this.Ptr, temp2.Ptr);
+        }
+
         public bool Overafter(TGeography temp2)
         {
             using var _held = MEOSHold.Of(this, temp2);
@@ -247,6 +272,13 @@ namespace MEOS.NET.Types
             using var _held = MEOSHold.Of(this, temp2);
 
             return Meos.OverbeforeTspatialTspatial(this.Ptr, temp2.Ptr);
+        }
+
+        public bool Overbelow(TGeography temp2)
+        {
+            using var _held = MEOSHold.Of(this, temp2);
+
+            return Meos.OverbelowTspatialTspatial(this.Ptr, temp2.Ptr);
         }
 
         public bool Overlaps(TGeography temp2)
@@ -319,6 +351,20 @@ namespace MEOS.NET.Types
             return MEOSFactory.WrapTemporal(Meos.TdwithinTgeoTgeo(this.Ptr, temp2.Ptr, dist, spheroid));
         }
 
+        public Temporal? TEqual(TGeography temp2)
+        {
+            using var _held = MEOSHold.Of(this, temp2);
+
+            return MEOSFactory.WrapTemporal(Meos.TeqTemporalTemporal(this.Ptr, temp2.Ptr));
+        }
+
+        public Temporal? TEqual(Geography gs)
+        {
+            using var _held = MEOSHold.Of(this, gs);
+
+            return MEOSFactory.WrapTemporal(Meos.TeqTgeoGeo(this.Ptr, gs.Ptr));
+        }
+
         public Temporal? TIntersects(Geography gs)
         {
             using var _held = MEOSHold.Of(this, gs);
@@ -333,28 +379,14 @@ namespace MEOS.NET.Types
             return MEOSFactory.WrapTemporal(Meos.TintersectsTgeoTgeo(this.Ptr, temp2.Ptr));
         }
 
-        public Temporal? Teq(TGeography temp2)
-        {
-            using var _held = MEOSHold.Of(this, temp2);
-
-            return MEOSFactory.WrapTemporal(Meos.TeqTemporalTemporal(this.Ptr, temp2.Ptr));
-        }
-
-        public Temporal? Teq(Geography gs)
-        {
-            using var _held = MEOSHold.Of(this, gs);
-
-            return MEOSFactory.WrapTemporal(Meos.TeqTgeoGeo(this.Ptr, gs.Ptr));
-        }
-
-        public Temporal? Tne(TGeography temp2)
+        public Temporal? TNotEqual(TGeography temp2)
         {
             using var _held = MEOSHold.Of(this, temp2);
 
             return MEOSFactory.WrapTemporal(Meos.TneTemporalTemporal(this.Ptr, temp2.Ptr));
         }
 
-        public Temporal? Tne(Geography gs)
+        public Temporal? TNotEqual(Geography gs)
         {
             using var _held = MEOSHold.Of(this, gs);
 

@@ -12,7 +12,18 @@ namespace MEOS.NET.Types
     [System.CodeDom.Compiler.GeneratedCode("MEOS.NET.ObjectGen", "0.1.0")]
     public class TPoint : TGeo
     {
-        internal TPoint(IntPtr ptr, MEOSHandle? owner = null) : base(ptr, owner) { }
+        /// <summary>The value at <paramref name="ptr"/>, owned by
+        /// <paramref name="owner"/>, or by a new owner releasing it with
+        /// <c>meos_free</c> where none is given.</summary>
+        internal TPoint(IntPtr ptr, MEOSHandle? owner = null)
+            : base(ptr, owner ?? new MEOSHandle(ptr, static p => Meos.MeosFree(p))) { }
+
+        public int ATouches(Geo gs)
+        {
+            using var _held = MEOSHold.Of(this, gs);
+
+            return Meos.AtouchesTpointGeo(this.Ptr, gs.Ptr);
+        }
 
         public Temporal? AngularDifference()
         {
@@ -85,6 +96,13 @@ namespace MEOS.NET.Types
             {
                 Marshal.FreeHGlobal(_result);
             }
+        }
+
+        public int ETouches(Geo gs)
+        {
+            using var _held = MEOSHold.Of(this, gs);
+
+            return Meos.EtouchesTpointGeo(this.Ptr, gs.Ptr);
         }
 
         public Temporal? GetX()

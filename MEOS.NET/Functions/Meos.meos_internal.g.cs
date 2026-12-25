@@ -9,6 +9,30 @@ namespace MEOS.NET.Functions
     /// <summary>The MEOS functions <c>meos_internal.h</c> declares.</summary>
     public static partial class Meos
     {
+        public static IntPtr MeosAlloc(ulong size)
+            => SafeExecution<IntPtr>(() => Native.MeosAlloc(size));
+
+        public static IntPtr MeosAlloc0(ulong size)
+            => SafeExecution<IntPtr>(() => Native.MeosAlloc0(size));
+
+        public static IntPtr MeosAllocNoexit(ulong size)
+            => SafeExecution<IntPtr>(() => Native.MeosAllocNoexit(size));
+
+        public static IntPtr MeosRealloc(IntPtr ptr, ulong size)
+            => SafeExecution<IntPtr>(() => Native.MeosRealloc(ptr, size));
+
+        public static void MeosInitializeMemory(IntPtr create_fn, IntPtr aggregate_fn, IntPtr switch_fn)
+            => SafeExecution(() => Native.MeosInitializeMemory(create_fn, aggregate_fn, switch_fn));
+
+        public static IntPtr MeosMemoryCreate(string name)
+            => SafeExecution<IntPtr>(() => Native.MeosMemoryCreate(name));
+
+        public static IntPtr MeosMemoryAggregate()
+            => SafeExecution<IntPtr>(() => Native.MeosMemoryAggregate());
+
+        public static IntPtr MeosMemorySwitch(IntPtr memory)
+            => SafeExecution<IntPtr>(() => Native.MeosMemorySwitch(memory));
+
         public static void MeosArrayAddIntl(IntPtr array, IntPtr value)
             => SafeExecution(() => Native.MeosArrayAddIntl(array, value));
 
@@ -267,9 +291,6 @@ namespace MEOS.NET.Functions
         public static bool ContainsSpansetValue(IntPtr ss, ulong value)
             => SafeExecution<bool>(() => Native.ContainsSpansetValue(ss, value));
 
-        public static bool OvadjSpanSpan(IntPtr s1, IntPtr s2)
-            => SafeExecution<bool>(() => Native.OvadjSpanSpan(s1, s2));
-
         public static bool LeftSetValue(IntPtr s, ulong value)
             => SafeExecution<bool>(() => Native.LeftSetValue(s, value));
 
@@ -287,9 +308,6 @@ namespace MEOS.NET.Functions
 
         public static bool LeftValueSpanset(ulong value, IntPtr ss)
             => SafeExecution<bool>(() => Native.LeftValueSpanset(value, ss));
-
-        public static bool LfnadjSpanSpan(IntPtr s1, IntPtr s2)
-            => SafeExecution<bool>(() => Native.LfnadjSpanSpan(s1, s2));
 
         public static bool OverleftSetValue(IntPtr s, ulong value)
             => SafeExecution<bool>(() => Native.OverleftSetValue(s, value));
@@ -424,8 +442,14 @@ namespace MEOS.NET.Functions
         public static bool SpanAdjacent(IntPtr s1, IntPtr s2)
             => SafeExecution<bool>(() => Native.SpanAdjacent(s1, s2));
 
+        public static bool SpanContiguous(IntPtr s1, IntPtr s2)
+            => SafeExecution<bool>(() => Native.SpanContiguous(s1, s2));
+
         public static bool SpanLeft(IntPtr s1, IntPtr s2)
             => SafeExecution<bool>(() => Native.SpanLeft(s1, s2));
+
+        public static bool SpanLeftGap(IntPtr s1, IntPtr s2)
+            => SafeExecution<bool>(() => Native.SpanLeftGap(s1, s2));
 
         public static bool SpanRight(IntPtr s1, IntPtr s2)
             => SafeExecution<bool>(() => Native.SpanRight(s1, s2));
@@ -502,6 +526,12 @@ namespace MEOS.NET.Functions
         public static ulong DistanceSetSet(IntPtr s1, IntPtr s2)
             => SafeExecution<ulong>(() => Native.DistanceSetSet(s1, s2));
 
+        public static ulong DistanceSetSpan(IntPtr set, IntPtr s)
+            => SafeExecution<ulong>(() => Native.DistanceSetSpan(set, s));
+
+        public static ulong DistanceSetSpanset(IntPtr set, IntPtr ss)
+            => SafeExecution<ulong>(() => Native.DistanceSetSpanset(set, ss));
+
         public static ulong DistanceSetValue(IntPtr s, ulong value)
             => SafeExecution<ulong>(() => Native.DistanceSetValue(s, value));
 
@@ -565,6 +595,9 @@ namespace MEOS.NET.Functions
         public static void TstzspanSetTbox(IntPtr s, IntPtr bbox)
             => SafeExecution(() => Native.TstzspanSetTbox(s, bbox));
 
+        public static void TstzspansetSetTbox(IntPtr ss, IntPtr bbox)
+            => SafeExecution(() => Native.TstzspansetSetTbox(ss, bbox));
+
         public static IntPtr TboxShiftScaleTimeIntl(IntPtr bbox, IntPtr shift, IntPtr duration)
             => SafeExecution<IntPtr>(() => Native.TboxShiftScaleTimeIntl(bbox, shift, duration));
 
@@ -588,6 +621,9 @@ namespace MEOS.NET.Functions
 
         public static bool TboxAdjacent(IntPtr box1, IntPtr box2)
             => SafeExecution<bool>(() => Native.TboxAdjacent(box1, box2));
+
+        public static bool TboxContiguous(IntPtr box1, IntPtr box2)
+            => SafeExecution<bool>(() => Native.TboxContiguous(box1, box2));
 
         public static bool TboxLeft(IntPtr box1, IntPtr box2)
             => SafeExecution<bool>(() => Native.TboxLeft(box1, box2));
@@ -2160,6 +2196,9 @@ namespace MEOS.NET.Functions
 
         public static IntPtr SkiplistKeysValues(IntPtr list, IntPtr values)
             => SafeExecution<IntPtr>(() => Native.SkiplistKeysValues(list, values));
+
+        public static IntPtr SkiplistCopy(IntPtr list)
+            => SafeExecution<IntPtr>(() => Native.SkiplistCopy(list));
 
         public static IntPtr[] SpanBins(IntPtr s, ulong vsize, ulong vorigin, bool border_inc)
         {
