@@ -12,7 +12,11 @@ namespace MEOS.NET.Types
     [System.CodeDom.Compiler.GeneratedCode("MEOS.NET.ObjectGen", "0.1.0")]
     public class CBuffer : Value
     {
-        internal CBuffer(IntPtr ptr, MEOSHandle? owner = null) : base(ptr, owner) { }
+        /// <summary>The value at <paramref name="ptr"/>, owned by
+        /// <paramref name="owner"/>, or by a new owner releasing it with
+        /// <c>meos_free</c> where none is given.</summary>
+        internal CBuffer(IntPtr ptr, MEOSHandle? owner = null)
+            : base(ptr, owner ?? new MEOSHandle(ptr, static p => Meos.MeosFree(p))) { }
 
         /// <summary>The text MEOS writes this value as.</summary>
         public override string ToString()
@@ -46,6 +50,13 @@ namespace MEOS.NET.Types
             return Meos.AdwithinCbufferTcbuffer(this.Ptr, temp.Ptr, dist);
         }
 
+        public int AEqual(TCBuffer temp)
+        {
+            using var _held = MEOSHold.Of(this, temp);
+
+            return Meos.AlwaysEqCbufferTcbuffer(this.Ptr, temp.Ptr);
+        }
+
         public int AIntersects(TCBuffer temp)
         {
             using var _held = MEOSHold.Of(this, temp);
@@ -53,25 +64,18 @@ namespace MEOS.NET.Types
             return Meos.AintersectsCbufferTcbuffer(this.Ptr, temp.Ptr);
         }
 
+        public int ANotEqual(TCBuffer temp)
+        {
+            using var _held = MEOSHold.Of(this, temp);
+
+            return Meos.AlwaysNeCbufferTcbuffer(this.Ptr, temp.Ptr);
+        }
+
         public int ATouches(TCBuffer temp)
         {
             using var _held = MEOSHold.Of(this, temp);
 
             return Meos.AtouchesCbufferTcbuffer(this.Ptr, temp.Ptr);
-        }
-
-        public int AlwaysEq(TCBuffer temp)
-        {
-            using var _held = MEOSHold.Of(this, temp);
-
-            return Meos.AlwaysEqCbufferTcbuffer(this.Ptr, temp.Ptr);
-        }
-
-        public int AlwaysNe(TCBuffer temp)
-        {
-            using var _held = MEOSHold.Of(this, temp);
-
-            return Meos.AlwaysNeCbufferTcbuffer(this.Ptr, temp.Ptr);
         }
 
         public byte[]? AsBinary(byte variant)
@@ -260,11 +264,25 @@ namespace MEOS.NET.Types
             return Meos.EdwithinCbufferTcbuffer(this.Ptr, temp.Ptr, dist);
         }
 
+        public int EEqual(TCBuffer temp)
+        {
+            using var _held = MEOSHold.Of(this, temp);
+
+            return Meos.EverEqCbufferTcbuffer(this.Ptr, temp.Ptr);
+        }
+
         public int EIntersects(TCBuffer temp)
         {
             using var _held = MEOSHold.Of(this, temp);
 
             return Meos.EintersectsCbufferTcbuffer(this.Ptr, temp.Ptr);
+        }
+
+        public int ENotEqual(TCBuffer temp)
+        {
+            using var _held = MEOSHold.Of(this, temp);
+
+            return Meos.EverNeCbufferTcbuffer(this.Ptr, temp.Ptr);
         }
 
         public int ETouches(TCBuffer temp)
@@ -279,20 +297,6 @@ namespace MEOS.NET.Types
             using var _held = MEOSHold.Of(this, cb2);
 
             return Meos.CbufferEq(this.Ptr, cb2.Ptr);
-        }
-
-        public int EverEq(TCBuffer temp)
-        {
-            using var _held = MEOSHold.Of(this, temp);
-
-            return Meos.EverEqCbufferTcbuffer(this.Ptr, temp.Ptr);
-        }
-
-        public int EverNe(TCBuffer temp)
-        {
-            using var _held = MEOSHold.Of(this, temp);
-
-            return Meos.EverNeCbufferTcbuffer(this.Ptr, temp.Ptr);
         }
 
         public bool Ge(CBuffer cb2)
@@ -365,13 +369,6 @@ namespace MEOS.NET.Types
             return MEOSFactory.WrapSet(Meos.MinusCbufferSet(this.Ptr, s.Ptr));
         }
 
-        public double Nad(STBox bbox)
-        {
-            using var _held = MEOSHold.Of(this, bbox);
-
-            return Meos.NadCbufferStbox(this.Ptr, bbox.Ptr);
-        }
-
         public bool Ne(CBuffer cb2)
         {
             using var _held = MEOSHold.Of(this, cb2);
@@ -442,6 +439,13 @@ namespace MEOS.NET.Types
             return MEOSFactory.WrapTemporal(Meos.TdwithinCbufferTcbuffer(this.Ptr, temp.Ptr, dist));
         }
 
+        public Temporal? TEqual(TCBuffer temp)
+        {
+            using var _held = MEOSHold.Of(this, temp);
+
+            return MEOSFactory.WrapTemporal(Meos.TeqCbufferTcbuffer(this.Ptr, temp.Ptr));
+        }
+
         public Temporal? TIntersects(TCBuffer temp)
         {
             using var _held = MEOSHold.Of(this, temp);
@@ -449,32 +453,18 @@ namespace MEOS.NET.Types
             return MEOSFactory.WrapTemporal(Meos.TintersectsCbufferTcbuffer(this.Ptr, temp.Ptr));
         }
 
+        public Temporal? TNotEqual(TCBuffer temp)
+        {
+            using var _held = MEOSHold.Of(this, temp);
+
+            return MEOSFactory.WrapTemporal(Meos.TneCbufferTcbuffer(this.Ptr, temp.Ptr));
+        }
+
         public Temporal? TTouches(TCBuffer temp)
         {
             using var _held = MEOSHold.Of(this, temp);
 
             return MEOSFactory.WrapTemporal(Meos.TtouchesCbufferTcbuffer(this.Ptr, temp.Ptr));
-        }
-
-        public Temporal? Teq(TCBuffer temp)
-        {
-            using var _held = MEOSHold.Of(this, temp);
-
-            return MEOSFactory.WrapTemporal(Meos.TeqCbufferTcbuffer(this.Ptr, temp.Ptr));
-        }
-
-        public STBox? TimestamptzToStbox(DateTime t)
-        {
-            using var _held = MEOSHold.Of(this);
-
-            return MEOSFactory.WrapSTBox(Meos.CbufferTimestamptzToStbox(this.Ptr, MEOSConvert.ToTimestampTz(t)));
-        }
-
-        public Temporal? Tne(TCBuffer temp)
-        {
-            using var _held = MEOSHold.Of(this, temp);
-
-            return MEOSFactory.WrapTemporal(Meos.TneCbufferTcbuffer(this.Ptr, temp.Ptr));
         }
 
         public Geo? ToGeog()
@@ -524,13 +514,6 @@ namespace MEOS.NET.Types
             using var _held = MEOSHold.Of(this);
 
             return MEOSFactory.WrapCBuffer(Meos.CbufferTransformPipeline(this.Ptr, pipelinestr, srid, is_forward));
-        }
-
-        public STBox? TstzspanToStbox(Span s)
-        {
-            using var _held = MEOSHold.Of(this, s);
-
-            return MEOSFactory.WrapSTBox(Meos.CbufferTstzspanToStbox(this.Ptr, s.Ptr));
         }
 
         public Set? Union(CBufferSet s)

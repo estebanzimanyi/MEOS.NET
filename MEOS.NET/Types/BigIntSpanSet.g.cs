@@ -12,7 +12,11 @@ namespace MEOS.NET.Types
     [System.CodeDom.Compiler.GeneratedCode("MEOS.NET.ObjectGen", "0.1.0")]
     public class BigIntSpanSet : SpanSet
     {
-        internal BigIntSpanSet(IntPtr ptr, MEOSHandle? owner = null) : base(ptr, owner) { }
+        /// <summary>The value at <paramref name="ptr"/>, owned by
+        /// <paramref name="owner"/>, or by a new owner releasing it with
+        /// <c>meos_free</c> where none is given.</summary>
+        internal BigIntSpanSet(IntPtr ptr, MEOSHandle? owner = null)
+            : base(ptr, owner ?? new MEOSHandle(ptr, static p => Meos.MeosFree(p))) { }
 
         public bool Adjacent(long i)
         {
@@ -105,6 +109,13 @@ namespace MEOS.NET.Types
             return MEOSFactory.WrapSpanSet(Meos.IntersectionSpansetBigint(this.Ptr, i));
         }
 
+        public SpanSet? Intersection(BigIntSet set)
+        {
+            using var _held = MEOSHold.Of(this, set);
+
+            return MEOSFactory.WrapSpanSet(Meos.IntersectionSpansetSet(this.Ptr, set.Ptr));
+        }
+
         public SpanSet? Intersection(BigIntSpan s)
         {
             using var _held = MEOSHold.Of(this, s);
@@ -152,6 +163,13 @@ namespace MEOS.NET.Types
             using var _held = MEOSHold.Of(this);
 
             return MEOSFactory.WrapSpanSet(Meos.MinusSpansetBigint(this.Ptr, i));
+        }
+
+        public SpanSet? Minus(BigIntSet set)
+        {
+            using var _held = MEOSHold.Of(this, set);
+
+            return MEOSFactory.WrapSpanSet(Meos.MinusSpansetSet(this.Ptr, set.Ptr));
         }
 
         public SpanSet? Minus(BigIntSpan s)
@@ -271,6 +289,13 @@ namespace MEOS.NET.Types
             using var _held = MEOSHold.Of(this);
 
             return MEOSFactory.WrapSpanSet(Meos.UnionSpansetBigint(this.Ptr, i));
+        }
+
+        public SpanSet? Union(BigIntSet set)
+        {
+            using var _held = MEOSHold.Of(this, set);
+
+            return MEOSFactory.WrapSpanSet(Meos.UnionSpansetSet(this.Ptr, set.Ptr));
         }
 
         public SpanSet? Union(BigIntSpan s)

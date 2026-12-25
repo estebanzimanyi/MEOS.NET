@@ -12,20 +12,24 @@ namespace MEOS.NET.Types
     [System.CodeDom.Compiler.GeneratedCode("MEOS.NET.ObjectGen", "0.1.0")]
     public class PoseChain : Value
     {
-        internal PoseChain(IntPtr ptr, MEOSHandle? owner = null) : base(ptr, owner) { }
+        /// <summary>The value at <paramref name="ptr"/>, owned by
+        /// <paramref name="owner"/>, or by a new owner releasing it with
+        /// <c>meos_free</c> where none is given.</summary>
+        internal PoseChain(IntPtr ptr, MEOSHandle? owner = null)
+            : base(ptr, owner ?? new MEOSHandle(ptr, static p => Meos.MeosFree(p))) { }
 
         /// <summary>The text MEOS writes this value as.</summary>
         public override string ToString()
             => this.AsText(15);
 
-        public int AlwaysEq(TPoseChain temp)
+        public int AEqual(TPoseChain temp)
         {
             using var _held = MEOSHold.Of(this, temp);
 
             return Meos.AlwaysEqPosechainTposechain(this.Ptr, temp.Ptr);
         }
 
-        public int AlwaysNe(TPoseChain temp)
+        public int ANotEqual(TPoseChain temp)
         {
             using var _held = MEOSHold.Of(this, temp);
 
@@ -183,6 +187,20 @@ namespace MEOS.NET.Types
             return Meos.DistancePosechainGeo(this.Ptr, gs.Ptr);
         }
 
+        public int EEqual(TPoseChain temp)
+        {
+            using var _held = MEOSHold.Of(this, temp);
+
+            return Meos.EverEqPosechainTposechain(this.Ptr, temp.Ptr);
+        }
+
+        public int ENotEqual(TPoseChain temp)
+        {
+            using var _held = MEOSHold.Of(this, temp);
+
+            return Meos.EverNePosechainTposechain(this.Ptr, temp.Ptr);
+        }
+
         public Pose? EndPose()
         {
             using var _held = MEOSHold.Of(this);
@@ -195,20 +213,6 @@ namespace MEOS.NET.Types
             using var _held = MEOSHold.Of(this, pc2);
 
             return Meos.PosechainEq(this.Ptr, pc2.Ptr);
-        }
-
-        public int EverEq(TPoseChain temp)
-        {
-            using var _held = MEOSHold.Of(this, temp);
-
-            return Meos.EverEqPosechainTposechain(this.Ptr, temp.Ptr);
-        }
-
-        public int EverNe(TPoseChain temp)
-        {
-            using var _held = MEOSHold.Of(this, temp);
-
-            return Meos.EverNePosechainTposechain(this.Ptr, temp.Ptr);
         }
 
         public bool Ge(PoseChain pc2)
@@ -337,21 +341,14 @@ namespace MEOS.NET.Types
             return MEOSFactory.WrapPose(Meos.PosechainStartPose(this.Ptr));
         }
 
-        public Temporal? Teq(TPoseChain temp)
+        public Temporal? TEqual(TPoseChain temp)
         {
             using var _held = MEOSHold.Of(this, temp);
 
             return MEOSFactory.WrapTemporal(Meos.TeqPosechainTposechain(this.Ptr, temp.Ptr));
         }
 
-        public STBox? TimestamptzToStbox(DateTime t)
-        {
-            using var _held = MEOSHold.Of(this);
-
-            return MEOSFactory.WrapSTBox(Meos.PosechainTimestamptzToStbox(this.Ptr, MEOSConvert.ToTimestampTz(t)));
-        }
-
-        public Temporal? Tne(TPoseChain temp)
+        public Temporal? TNotEqual(TPoseChain temp)
         {
             using var _held = MEOSHold.Of(this, temp);
 
@@ -405,13 +402,6 @@ namespace MEOS.NET.Types
             using var _held = MEOSHold.Of(this);
 
             return MEOSFactory.WrapPoseChain(Meos.PosechainTransformPipeline(this.Ptr, pipelinestr, srid, is_forward));
-        }
-
-        public STBox? TstzspanToStbox(Span s)
-        {
-            using var _held = MEOSHold.Of(this, s);
-
-            return MEOSFactory.WrapSTBox(Meos.PosechainTstzspanToStbox(this.Ptr, s.Ptr));
         }
 
         public Set? Union(PoseChainSet s)

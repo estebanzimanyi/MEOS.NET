@@ -115,15 +115,15 @@ namespace MEOS.NET.Functions
         public static uint QuadbinGetResolution(ulong cell)
             => SafeExecution<uint>(() => Native.QuadbinGetResolution(cell));
 
-        public static ulong QuadbinCellToParent(ulong cell, uint parent_resolution)
-            => SafeExecution<ulong>(() => Native.QuadbinCellToParent(cell, parent_resolution));
+        public static ulong QuadbinCellToParent(ulong cell, uint resolution)
+            => SafeExecution<ulong>(() => Native.QuadbinCellToParent(cell, resolution));
 
-        public static ulong[] QuadbinCellToChildren(ulong cell, uint children_resolution)
+        public static ulong[] QuadbinCellToChildren(ulong cell, uint resolution)
         {
             IntPtr _cnt = Marshal.AllocHGlobal(sizeof(int));
             try
             {
-                IntPtr _p = SafeExecution<IntPtr>(() => Native.QuadbinCellToChildren(cell, children_resolution, _cnt));
+                IntPtr _p = SafeExecution<IntPtr>(() => Native.QuadbinCellToChildren(cell, resolution, _cnt));
                 int _n = Marshal.ReadInt32(_cnt);
                 ulong[] _out = new ulong[_n];
                 for (int _i = 0; _i < _n; _i++)
@@ -237,8 +237,8 @@ namespace MEOS.NET.Functions
         public static IntPtr QuadbinsetGridDisk(IntPtr cells, int k)
             => SafeExecution<IntPtr>(() => Native.QuadbinsetGridDisk(cells, k));
 
-        public static IntPtr QuadbinCellToChildrenSet(ulong origin, int children_resolution)
-            => SafeExecution<IntPtr>(() => Native.QuadbinCellToChildrenSet(origin, children_resolution));
+        public static IntPtr QuadbinCellToChildrenSet(ulong origin, int resolution)
+            => SafeExecution<IntPtr>(() => Native.QuadbinCellToChildrenSet(origin, resolution));
 
         public static IntPtr QuadbinsetCompactCells(IntPtr cells)
             => SafeExecution<IntPtr>(() => Native.QuadbinsetCompactCells(cells));
@@ -459,17 +459,11 @@ namespace MEOS.NET.Functions
         public static IntPtr TeqTquadbinQuadbin(IntPtr temp, ulong cell)
             => SafeExecution<IntPtr>(() => Native.TeqTquadbinQuadbin(temp, cell));
 
-        public static IntPtr TeqTquadbinTquadbin(IntPtr temp1, IntPtr temp2)
-            => SafeExecution<IntPtr>(() => Native.TeqTquadbinTquadbin(temp1, temp2));
-
         public static IntPtr TneQuadbinTquadbin(ulong cell, IntPtr temp)
             => SafeExecution<IntPtr>(() => Native.TneQuadbinTquadbin(cell, temp));
 
         public static IntPtr TneTquadbinQuadbin(IntPtr temp, ulong cell)
             => SafeExecution<IntPtr>(() => Native.TneTquadbinQuadbin(temp, cell));
-
-        public static IntPtr TneTquadbinTquadbin(IntPtr temp1, IntPtr temp2)
-            => SafeExecution<IntPtr>(() => Native.TneTquadbinTquadbin(temp1, temp2));
 
         public static IntPtr TgeogpointToTquadbin(IntPtr temp, int resolution, bool border_inc)
             => SafeExecution<IntPtr>(() => Native.TgeogpointToTquadbin(temp, resolution, border_inc));

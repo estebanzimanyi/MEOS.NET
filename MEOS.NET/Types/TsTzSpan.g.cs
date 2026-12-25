@@ -12,7 +12,32 @@ namespace MEOS.NET.Types
     [System.CodeDom.Compiler.GeneratedCode("MEOS.NET.ObjectGen", "0.1.0")]
     public class TsTzSpan : Span
     {
-        internal TsTzSpan(IntPtr ptr, MEOSHandle? owner = null) : base(ptr, owner) { }
+        /// <summary>The value at <paramref name="ptr"/>, owned by
+        /// <paramref name="owner"/>, or by a new owner releasing it with
+        /// <c>meos_free</c> where none is given.</summary>
+        internal TsTzSpan(IntPtr ptr, MEOSHandle? owner = null)
+            : base(ptr, owner ?? new MEOSHandle(ptr, static p => Meos.MeosFree(p))) { }
+
+        public int AOverlaps(TAlpha temp)
+        {
+            using var _held = MEOSHold.Of(this, temp);
+
+            return Meos.AlwaysOverlapsTstzspanTemporal(this.Ptr, temp.Ptr);
+        }
+
+        public int AOverlaps(TBool temp)
+        {
+            using var _held = MEOSHold.Of(this, temp);
+
+            return Meos.AlwaysOverlapsTstzspanTemporal(this.Ptr, temp.Ptr);
+        }
+
+        public int AOverlaps(TText temp)
+        {
+            using var _held = MEOSHold.Of(this, temp);
+
+            return Meos.AlwaysOverlapsTstzspanTemporal(this.Ptr, temp.Ptr);
+        }
 
         public bool Adjacent(DateTime t)
         {
@@ -33,6 +58,13 @@ namespace MEOS.NET.Types
             using var _held = MEOSHold.Of(this, temp);
 
             return Meos.AdjacentTstzspanTemporal(this.Ptr, temp.Ptr);
+        }
+
+        public bool Adjacent(STBox bbox)
+        {
+            using var _held = MEOSHold.Of(this, bbox);
+
+            return Meos.AdjacentTstzspanStbox(this.Ptr, bbox.Ptr);
         }
 
         public bool Adjacent(TsTzSpan s2)
@@ -210,6 +242,13 @@ namespace MEOS.NET.Types
             return Meos.AfterTstzspanTemporal(this.Ptr, temp.Ptr);
         }
 
+        public bool After(STBox bbox)
+        {
+            using var _held = MEOSHold.Of(this, bbox);
+
+            return Meos.AfterTstzspanStbox(this.Ptr, bbox.Ptr);
+        }
+
         public bool After(TBigInt temp)
         {
             using var _held = MEOSHold.Of(this, temp);
@@ -350,27 +389,6 @@ namespace MEOS.NET.Types
             return Meos.AfterTstzspanTemporal(this.Ptr, temp.Ptr);
         }
 
-        public int AlwaysOverlaps(TAlpha temp)
-        {
-            using var _held = MEOSHold.Of(this, temp);
-
-            return Meos.AlwaysOverlapsTstzspanTemporal(this.Ptr, temp.Ptr);
-        }
-
-        public int AlwaysOverlaps(TBool temp)
-        {
-            using var _held = MEOSHold.Of(this, temp);
-
-            return Meos.AlwaysOverlapsTstzspanTemporal(this.Ptr, temp.Ptr);
-        }
-
-        public int AlwaysOverlaps(TText temp)
-        {
-            using var _held = MEOSHold.Of(this, temp);
-
-            return Meos.AlwaysOverlapsTstzspanTemporal(this.Ptr, temp.Ptr);
-        }
-
         public bool Before(DateTime t)
         {
             using var _held = MEOSHold.Of(this);
@@ -390,6 +408,13 @@ namespace MEOS.NET.Types
             using var _held = MEOSHold.Of(this, temp);
 
             return Meos.BeforeTstzspanTemporal(this.Ptr, temp.Ptr);
+        }
+
+        public bool Before(STBox bbox)
+        {
+            using var _held = MEOSHold.Of(this, bbox);
+
+            return Meos.BeforeTstzspanStbox(this.Ptr, bbox.Ptr);
         }
 
         public bool Before(TBigInt temp)
@@ -560,6 +585,13 @@ namespace MEOS.NET.Types
             using var _held = MEOSHold.Of(this, temp);
 
             return Meos.ContainedTstzspanTemporal(this.Ptr, temp.Ptr);
+        }
+
+        public bool Contained(STBox bbox)
+        {
+            using var _held = MEOSHold.Of(this, bbox);
+
+            return Meos.ContainedTstzspanStbox(this.Ptr, bbox.Ptr);
         }
 
         public bool Contained(TsTzSpan s2)
@@ -737,6 +769,13 @@ namespace MEOS.NET.Types
             return Meos.ContainsTstzspanTemporal(this.Ptr, temp.Ptr);
         }
 
+        public bool Contains(STBox bbox)
+        {
+            using var _held = MEOSHold.Of(this, bbox);
+
+            return Meos.ContainsTstzspanStbox(this.Ptr, bbox.Ptr);
+        }
+
         public bool Contains(TsTzSpan s2)
         {
             using var _held = MEOSHold.Of(this, s2);
@@ -905,6 +944,167 @@ namespace MEOS.NET.Types
             return MEOSConvert.ToStruct<Interval>(Meos.DistanceTstzspanTstzspan(this.Ptr, s2.Ptr));
         }
 
+        public Interval? Distance(Temporal temp)
+        {
+            using var _held = MEOSHold.Of(this, temp);
+
+            return MEOSConvert.ToStruct<Interval>(Meos.DistanceTstzspanTemporal(this.Ptr, temp.Ptr));
+        }
+
+        public Interval? Distance(TBox bbox)
+        {
+            using var _held = MEOSHold.Of(this, bbox);
+
+            return MEOSConvert.ToStruct<Interval>(Meos.DistanceTstzspanTbox(this.Ptr, bbox.Ptr));
+        }
+
+        public Interval? Distance(STBox bbox)
+        {
+            using var _held = MEOSHold.Of(this, bbox);
+
+            return MEOSConvert.ToStruct<Interval>(Meos.DistanceTstzspanStbox(this.Ptr, bbox.Ptr));
+        }
+
+        public Interval? Distance(TBigInt temp)
+        {
+            using var _held = MEOSHold.Of(this, temp);
+
+            return MEOSConvert.ToStruct<Interval>(Meos.DistanceTstzspanTemporal(this.Ptr, temp.Ptr));
+        }
+
+        public Interval? Distance(TBool temp)
+        {
+            using var _held = MEOSHold.Of(this, temp);
+
+            return MEOSConvert.ToStruct<Interval>(Meos.DistanceTstzspanTemporal(this.Ptr, temp.Ptr));
+        }
+
+        public Interval? Distance(TCBuffer temp)
+        {
+            using var _held = MEOSHold.Of(this, temp);
+
+            return MEOSConvert.ToStruct<Interval>(Meos.DistanceTstzspanTemporal(this.Ptr, temp.Ptr));
+        }
+
+        public Interval? Distance(TFloat temp)
+        {
+            using var _held = MEOSHold.Of(this, temp);
+
+            return MEOSConvert.ToStruct<Interval>(Meos.DistanceTstzspanTemporal(this.Ptr, temp.Ptr));
+        }
+
+        public Interval? Distance(TGeogPoint temp)
+        {
+            using var _held = MEOSHold.Of(this, temp);
+
+            return MEOSConvert.ToStruct<Interval>(Meos.DistanceTstzspanTemporal(this.Ptr, temp.Ptr));
+        }
+
+        public Interval? Distance(TGeography temp)
+        {
+            using var _held = MEOSHold.Of(this, temp);
+
+            return MEOSConvert.ToStruct<Interval>(Meos.DistanceTstzspanTemporal(this.Ptr, temp.Ptr));
+        }
+
+        public Interval? Distance(TGeomPoint temp)
+        {
+            using var _held = MEOSHold.Of(this, temp);
+
+            return MEOSConvert.ToStruct<Interval>(Meos.DistanceTstzspanTemporal(this.Ptr, temp.Ptr));
+        }
+
+        public Interval? Distance(TGeometry temp)
+        {
+            using var _held = MEOSHold.Of(this, temp);
+
+            return MEOSConvert.ToStruct<Interval>(Meos.DistanceTstzspanTemporal(this.Ptr, temp.Ptr));
+        }
+
+        public Interval? Distance(TH3Index temp)
+        {
+            using var _held = MEOSHold.Of(this, temp);
+
+            return MEOSConvert.ToStruct<Interval>(Meos.DistanceTstzspanTemporal(this.Ptr, temp.Ptr));
+        }
+
+        public Interval? Distance(TInt temp)
+        {
+            using var _held = MEOSHold.Of(this, temp);
+
+            return MEOSConvert.ToStruct<Interval>(Meos.DistanceTstzspanTemporal(this.Ptr, temp.Ptr));
+        }
+
+        public Interval? Distance(TJsonb temp)
+        {
+            using var _held = MEOSHold.Of(this, temp);
+
+            return MEOSConvert.ToStruct<Interval>(Meos.DistanceTstzspanTemporal(this.Ptr, temp.Ptr));
+        }
+
+        public Interval? Distance(TNPoint temp)
+        {
+            using var _held = MEOSHold.Of(this, temp);
+
+            return MEOSConvert.ToStruct<Interval>(Meos.DistanceTstzspanTemporal(this.Ptr, temp.Ptr));
+        }
+
+        public Interval? Distance(TPCPatch temp)
+        {
+            using var _held = MEOSHold.Of(this, temp);
+
+            return MEOSConvert.ToStruct<Interval>(Meos.DistanceTstzspanTemporal(this.Ptr, temp.Ptr));
+        }
+
+        public Interval? Distance(TPCPoint temp)
+        {
+            using var _held = MEOSHold.Of(this, temp);
+
+            return MEOSConvert.ToStruct<Interval>(Meos.DistanceTstzspanTemporal(this.Ptr, temp.Ptr));
+        }
+
+        public Interval? Distance(TPose temp)
+        {
+            using var _held = MEOSHold.Of(this, temp);
+
+            return MEOSConvert.ToStruct<Interval>(Meos.DistanceTstzspanTemporal(this.Ptr, temp.Ptr));
+        }
+
+        public Interval? Distance(TPoseChain temp)
+        {
+            using var _held = MEOSHold.Of(this, temp);
+
+            return MEOSConvert.ToStruct<Interval>(Meos.DistanceTstzspanTemporal(this.Ptr, temp.Ptr));
+        }
+
+        public Interval? Distance(TQuadbin temp)
+        {
+            using var _held = MEOSHold.Of(this, temp);
+
+            return MEOSConvert.ToStruct<Interval>(Meos.DistanceTstzspanTemporal(this.Ptr, temp.Ptr));
+        }
+
+        public Interval? Distance(TRGeometry temp)
+        {
+            using var _held = MEOSHold.Of(this, temp);
+
+            return MEOSConvert.ToStruct<Interval>(Meos.DistanceTstzspanTemporal(this.Ptr, temp.Ptr));
+        }
+
+        public Interval? Distance(TS2Cell temp)
+        {
+            using var _held = MEOSHold.Of(this, temp);
+
+            return MEOSConvert.ToStruct<Interval>(Meos.DistanceTstzspanTemporal(this.Ptr, temp.Ptr));
+        }
+
+        public Interval? Distance(TText temp)
+        {
+            using var _held = MEOSHold.Of(this, temp);
+
+            return MEOSConvert.ToStruct<Interval>(Meos.DistanceTstzspanTemporal(this.Ptr, temp.Ptr));
+        }
+
         public Interval? Duration()
         {
             using var _held = MEOSHold.Of(this);
@@ -912,21 +1112,21 @@ namespace MEOS.NET.Types
             return MEOSConvert.ToStruct<Interval>(Meos.TstzspanDuration(this.Ptr));
         }
 
-        public int EverOverlaps(TAlpha temp)
+        public int EOverlaps(TAlpha temp)
         {
             using var _held = MEOSHold.Of(this, temp);
 
             return Meos.EverOverlapsTstzspanTemporal(this.Ptr, temp.Ptr);
         }
 
-        public int EverOverlaps(TBool temp)
+        public int EOverlaps(TBool temp)
         {
             using var _held = MEOSHold.Of(this, temp);
 
             return Meos.EverOverlapsTstzspanTemporal(this.Ptr, temp.Ptr);
         }
 
-        public int EverOverlaps(TText temp)
+        public int EOverlaps(TText temp)
         {
             using var _held = MEOSHold.Of(this, temp);
 
@@ -954,6 +1154,13 @@ namespace MEOS.NET.Types
             using var _held = MEOSHold.Of(this);
 
             return MEOSFactory.WrapSpan(Meos.IntersectionSpanTimestamptz(this.Ptr, MEOSConvert.ToTimestampTz(t)));
+        }
+
+        public SpanSet? Intersection(TsTzSet set)
+        {
+            using var _held = MEOSHold.Of(this, set);
+
+            return MEOSFactory.WrapSpanSet(Meos.IntersectionSpanSet(this.Ptr, set.Ptr));
         }
 
         public Span? Intersection(TsTzSpan s2)
@@ -998,6 +1205,13 @@ namespace MEOS.NET.Types
             return MEOSFactory.WrapSpanSet(Meos.MinusSpanTimestamptz(this.Ptr, MEOSConvert.ToTimestampTz(t)));
         }
 
+        public SpanSet? Minus(TsTzSet set)
+        {
+            using var _held = MEOSHold.Of(this, set);
+
+            return MEOSFactory.WrapSpanSet(Meos.MinusSpanSet(this.Ptr, set.Ptr));
+        }
+
         public SpanSet? Minus(TsTzSpan s2)
         {
             using var _held = MEOSHold.Of(this, s2);
@@ -1031,6 +1245,13 @@ namespace MEOS.NET.Types
             using var _held = MEOSHold.Of(this, temp);
 
             return Meos.OverafterTstzspanTemporal(this.Ptr, temp.Ptr);
+        }
+
+        public bool Overafter(STBox bbox)
+        {
+            using var _held = MEOSHold.Of(this, bbox);
+
+            return Meos.OverafterTstzspanStbox(this.Ptr, bbox.Ptr);
         }
 
         public bool Overafter(TBigInt temp)
@@ -1194,6 +1415,13 @@ namespace MEOS.NET.Types
             return Meos.OverbeforeTstzspanTemporal(this.Ptr, temp.Ptr);
         }
 
+        public bool Overbefore(STBox bbox)
+        {
+            using var _held = MEOSHold.Of(this, bbox);
+
+            return Meos.OverbeforeTstzspanStbox(this.Ptr, bbox.Ptr);
+        }
+
         public bool Overbefore(TBigInt temp)
         {
             using var _held = MEOSHold.Of(this, temp);
@@ -1346,6 +1574,13 @@ namespace MEOS.NET.Types
             using var _held = MEOSHold.Of(this, temp);
 
             return Meos.OverlapsTstzspanTemporal(this.Ptr, temp.Ptr);
+        }
+
+        public bool Overlaps(STBox bbox)
+        {
+            using var _held = MEOSHold.Of(this, bbox);
+
+            return Meos.OverlapsTstzspanStbox(this.Ptr, bbox.Ptr);
         }
 
         public bool Overlaps(TsTzSpan s2)
@@ -1556,6 +1791,13 @@ namespace MEOS.NET.Types
             using var _held = MEOSHold.Of(this, temp);
 
             return Meos.SameTstzspanTemporal(this.Ptr, temp.Ptr);
+        }
+
+        public bool Same(STBox bbox)
+        {
+            using var _held = MEOSHold.Of(this, bbox);
+
+            return Meos.SameTstzspanStbox(this.Ptr, bbox.Ptr);
         }
 
         public bool Same(TBigInt temp)
@@ -1784,6 +2026,13 @@ namespace MEOS.NET.Types
             using var _held = MEOSHold.Of(this);
 
             return MEOSFactory.WrapSpanSet(Meos.UnionSpanTimestamptz(this.Ptr, MEOSConvert.ToTimestampTz(t)));
+        }
+
+        public SpanSet? Union(TsTzSet set)
+        {
+            using var _held = MEOSHold.Of(this, set);
+
+            return MEOSFactory.WrapSpanSet(Meos.UnionSpanSet(this.Ptr, set.Ptr));
         }
 
         public SpanSet? Union(TsTzSpan s2)
