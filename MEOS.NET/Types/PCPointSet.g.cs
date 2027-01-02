@@ -12,7 +12,11 @@ namespace MEOS.NET.Types
     [System.CodeDom.Compiler.GeneratedCode("MEOS.NET.ObjectGen", "0.1.0")]
     public class PCPointSet : SpatialSet
     {
-        internal PCPointSet(IntPtr ptr, MEOSHandle? owner = null) : base(ptr, owner) { }
+        /// <summary>The value at <paramref name="ptr"/>, owned by
+        /// <paramref name="owner"/>, or by a new owner releasing it with
+        /// <c>meos_free</c> where none is given.</summary>
+        internal PCPointSet(IntPtr ptr, MEOSHandle? owner = null)
+            : base(ptr, owner ?? new MEOSHandle(ptr, static p => Meos.MeosFree(p))) { }
 
         /// <summary>The text MEOS writes this value as.</summary>
         public override string ToString()
@@ -86,6 +90,13 @@ namespace MEOS.NET.Types
             using var _held = MEOSHold.Of(this);
 
             return MEOSFactory.WrapPCPoint(Meos.PcpointsetStartValue(this.Ptr));
+        }
+
+        public Set? Transform(uint pcid)
+        {
+            using var _held = MEOSHold.Of(this);
+
+            return MEOSFactory.WrapSet(Meos.PointcloudsetTransform(this.Ptr, pcid));
         }
 
         public Set? Union(PCPoint pt)

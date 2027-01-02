@@ -231,6 +231,12 @@ namespace MEOS.NET.Functions
         public static IntPtr JsonTypeof(IntPtr js)
             => SafeExecution<IntPtr>(() => Native.JsonTypeof(js));
 
+        public static bool ContainedJsonbJsonb(IntPtr jb1, IntPtr jb2)
+            => SafeExecution<bool>(() => Native.ContainedJsonbJsonb(jb1, jb2));
+
+        public static bool ContainsJsonbJsonb(IntPtr jb1, IntPtr jb2)
+            => SafeExecution<bool>(() => Native.ContainsJsonbJsonb(jb1, jb2));
+
         public static IntPtr JsonbArrayElement(IntPtr jb, int element)
             => SafeExecution<IntPtr>(() => Native.JsonbArrayElement(jb, element));
 
@@ -269,12 +275,6 @@ namespace MEOS.NET.Functions
 
         public static int JsonbArrayLength(IntPtr jb)
             => SafeExecution<int>(() => Native.JsonbArrayLength(jb));
-
-        public static bool JsonbContained(IntPtr jb1, IntPtr jb2)
-            => SafeExecution<bool>(() => Native.JsonbContained(jb1, jb2));
-
-        public static bool JsonbContains(IntPtr jb1, IntPtr jb2)
-            => SafeExecution<bool>(() => Native.JsonbContains(jb1, jb2));
 
         public static (IntPtr[], IntPtr[]) JsonbEach(IntPtr jb)
         {

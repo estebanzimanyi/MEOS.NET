@@ -68,6 +68,9 @@ namespace MEOS.NET.Functions
         public static uint PcpointGetPcid(IntPtr pt)
             => SafeExecution<uint>(() => Native.PcpointGetPcid(pt));
 
+        public static int PcpointSrid(IntPtr pt)
+            => SafeExecution<int>(() => Native.PcpointSrid(pt));
+
         public static uint PcpointHash(IntPtr pt)
             => SafeExecution<uint>(() => Native.PcpointHash(pt));
 
@@ -136,6 +139,30 @@ namespace MEOS.NET.Functions
 
         public static IntPtr SptreeCreateTpcbox(int kind)
             => SafeExecution<IntPtr>(() => Native.SptreeCreateTpcbox(kind));
+
+        public static bool RtreeInsertTpcbox(IntPtr rtree, IntPtr bbox, long id)
+            => SafeExecution<bool>(() => Native.RtreeInsertTpcbox(rtree, bbox, id));
+
+        public static bool RtreeLoadTpcbox(IntPtr rtree, IntPtr boxes, IntPtr ids, int count)
+            => SafeExecution<bool>(() => Native.RtreeLoadTpcbox(rtree, boxes, ids, count));
+
+        public static int RtreeSearchTpcbox(IntPtr rtree, int op, IntPtr query, IntPtr result)
+            => SafeExecution<int>(() => Native.RtreeSearchTpcbox(rtree, op, query, result));
+
+        public static IntPtr RtreeNnCursorOpenTpcbox(IntPtr rtree, IntPtr query)
+            => SafeExecution<IntPtr>(() => Native.RtreeNnCursorOpenTpcbox(rtree, query));
+
+        public static bool SptreeInsertTpcbox(IntPtr sptree, IntPtr bbox, long id)
+            => SafeExecution<bool>(() => Native.SptreeInsertTpcbox(sptree, bbox, id));
+
+        public static bool SptreeLoadTpcbox(IntPtr sptree, IntPtr boxes, IntPtr ids, int count)
+            => SafeExecution<bool>(() => Native.SptreeLoadTpcbox(sptree, boxes, ids, count));
+
+        public static int SptreeSearchTpcbox(IntPtr sptree, int op, IntPtr query, IntPtr result)
+            => SafeExecution<int>(() => Native.SptreeSearchTpcbox(sptree, op, query, result));
+
+        public static IntPtr SptreeNnCursorOpenTpcbox(IntPtr sptree, IntPtr query)
+            => SafeExecution<IntPtr>(() => Native.SptreeNnCursorOpenTpcbox(sptree, query));
 
         public static int PcpointCmp(IntPtr pt1, IntPtr pt2)
             => SafeExecution<int>(() => Native.PcpointCmp(pt1, pt2));
@@ -220,8 +247,11 @@ namespace MEOS.NET.Functions
         public static uint PcpatchGetPcid(IntPtr pa)
             => SafeExecution<uint>(() => Native.PcpatchGetPcid(pa));
 
-        public static uint PcpatchNpoints(IntPtr pa)
-            => SafeExecution<uint>(() => Native.PcpatchNpoints(pa));
+        public static int PcpatchSrid(IntPtr pa)
+            => SafeExecution<int>(() => Native.PcpatchSrid(pa));
+
+        public static uint PcpatchNumPoints(IntPtr pa)
+            => SafeExecution<uint>(() => Native.PcpatchNumPoints(pa));
 
         public static IntPtr PcpatchPointN(IntPtr pa, int n)
             => SafeExecution<IntPtr>(() => Native.PcpatchPointN(pa, n));
@@ -977,17 +1007,46 @@ namespace MEOS.NET.Functions
         public static IntPtr TpcpatchMinusTpcboxFine(IntPtr temp, IntPtr bbox, bool border_inc)
             => SafeExecution<IntPtr>(() => Native.TpcpatchMinusTpcboxFine(temp, bbox, border_inc));
 
+        public static IntPtr TpcpatchAtGeometry(IntPtr temp, IntPtr gs)
+            => SafeExecution<IntPtr>(() => Native.TpcpatchAtGeometry(temp, gs));
+
+        public static IntPtr TpcpatchMinusGeometry(IntPtr temp, IntPtr gs)
+            => SafeExecution<IntPtr>(() => Native.TpcpatchMinusGeometry(temp, gs));
+
         public static uint TpcpatchPcid(IntPtr temp)
             => SafeExecution<uint>(() => Native.TpcpatchPcid(temp));
 
-        public static uint TpcpatchStartNpoints(IntPtr temp)
-            => SafeExecution<uint>(() => Native.TpcpatchStartNpoints(temp));
+        public static uint TpcpatchStartNumPoints(IntPtr temp)
+            => SafeExecution<uint>(() => Native.TpcpatchStartNumPoints(temp));
 
-        public static uint TpcpatchEndNpoints(IntPtr temp)
-            => SafeExecution<uint>(() => Native.TpcpatchEndNpoints(temp));
+        public static uint TpcpatchEndNumPoints(IntPtr temp)
+            => SafeExecution<uint>(() => Native.TpcpatchEndNumPoints(temp));
 
-        public static long TpcpatchNpoints(IntPtr temp)
-            => SafeExecution<long>(() => Native.TpcpatchNpoints(temp));
+        public static long TpcpatchNumPoints(IntPtr temp)
+            => SafeExecution<long>(() => Native.TpcpatchNumPoints(temp));
+
+        public static (IntPtr[], long[]) TpcpatchPoints(IntPtr temp)
+        {
+            IntPtr _out_times = Marshal.AllocHGlobal(IntPtr.Size);
+            IntPtr _count_count = Marshal.AllocHGlobal(sizeof(int));
+            try
+            {
+                IntPtr _resultPtr = SafeExecution<IntPtr>(() => Native.TpcpatchPoints(temp, _out_times, _count_count));
+                int _n = Marshal.ReadInt32(_count_count);
+                IntPtr[] _resultArr = new IntPtr[_n];
+                for (int _i = 0; _i < _n; _i++)
+                { _resultArr[_i] = Marshal.ReadIntPtr(_resultPtr, _i * IntPtr.Size); }
+                IntPtr __out_times_arr = Marshal.ReadIntPtr(_out_times);
+                long[] __out_times_out = new long[_n];
+                Marshal.Copy(__out_times_arr, __out_times_out, 0, _n);
+                return (_resultArr, __out_times_out);
+            }
+            finally
+            {
+            Marshal.FreeHGlobal(_out_times);
+            Marshal.FreeHGlobal(_count_count);
+            }
+        }
 
         public static IntPtr TpcpatchSwath(IntPtr temp, IntPtr maxt)
             => SafeExecution<IntPtr>(() => Native.TpcpatchSwath(temp, maxt));
@@ -1319,11 +1378,14 @@ namespace MEOS.NET.Functions
         public static IntPtr TpcpatchTdensityTransfn(IntPtr state, IntPtr temp)
             => SafeExecution<IntPtr>(() => Native.TpcpatchTdensityTransfn(state, temp));
 
-        public static IntPtr TpcpatchTnpointsTransfn(IntPtr state, IntPtr temp)
-            => SafeExecution<IntPtr>(() => Native.TpcpatchTnpointsTransfn(state, temp));
+        public static IntPtr TpcpatchTnumPointsTransfn(IntPtr state, IntPtr temp)
+            => SafeExecution<IntPtr>(() => Native.TpcpatchTnumPointsTransfn(state, temp));
 
         public static bool EintersectsTpcpointGeo(IntPtr temp, IntPtr gs)
             => SafeExecution<bool>(() => Native.EintersectsTpcpointGeo(temp, gs));
+
+        public static bool EintersectsTpcpatchGeo(IntPtr temp, IntPtr gs)
+            => SafeExecution<bool>(() => Native.EintersectsTpcpatchGeo(temp, gs));
 
         public static double NadTpcpointGeo(IntPtr temp, IntPtr gs)
             => SafeExecution<double>(() => Native.NadTpcpointGeo(temp, gs));

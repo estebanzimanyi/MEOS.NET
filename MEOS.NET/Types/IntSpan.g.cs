@@ -12,13 +12,31 @@ namespace MEOS.NET.Types
     [System.CodeDom.Compiler.GeneratedCode("MEOS.NET.ObjectGen", "0.1.0")]
     public class IntSpan : Span
     {
-        internal IntSpan(IntPtr ptr, MEOSHandle? owner = null) : base(ptr, owner) { }
+        /// <summary>The value at <paramref name="ptr"/>, owned by
+        /// <paramref name="owner"/>, or by a new owner releasing it with
+        /// <c>meos_free</c> where none is given.</summary>
+        internal IntSpan(IntPtr ptr, MEOSHandle? owner = null)
+            : base(ptr, owner ?? new MEOSHandle(ptr, static p => Meos.MeosFree(p))) { }
 
         public bool Adjacent(int i)
         {
             using var _held = MEOSHold.Of(this);
 
             return Meos.AdjacentSpanInt(this.Ptr, i);
+        }
+
+        public bool Adjacent(TBox bbox)
+        {
+            using var _held = MEOSHold.Of(this, bbox);
+
+            return Meos.AdjacentNumspanTbox(this.Ptr, bbox.Ptr);
+        }
+
+        public bool Adjacent(TInt temp)
+        {
+            using var _held = MEOSHold.Of(this, temp);
+
+            return Meos.AdjacentNumspanTnumber(this.Ptr, temp.Ptr);
         }
 
         public bool Adjacent(IntSpan s2)
@@ -42,6 +60,20 @@ namespace MEOS.NET.Types
             return MEOSFactory.WrapSpanBlock(Meos.IntspanBins(this.Ptr, vsize, vorigin, border_inc));
         }
 
+        public bool Contained(TBox bbox)
+        {
+            using var _held = MEOSHold.Of(this, bbox);
+
+            return Meos.ContainedNumspanTbox(this.Ptr, bbox.Ptr);
+        }
+
+        public bool Contained(TInt temp)
+        {
+            using var _held = MEOSHold.Of(this, temp);
+
+            return Meos.ContainedNumspanTnumber(this.Ptr, temp.Ptr);
+        }
+
         public bool Contained(IntSpan s2)
         {
             using var _held = MEOSHold.Of(this, s2);
@@ -61,6 +93,20 @@ namespace MEOS.NET.Types
             using var _held = MEOSHold.Of(this);
 
             return Meos.ContainsSpanInt(this.Ptr, i);
+        }
+
+        public bool Contains(TBox bbox)
+        {
+            using var _held = MEOSHold.Of(this, bbox);
+
+            return Meos.ContainsNumspanTbox(this.Ptr, bbox.Ptr);
+        }
+
+        public bool Contains(TInt temp)
+        {
+            using var _held = MEOSHold.Of(this, temp);
+
+            return Meos.ContainsNumspanTnumber(this.Ptr, temp.Ptr);
         }
 
         public bool Contains(IntSpan s2)
@@ -105,6 +151,13 @@ namespace MEOS.NET.Types
             return MEOSFactory.WrapSpan(Meos.IntersectionSpanInt(this.Ptr, i));
         }
 
+        public SpanSet? Intersection(IntSet set)
+        {
+            using var _held = MEOSHold.Of(this, set);
+
+            return MEOSFactory.WrapSpanSet(Meos.IntersectionSpanSet(this.Ptr, set.Ptr));
+        }
+
         public Span? Intersection(IntSpan s2)
         {
             using var _held = MEOSHold.Of(this, s2);
@@ -124,6 +177,20 @@ namespace MEOS.NET.Types
             using var _held = MEOSHold.Of(this);
 
             return Meos.LeftSpanInt(this.Ptr, i);
+        }
+
+        public bool Left(TBox bbox)
+        {
+            using var _held = MEOSHold.Of(this, bbox);
+
+            return Meos.LeftNumspanTbox(this.Ptr, bbox.Ptr);
+        }
+
+        public bool Left(TInt temp)
+        {
+            using var _held = MEOSHold.Of(this, temp);
+
+            return Meos.LeftNumspanTnumber(this.Ptr, temp.Ptr);
         }
 
         public bool Left(IntSpan s2)
@@ -154,6 +221,13 @@ namespace MEOS.NET.Types
             return MEOSFactory.WrapSpanSet(Meos.MinusSpanInt(this.Ptr, i));
         }
 
+        public SpanSet? Minus(IntSet set)
+        {
+            using var _held = MEOSHold.Of(this, set);
+
+            return MEOSFactory.WrapSpanSet(Meos.MinusSpanSet(this.Ptr, set.Ptr));
+        }
+
         public SpanSet? Minus(IntSpan s2)
         {
             using var _held = MEOSHold.Of(this, s2);
@@ -173,6 +247,20 @@ namespace MEOS.NET.Types
             using var _held = MEOSHold.Of(this, bbox);
 
             return Meos.NadIntspanTbox(this.Ptr, bbox.Ptr);
+        }
+
+        public bool Overlaps(TBox bbox)
+        {
+            using var _held = MEOSHold.Of(this, bbox);
+
+            return Meos.OverlapsNumspanTbox(this.Ptr, bbox.Ptr);
+        }
+
+        public bool Overlaps(TInt temp)
+        {
+            using var _held = MEOSHold.Of(this, temp);
+
+            return Meos.OverlapsNumspanTnumber(this.Ptr, temp.Ptr);
         }
 
         public bool Overlaps(IntSpan s2)
@@ -196,6 +284,20 @@ namespace MEOS.NET.Types
             return Meos.OverleftSpanInt(this.Ptr, i);
         }
 
+        public bool Overleft(TBox bbox)
+        {
+            using var _held = MEOSHold.Of(this, bbox);
+
+            return Meos.OverleftNumspanTbox(this.Ptr, bbox.Ptr);
+        }
+
+        public bool Overleft(TInt temp)
+        {
+            using var _held = MEOSHold.Of(this, temp);
+
+            return Meos.OverleftNumspanTnumber(this.Ptr, temp.Ptr);
+        }
+
         public bool Overleft(IntSpan s2)
         {
             using var _held = MEOSHold.Of(this, s2);
@@ -215,6 +317,20 @@ namespace MEOS.NET.Types
             using var _held = MEOSHold.Of(this);
 
             return Meos.OverrightSpanInt(this.Ptr, i);
+        }
+
+        public bool Overright(TBox bbox)
+        {
+            using var _held = MEOSHold.Of(this, bbox);
+
+            return Meos.OverrightNumspanTbox(this.Ptr, bbox.Ptr);
+        }
+
+        public bool Overright(TInt temp)
+        {
+            using var _held = MEOSHold.Of(this, temp);
+
+            return Meos.OverrightNumspanTnumber(this.Ptr, temp.Ptr);
         }
 
         public bool Overright(IntSpan s2)
@@ -238,6 +354,20 @@ namespace MEOS.NET.Types
             return Meos.RightSpanInt(this.Ptr, i);
         }
 
+        public bool Right(TBox bbox)
+        {
+            using var _held = MEOSHold.Of(this, bbox);
+
+            return Meos.RightNumspanTbox(this.Ptr, bbox.Ptr);
+        }
+
+        public bool Right(TInt temp)
+        {
+            using var _held = MEOSHold.Of(this, temp);
+
+            return Meos.RightNumspanTnumber(this.Ptr, temp.Ptr);
+        }
+
         public bool Right(IntSpan s2)
         {
             using var _held = MEOSHold.Of(this, s2);
@@ -250,6 +380,20 @@ namespace MEOS.NET.Types
             using var _held = MEOSHold.Of(this, ss);
 
             return Meos.RightSpanSpanset(this.Ptr, ss.Ptr);
+        }
+
+        public bool Same(TBox bbox)
+        {
+            using var _held = MEOSHold.Of(this, bbox);
+
+            return Meos.SameNumspanTbox(this.Ptr, bbox.Ptr);
+        }
+
+        public bool Same(TInt temp)
+        {
+            using var _held = MEOSHold.Of(this, temp);
+
+            return Meos.SameNumspanTnumber(this.Ptr, temp.Ptr);
         }
 
         public Span? Scale(int width)
@@ -292,6 +436,13 @@ namespace MEOS.NET.Types
             using var _held = MEOSHold.Of(this);
 
             return MEOSFactory.WrapSpanSet(Meos.UnionSpanInt(this.Ptr, i));
+        }
+
+        public SpanSet? Union(IntSet set)
+        {
+            using var _held = MEOSHold.Of(this, set);
+
+            return MEOSFactory.WrapSpanSet(Meos.UnionSpanSet(this.Ptr, set.Ptr));
         }
 
         public SpanSet? Union(IntSpan s2)

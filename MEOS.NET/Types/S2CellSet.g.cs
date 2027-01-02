@@ -12,13 +12,17 @@ namespace MEOS.NET.Types
     [System.CodeDom.Compiler.GeneratedCode("MEOS.NET.ObjectGen", "0.1.0")]
     public class S2CellSet : SpatialSet
     {
-        internal S2CellSet(IntPtr ptr, MEOSHandle? owner = null) : base(ptr, owner) { }
+        /// <summary>The value at <paramref name="ptr"/>, owned by
+        /// <paramref name="owner"/>, or by a new owner releasing it with
+        /// <c>meos_free</c> where none is given.</summary>
+        internal S2CellSet(IntPtr ptr, MEOSHandle? owner = null)
+            : base(ptr, owner ?? new MEOSHandle(ptr, static p => Meos.MeosFree(p))) { }
 
         /// <summary>The text MEOS writes this value as.</summary>
         public override string ToString()
             => this.AsText(15);
 
-        public int AlwaysEq(TS2Cell temp)
+        public int AEqual(TS2Cell temp)
         {
             using var _held = MEOSHold.Of(this, temp);
 
@@ -60,18 +64,18 @@ namespace MEOS.NET.Types
             return MEOSFactory.WrapSet(Meos.S2cellsetCoverCells(this.Ptr, resolution));
         }
 
+        public int EEqual(TS2Cell temp)
+        {
+            using var _held = MEOSHold.Of(this, temp);
+
+            return Meos.EverEqS2cellsetTs2cell(this.Ptr, temp.Ptr);
+        }
+
         public S2Cell EndValue()
         {
             using var _held = MEOSHold.Of(this);
 
             return new S2Cell(Meos.S2cellsetEndValue(this.Ptr));
-        }
-
-        public int EverEq(TS2Cell temp)
-        {
-            using var _held = MEOSHold.Of(this, temp);
-
-            return Meos.EverEqS2cellsetTs2cell(this.Ptr, temp.Ptr);
         }
 
         public Set? Intersection(S2Cell cell)

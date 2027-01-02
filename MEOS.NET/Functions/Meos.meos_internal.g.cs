@@ -9,6 +9,30 @@ namespace MEOS.NET.Functions
     /// <summary>The MEOS functions <c>meos_internal.h</c> declares.</summary>
     public static partial class Meos
     {
+        public static IntPtr MeosAlloc(ulong size)
+            => SafeExecution<IntPtr>(() => Native.MeosAlloc(size));
+
+        public static IntPtr MeosAlloc0(ulong size)
+            => SafeExecution<IntPtr>(() => Native.MeosAlloc0(size));
+
+        public static IntPtr MeosAllocNoexit(ulong size)
+            => SafeExecution<IntPtr>(() => Native.MeosAllocNoexit(size));
+
+        public static IntPtr MeosRealloc(IntPtr ptr, ulong size)
+            => SafeExecution<IntPtr>(() => Native.MeosRealloc(ptr, size));
+
+        public static void MeosInitializeMemory(IntPtr create_fn, IntPtr aggregate_fn, IntPtr switch_fn)
+            => SafeExecution(() => Native.MeosInitializeMemory(create_fn, aggregate_fn, switch_fn));
+
+        public static IntPtr MeosMemoryCreate(string name)
+            => SafeExecution<IntPtr>(() => Native.MeosMemoryCreate(name));
+
+        public static IntPtr MeosMemoryAggregate()
+            => SafeExecution<IntPtr>(() => Native.MeosMemoryAggregate());
+
+        public static IntPtr MeosMemorySwitch(IntPtr memory)
+            => SafeExecution<IntPtr>(() => Native.MeosMemorySwitch(memory));
+
         public static void MeosArrayAddIntl(IntPtr array, IntPtr value)
             => SafeExecution(() => Native.MeosArrayAddIntl(array, value));
 
@@ -267,9 +291,6 @@ namespace MEOS.NET.Functions
         public static bool ContainsSpansetValue(IntPtr ss, ulong value)
             => SafeExecution<bool>(() => Native.ContainsSpansetValue(ss, value));
 
-        public static bool OvadjSpanSpan(IntPtr s1, IntPtr s2)
-            => SafeExecution<bool>(() => Native.OvadjSpanSpan(s1, s2));
-
         public static bool LeftSetValue(IntPtr s, ulong value)
             => SafeExecution<bool>(() => Native.LeftSetValue(s, value));
 
@@ -287,9 +308,6 @@ namespace MEOS.NET.Functions
 
         public static bool LeftValueSpanset(ulong value, IntPtr ss)
             => SafeExecution<bool>(() => Native.LeftValueSpanset(value, ss));
-
-        public static bool LfnadjSpanSpan(IntPtr s1, IntPtr s2)
-            => SafeExecution<bool>(() => Native.LfnadjSpanSpan(s1, s2));
 
         public static bool OverleftSetValue(IntPtr s, ulong value)
             => SafeExecution<bool>(() => Native.OverleftSetValue(s, value));
@@ -366,6 +384,9 @@ namespace MEOS.NET.Functions
         public static bool EnsureSameIndexBboxtype(int bboxtype1, int bboxtype2)
             => SafeExecution<bool>(() => Native.EnsureSameIndexBboxtype(bboxtype1, bboxtype2));
 
+        public static bool EnsureIndexSpansType(int bboxtype, IntPtr spans, int count)
+            => SafeExecution<bool>(() => Native.EnsureIndexSpansType(bboxtype, spans, count));
+
         public static bool EnsureIndexJoinOp(int op)
             => SafeExecution<bool>(() => Native.EnsureIndexJoinOp(op));
 
@@ -405,6 +426,30 @@ namespace MEOS.NET.Functions
         public static int SptreeSearchIntl(IntPtr sptree, int op, IntPtr query, IntPtr result)
             => SafeExecution<int>(() => Native.SptreeSearchIntl(sptree, op, query, result));
 
+        public static bool RtreeInsert(IntPtr rtree, IntPtr bbox, long id)
+            => SafeExecution<bool>(() => Native.RtreeInsert(rtree, bbox, id));
+
+        public static bool RtreeLoad(IntPtr rtree, IntPtr boxes, IntPtr ids, int count)
+            => SafeExecution<bool>(() => Native.RtreeLoad(rtree, boxes, ids, count));
+
+        public static int RtreeSearch(IntPtr rtree, int op, IntPtr query, IntPtr result)
+            => SafeExecution<int>(() => Native.RtreeSearch(rtree, op, query, result));
+
+        public static IntPtr RtreeNnCursorOpen(IntPtr rtree, IntPtr query)
+            => SafeExecution<IntPtr>(() => Native.RtreeNnCursorOpen(rtree, query));
+
+        public static bool SptreeInsert(IntPtr sptree, IntPtr bbox, long id)
+            => SafeExecution<bool>(() => Native.SptreeInsert(sptree, bbox, id));
+
+        public static bool SptreeLoad(IntPtr sptree, IntPtr boxes, IntPtr ids, int count)
+            => SafeExecution<bool>(() => Native.SptreeLoad(sptree, boxes, ids, count));
+
+        public static int SptreeSearch(IntPtr sptree, int op, IntPtr query, IntPtr result)
+            => SafeExecution<int>(() => Native.SptreeSearch(sptree, op, query, result));
+
+        public static IntPtr SptreeNnCursorOpen(IntPtr sptree, IntPtr query)
+            => SafeExecution<IntPtr>(() => Native.SptreeNnCursorOpen(sptree, query));
+
         // GAP bbox_temporal_split_boxes: the catalog states this answers an array and
         //     states no element type for it — `void *` names neither the type to read an
         //     element as nor the width to step by
@@ -424,8 +469,14 @@ namespace MEOS.NET.Functions
         public static bool SpanAdjacent(IntPtr s1, IntPtr s2)
             => SafeExecution<bool>(() => Native.SpanAdjacent(s1, s2));
 
+        public static bool SpanContiguous(IntPtr s1, IntPtr s2)
+            => SafeExecution<bool>(() => Native.SpanContiguous(s1, s2));
+
         public static bool SpanLeft(IntPtr s1, IntPtr s2)
             => SafeExecution<bool>(() => Native.SpanLeft(s1, s2));
+
+        public static bool SpanLeftGap(IntPtr s1, IntPtr s2)
+            => SafeExecution<bool>(() => Native.SpanLeftGap(s1, s2));
 
         public static bool SpanRight(IntPtr s1, IntPtr s2)
             => SafeExecution<bool>(() => Native.SpanRight(s1, s2));
@@ -502,6 +553,12 @@ namespace MEOS.NET.Functions
         public static ulong DistanceSetSet(IntPtr s1, IntPtr s2)
             => SafeExecution<ulong>(() => Native.DistanceSetSet(s1, s2));
 
+        public static ulong DistanceSetSpan(IntPtr set, IntPtr s)
+            => SafeExecution<ulong>(() => Native.DistanceSetSpan(set, s));
+
+        public static ulong DistanceSetSpanset(IntPtr set, IntPtr ss)
+            => SafeExecution<ulong>(() => Native.DistanceSetSpanset(set, ss));
+
         public static ulong DistanceSetValue(IntPtr s, ulong value)
             => SafeExecution<ulong>(() => Native.DistanceSetValue(s, value));
 
@@ -565,6 +622,9 @@ namespace MEOS.NET.Functions
         public static void TstzspanSetTbox(IntPtr s, IntPtr bbox)
             => SafeExecution(() => Native.TstzspanSetTbox(s, bbox));
 
+        public static void TstzspansetSetTbox(IntPtr ss, IntPtr bbox)
+            => SafeExecution(() => Native.TstzspansetSetTbox(ss, bbox));
+
         public static IntPtr TboxShiftScaleTimeIntl(IntPtr bbox, IntPtr shift, IntPtr duration)
             => SafeExecution<IntPtr>(() => Native.TboxShiftScaleTimeIntl(bbox, shift, duration));
 
@@ -588,6 +648,9 @@ namespace MEOS.NET.Functions
 
         public static bool TboxAdjacent(IntPtr box1, IntPtr box2)
             => SafeExecution<bool>(() => Native.TboxAdjacent(box1, box2));
+
+        public static bool TboxContiguous(IntPtr box1, IntPtr box2)
+            => SafeExecution<bool>(() => Native.TboxContiguous(box1, box2));
 
         public static bool TboxLeft(IntPtr box1, IntPtr box2)
             => SafeExecution<bool>(() => Native.TboxLeft(box1, box2));
@@ -2161,6 +2224,9 @@ namespace MEOS.NET.Functions
         public static IntPtr SkiplistKeysValues(IntPtr list, IntPtr values)
             => SafeExecution<IntPtr>(() => Native.SkiplistKeysValues(list, values));
 
+        public static IntPtr SkiplistCopy(IntPtr list)
+            => SafeExecution<IntPtr>(() => Native.SkiplistCopy(list));
+
         public static IntPtr[] SpanBins(IntPtr s, ulong vsize, ulong vorigin, bool border_inc)
         {
             IntPtr _cnt = Marshal.AllocHGlobal(sizeof(int));
@@ -2191,12 +2257,12 @@ namespace MEOS.NET.Functions
             finally { Marshal.FreeHGlobal(_cnt); }
         }
 
-        public static IntPtr[] TemporalTimeBinsIntl(IntPtr temp, IntPtr duration, long torigin, bool border_inc)
+        public static IntPtr[] TemporalTimeBinsIntl(IntPtr temp, IntPtr duration, long torigin, bool border_inc, IntPtr zone)
         {
             IntPtr _cnt = Marshal.AllocHGlobal(sizeof(int));
             try
             {
-                IntPtr _p = SafeExecution<IntPtr>(() => Native.TemporalTimeBinsIntl(temp, duration, torigin, border_inc, _cnt));
+                IntPtr _p = SafeExecution<IntPtr>(() => Native.TemporalTimeBinsIntl(temp, duration, torigin, border_inc, zone, _cnt));
                 int _n = Marshal.ReadInt32(_cnt);
                 IntPtr[] _out = new IntPtr[_n];
                 for (int _i = 0; _i < _n; _i++)
@@ -2221,12 +2287,12 @@ namespace MEOS.NET.Functions
             finally { Marshal.FreeHGlobal(_cnt); }
         }
 
-        public static IntPtr[] TnumberValueTimeBoxes(IntPtr temp, ulong vsize, IntPtr duration, ulong vorigin, long torigin, bool border_inc)
+        public static IntPtr[] TnumberValueTimeBoxes(IntPtr temp, ulong vsize, IntPtr duration, ulong vorigin, long torigin, bool border_inc, IntPtr zone)
         {
             IntPtr _cnt = Marshal.AllocHGlobal(sizeof(int));
             try
             {
-                IntPtr _p = SafeExecution<IntPtr>(() => Native.TnumberValueTimeBoxes(temp, vsize, duration, vorigin, torigin, border_inc, _cnt));
+                IntPtr _p = SafeExecution<IntPtr>(() => Native.TnumberValueTimeBoxes(temp, vsize, duration, vorigin, torigin, border_inc, zone, _cnt));
                 int _n = Marshal.ReadInt32(_cnt);
                 IntPtr[] _out = new IntPtr[_n];
                 for (int _i = 0; _i < _n; _i++)
@@ -2260,15 +2326,15 @@ namespace MEOS.NET.Functions
             }
         }
 
-        public static IntPtr TboxValueTimeTile(ulong value, long t, ulong vsize, IntPtr duration, ulong vorigin, long torigin, int basetype, int spantype)
-            => SafeExecution<IntPtr>(() => Native.TboxValueTimeTile(value, t, vsize, duration, vorigin, torigin, basetype, spantype));
+        public static IntPtr TboxValueTimeTile(ulong value, long t, ulong vsize, IntPtr duration, ulong vorigin, long torigin, int basetype, int spantype, IntPtr zone)
+            => SafeExecution<IntPtr>(() => Native.TboxValueTimeTile(value, t, vsize, duration, vorigin, torigin, basetype, spantype, zone));
 
-        public static IntPtr[] TboxValueTimeTiles(IntPtr bbox, ulong vsize, IntPtr duration, ulong vorigin, long torigin, bool border_inc)
+        public static IntPtr[] TboxValueTimeTiles(IntPtr bbox, ulong vsize, IntPtr duration, ulong vorigin, long torigin, bool border_inc, IntPtr zone)
         {
             IntPtr _cnt = Marshal.AllocHGlobal(sizeof(int));
             try
             {
-                IntPtr _p = SafeExecution<IntPtr>(() => Native.TboxValueTimeTiles(bbox, vsize, duration, vorigin, torigin, border_inc, _cnt));
+                IntPtr _p = SafeExecution<IntPtr>(() => Native.TboxValueTimeTiles(bbox, vsize, duration, vorigin, torigin, border_inc, zone, _cnt));
                 int _n = Marshal.ReadInt32(_cnt);
                 IntPtr[] _out = new IntPtr[_n];
                 for (int _i = 0; _i < _n; _i++)
@@ -2278,14 +2344,14 @@ namespace MEOS.NET.Functions
             finally { Marshal.FreeHGlobal(_cnt); }
         }
 
-        public static (IntPtr[], ulong[], long[]) TnumberValueTimeSplit(IntPtr temp, ulong vsize, IntPtr duration, ulong vorigin, long torigin, bool border_inc)
+        public static (IntPtr[], ulong[], long[]) TnumberValueTimeSplit(IntPtr temp, ulong vsize, IntPtr duration, ulong vorigin, long torigin, bool border_inc, IntPtr zone)
         {
             IntPtr _out_value_bins = Marshal.AllocHGlobal(IntPtr.Size);
             IntPtr _out_time_bins = Marshal.AllocHGlobal(IntPtr.Size);
             IntPtr _count_count = Marshal.AllocHGlobal(sizeof(int));
             try
             {
-                IntPtr _resultPtr = SafeExecution<IntPtr>(() => Native.TnumberValueTimeSplit(temp, vsize, duration, vorigin, torigin, border_inc, _out_value_bins, _out_time_bins, _count_count));
+                IntPtr _resultPtr = SafeExecution<IntPtr>(() => Native.TnumberValueTimeSplit(temp, vsize, duration, vorigin, torigin, border_inc, zone, _out_value_bins, _out_time_bins, _count_count));
                 int _n = Marshal.ReadInt32(_count_count);
                 IntPtr[] _resultArr = new IntPtr[_n];
                 for (int _i = 0; _i < _n; _i++)

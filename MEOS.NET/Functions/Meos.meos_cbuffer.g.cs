@@ -231,9 +231,6 @@ namespace MEOS.NET.Functions
         public static double DistanceCbufferStbox(IntPtr cb, IntPtr bbox)
             => SafeExecution<double>(() => Native.DistanceCbufferStbox(cb, bbox));
 
-        public static double NadCbufferStbox(IntPtr cb, IntPtr bbox)
-            => SafeExecution<double>(() => Native.NadCbufferStbox(cb, bbox));
-
         public static int CbufferCmp(IntPtr cb1, IntPtr cb2)
             => SafeExecution<int>(() => Native.CbufferCmp(cb1, cb2));
 
@@ -314,6 +311,9 @@ namespace MEOS.NET.Functions
 
         public static IntPtr UnionSetCbuffer(IntPtr s, IntPtr cb)
             => SafeExecution<IntPtr>(() => Native.UnionSetCbuffer(s, cb));
+
+        public static double DistanceSetCbuffer(IntPtr s, IntPtr cb)
+            => SafeExecution<double>(() => Native.DistanceSetCbuffer(s, cb));
 
         public static double DistanceCbuffersetCbufferset(IntPtr s1, IntPtr s2)
             => SafeExecution<double>(() => Native.DistanceCbuffersetCbufferset(s1, s2));
@@ -413,6 +413,9 @@ namespace MEOS.NET.Functions
 
         public static IntPtr TcbufferToTfloat(IntPtr temp)
             => SafeExecution<IntPtr>(() => Native.TcbufferToTfloat(temp));
+
+        public static IntPtr TcbufferToGeomeas(IntPtr temp)
+            => SafeExecution<IntPtr>(() => Native.TcbufferToGeomeas(temp));
 
         public static IntPtr TcbufferToTgeompoint(IntPtr temp)
             => SafeExecution<IntPtr>(() => Native.TcbufferToTgeompoint(temp));

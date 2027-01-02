@@ -15,17 +15,17 @@ namespace MEOS.NET.Functions
         public static bool TemptypeSubtypeAll(int subtype)
             => SafeExecution<bool>(() => Native.TemptypeSubtypeAll(subtype));
 
-        public static string? TempsubtypeName(int subtype)
-            => Marshal.PtrToStringUTF8(SafeExecution<IntPtr>(() => Native.TempsubtypeName(subtype)));
-
-        public static bool TempsubtypeFromString(string str, IntPtr subtype)
-            => SafeExecution<bool>(() => Native.TempsubtypeFromString(str, subtype));
+        public static bool TempsubtypeParse(string str, IntPtr subtype)
+            => SafeExecution<bool>(() => Native.TempsubtypeParse(str, subtype));
 
         public static string? MeosoperName(int oper)
             => Marshal.PtrToStringUTF8(SafeExecution<IntPtr>(() => Native.MeosoperName(oper)));
 
-        public static int MeosoperFromString(string name)
-            => SafeExecution<int>(() => Native.MeosoperFromString(name));
+        public static int MeosoperFind(string str)
+            => SafeExecution<int>(() => Native.MeosoperFind(str));
+
+        public static int MeosoperFromString(string str)
+            => SafeExecution<int>(() => Native.MeosoperFromString(str));
 
         public static int MeosTypeofHexwkb(string hexwkb)
             => SafeExecution<int>(() => Native.MeosTypeofHexwkb(hexwkb));

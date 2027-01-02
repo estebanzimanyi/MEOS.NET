@@ -68,11 +68,11 @@ namespace MEOS.NET.Types
         public Quadbin CellSibling(string direction)
             => new Quadbin(Meos.QuadbinCellSibling(this.value, direction));
 
-        public Quadbin[] CellToChildren(uint children_resolution)
-            => Array.ConvertAll(Meos.QuadbinCellToChildren(this.value, children_resolution), v => new Quadbin(v));
+        public Quadbin[] CellToChildren(uint resolution)
+            => Array.ConvertAll(Meos.QuadbinCellToChildren(this.value, resolution), v => new Quadbin(v));
 
-        public Set? CellToChildrenSet(int children_resolution)
-            => MEOSFactory.WrapSet(Meos.QuadbinCellToChildrenSet(this.value, children_resolution));
+        public Set? CellToChildrenSet(int resolution)
+            => MEOSFactory.WrapSet(Meos.QuadbinCellToChildrenSet(this.value, resolution));
 
         public Set? CellToCover(int resolution)
             => MEOSFactory.WrapSet(Meos.QuadbinCellToCover(this.value, resolution));
@@ -83,8 +83,8 @@ namespace MEOS.NET.Types
         public Geo? CellToGeompoint()
             => MEOSFactory.WrapGeo(Meos.QuadbinCellToGeompoint(this.value));
 
-        public Quadbin CellToParent(uint parent_resolution)
-            => new Quadbin(Meos.QuadbinCellToParent(this.value, parent_resolution));
+        public Quadbin CellToParent(uint resolution)
+            => new Quadbin(Meos.QuadbinCellToParent(this.value, resolution));
 
         public string CellToQuadkey()
             => Meos.QuadbinCellToQuadkey(this.value);
@@ -137,21 +137,11 @@ namespace MEOS.NET.Types
         public bool Ne(Quadbin b)
             => Meos.QuadbinNe(this.value, b.value);
 
-        public STBox? TimestamptzToStbox(DateTime t)
-            => MEOSFactory.WrapSTBox(Meos.QuadbinTimestamptzToStbox(this.value, MEOSConvert.ToTimestampTz(t)));
-
         public Set? ToSet()
             => MEOSFactory.WrapSet(Meos.QuadbinToSet(this.value));
 
         public STBox? ToStbox()
             => MEOSFactory.WrapSTBox(Meos.QuadbinToStbox(this.value));
-
-        public STBox? TstzspanToStbox(Span s)
-        {
-            using var _held = MEOSHold.Of(s);
-
-            return MEOSFactory.WrapSTBox(Meos.QuadbinTstzspanToStbox(this.value, s.Ptr));
-        }
 
         public static Quadbin FromBinary(byte[] wkb)
         {

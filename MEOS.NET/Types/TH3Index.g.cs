@@ -12,11 +12,50 @@ namespace MEOS.NET.Types
     [System.CodeDom.Compiler.GeneratedCode("MEOS.NET.ObjectGen", "0.1.0")]
     public class TH3Index : TCellIndex
     {
-        internal TH3Index(IntPtr ptr, MEOSHandle? owner = null) : base(ptr, owner) { }
+        /// <summary>The value at <paramref name="ptr"/>, owned by
+        /// <paramref name="owner"/>, or by a new owner releasing it with
+        /// <c>meos_free</c> where none is given.</summary>
+        internal TH3Index(IntPtr ptr, MEOSHandle? owner = null)
+            : base(ptr, owner ?? new MEOSHandle(ptr, static p => Meos.MeosFree(p))) { }
 
         /// <summary>The text MEOS writes this value as.</summary>
         public override string ToString()
             => this.AsText(15);
+
+        public int AEqual(H3Index cell)
+        {
+            using var _held = MEOSHold.Of(this);
+
+            return Meos.AlwaysEqTh3indexH3index(this.Ptr, cell.value);
+        }
+
+        public int AEqual(TH3Index temp2)
+        {
+            using var _held = MEOSHold.Of(this, temp2);
+
+            return Meos.AlwaysEqTh3indexTh3index(this.Ptr, temp2.Ptr);
+        }
+
+        public int AEqual(H3IndexSet cells)
+        {
+            using var _held = MEOSHold.Of(this, cells);
+
+            return Meos.AlwaysEqTh3indexH3indexset(this.Ptr, cells.Ptr);
+        }
+
+        public int ANotEqual(H3Index cell)
+        {
+            using var _held = MEOSHold.Of(this);
+
+            return Meos.AlwaysNeTh3indexH3index(this.Ptr, cell.value);
+        }
+
+        public int ANotEqual(TH3Index temp2)
+        {
+            using var _held = MEOSHold.Of(this, temp2);
+
+            return Meos.AlwaysNeTh3indexTh3index(this.Ptr, temp2.Ptr);
+        }
 
         public bool Above(TH3Index temp2)
         {
@@ -37,41 +76,6 @@ namespace MEOS.NET.Types
             using var _held = MEOSHold.Of(this, temp2);
 
             return Meos.AfterTspatialTspatial(this.Ptr, temp2.Ptr);
-        }
-
-        public int AlwaysEq(H3Index cell)
-        {
-            using var _held = MEOSHold.Of(this);
-
-            return Meos.AlwaysEqTh3indexH3index(this.Ptr, cell.value);
-        }
-
-        public int AlwaysEq(TH3Index temp2)
-        {
-            using var _held = MEOSHold.Of(this, temp2);
-
-            return Meos.AlwaysEqTh3indexTh3index(this.Ptr, temp2.Ptr);
-        }
-
-        public int AlwaysEq(H3IndexSet cells)
-        {
-            using var _held = MEOSHold.Of(this, cells);
-
-            return Meos.AlwaysEqTh3indexH3indexset(this.Ptr, cells.Ptr);
-        }
-
-        public int AlwaysNe(H3Index cell)
-        {
-            using var _held = MEOSHold.Of(this);
-
-            return Meos.AlwaysNeTh3indexH3index(this.Ptr, cell.value);
-        }
-
-        public int AlwaysNe(TH3Index temp2)
-        {
-            using var _held = MEOSHold.Of(this, temp2);
-
-            return Meos.AlwaysNeTh3indexTh3index(this.Ptr, temp2.Ptr);
         }
 
         public Temporal? AreNeighborCells(Temporal dest)
@@ -116,11 +120,11 @@ namespace MEOS.NET.Types
             return MEOSFactory.WrapTemporal(Meos.Th3indexCellToCenterChildNext(this.Ptr));
         }
 
-        public Temporal? CellToChildPos(int parent_res)
+        public Temporal? CellToChildPos(int resolution)
         {
             using var _held = MEOSHold.Of(this);
 
-            return MEOSFactory.WrapTemporal(Meos.Th3indexCellToChildPos(this.Ptr, parent_res));
+            return MEOSFactory.WrapTemporal(Meos.Th3indexCellToChildPos(this.Ptr, resolution));
         }
 
         public Temporal? CellToLocalIj(Temporal cell)
@@ -151,11 +155,11 @@ namespace MEOS.NET.Types
             return MEOSFactory.WrapTemporal(Meos.Th3indexCellsToDirectedEdge(this.Ptr, dest.Ptr));
         }
 
-        public Temporal? ChildPosToCell(Temporal parent, int child_res)
+        public Temporal? ChildPosToCell(Temporal parent, int resolution)
         {
             using var _held = MEOSHold.Of(this, parent);
 
-            return MEOSFactory.WrapTemporal(Meos.Th3indexChildPosToCell(this.Ptr, parent.Ptr, child_res));
+            return MEOSFactory.WrapTemporal(Meos.Th3indexChildPosToCell(this.Ptr, parent.Ptr, resolution));
         }
 
         public bool Contained(TH3Index temp2)
@@ -179,32 +183,39 @@ namespace MEOS.NET.Types
             return MEOSFactory.WrapTemporal(Meos.Th3indexDirectedEdgeToBoundary(this.Ptr));
         }
 
-        public int EDwithin(Geography gs, double dist, bool spheroid)
+        public int EEqual(H3Index cell)
         {
-            using var _held = MEOSHold.Of(this, gs);
+            using var _held = MEOSHold.Of(this);
 
-            return Meos.EdwithinTgeoGeo(this.Ptr, gs.Ptr, dist, spheroid);
+            return Meos.EverEqTh3indexH3index(this.Ptr, cell.value);
         }
 
-        public int EDwithin(TH3Index temp2, double dist, bool spheroid)
+        public int EEqual(TH3Index temp2)
         {
             using var _held = MEOSHold.Of(this, temp2);
 
-            return Meos.EdwithinTgeoTgeo(this.Ptr, temp2.Ptr, dist, spheroid);
+            return Meos.EverEqTh3indexTh3index(this.Ptr, temp2.Ptr);
         }
 
-        public int EIntersects(Geography gs)
+        public int EEqual(H3IndexSet cells)
         {
-            using var _held = MEOSHold.Of(this, gs);
+            using var _held = MEOSHold.Of(this, cells);
 
-            return Meos.EintersectsTgeoGeo(this.Ptr, gs.Ptr);
+            return Meos.EverEqTh3indexH3indexset(this.Ptr, cells.Ptr);
         }
 
-        public int EIntersects(TH3Index temp2)
+        public int ENotEqual(H3Index cell)
+        {
+            using var _held = MEOSHold.Of(this);
+
+            return Meos.EverNeTh3indexH3index(this.Ptr, cell.value);
+        }
+
+        public int ENotEqual(TH3Index temp2)
         {
             using var _held = MEOSHold.Of(this, temp2);
 
-            return Meos.EintersectsTgeoTgeo(this.Ptr, temp2.Ptr);
+            return Meos.EverNeTh3indexTh3index(this.Ptr, temp2.Ptr);
         }
 
         public Temporal? EdgeLength()
@@ -219,41 +230,6 @@ namespace MEOS.NET.Types
             using var _held = MEOSHold.Of(this);
 
             return new H3Index(Meos.Th3indexEndValue(this.Ptr));
-        }
-
-        public int EverEq(H3Index cell)
-        {
-            using var _held = MEOSHold.Of(this);
-
-            return Meos.EverEqTh3indexH3index(this.Ptr, cell.value);
-        }
-
-        public int EverEq(TH3Index temp2)
-        {
-            using var _held = MEOSHold.Of(this, temp2);
-
-            return Meos.EverEqTh3indexTh3index(this.Ptr, temp2.Ptr);
-        }
-
-        public int EverEq(H3IndexSet cells)
-        {
-            using var _held = MEOSHold.Of(this, cells);
-
-            return Meos.EverEqTh3indexH3indexset(this.Ptr, cells.Ptr);
-        }
-
-        public int EverNe(H3Index cell)
-        {
-            using var _held = MEOSHold.Of(this);
-
-            return Meos.EverNeTh3indexH3index(this.Ptr, cell.value);
-        }
-
-        public int EverNe(TH3Index temp2)
-        {
-            using var _held = MEOSHold.Of(this, temp2);
-
-            return Meos.EverNeTh3indexTh3index(this.Ptr, temp2.Ptr);
         }
 
         public Temporal? GetBaseCellNumber()
@@ -312,13 +288,6 @@ namespace MEOS.NET.Types
             return MEOSFactory.WrapTemporal(Meos.Th3indexIsValidVertex(this.Ptr));
         }
 
-        public bool Left(TH3Index temp2)
-        {
-            using var _held = MEOSHold.Of(this, temp2);
-
-            return Meos.LeftTspatialTspatial(this.Ptr, temp2.Ptr);
-        }
-
         public Temporal? LocalIjToCell(Temporal coord)
         {
             using var _held = MEOSHold.Of(this, coord);
@@ -368,27 +337,6 @@ namespace MEOS.NET.Types
             return Meos.OverlapsTspatialTspatial(this.Ptr, temp2.Ptr);
         }
 
-        public bool Overleft(TH3Index temp2)
-        {
-            using var _held = MEOSHold.Of(this, temp2);
-
-            return Meos.OverleftTspatialTspatial(this.Ptr, temp2.Ptr);
-        }
-
-        public bool Overright(TH3Index temp2)
-        {
-            using var _held = MEOSHold.Of(this, temp2);
-
-            return Meos.OverrightTspatialTspatial(this.Ptr, temp2.Ptr);
-        }
-
-        public bool Right(TH3Index temp2)
-        {
-            using var _held = MEOSHold.Of(this, temp2);
-
-            return Meos.RightTspatialTspatial(this.Ptr, temp2.Ptr);
-        }
-
         public bool Same(TH3Index temp2)
         {
             using var _held = MEOSHold.Of(this, temp2);
@@ -403,32 +351,32 @@ namespace MEOS.NET.Types
             return new H3Index(Meos.Th3indexStartValue(this.Ptr));
         }
 
-        public Temporal? Teq(H3Index cell)
+        public Temporal? TEqual(H3Index cell)
         {
             using var _held = MEOSHold.Of(this);
 
             return MEOSFactory.WrapTemporal(Meos.TeqTh3indexH3index(this.Ptr, cell.value));
         }
 
-        public Temporal? Teq(TH3Index temp2)
+        public Temporal? TEqual(TH3Index temp2)
         {
             using var _held = MEOSHold.Of(this, temp2);
 
-            return MEOSFactory.WrapTemporal(Meos.TeqTh3indexTh3index(this.Ptr, temp2.Ptr));
+            return MEOSFactory.WrapTemporal(Meos.TeqTemporalTemporal(this.Ptr, temp2.Ptr));
         }
 
-        public Temporal? Tne(H3Index cell)
+        public Temporal? TNotEqual(H3Index cell)
         {
             using var _held = MEOSHold.Of(this);
 
             return MEOSFactory.WrapTemporal(Meos.TneTh3indexH3index(this.Ptr, cell.value));
         }
 
-        public Temporal? Tne(TH3Index temp2)
+        public Temporal? TNotEqual(TH3Index temp2)
         {
             using var _held = MEOSHold.Of(this, temp2);
 
-            return MEOSFactory.WrapTemporal(Meos.TneTh3indexTh3index(this.Ptr, temp2.Ptr));
+            return MEOSFactory.WrapTemporal(Meos.TneTemporalTemporal(this.Ptr, temp2.Ptr));
         }
 
         public Temporal? ToTbigint()
@@ -443,6 +391,13 @@ namespace MEOS.NET.Types
             using var _held = MEOSHold.Of(this);
 
             return MEOSFactory.WrapTemporal(Meos.Th3indexToTgeogpoint(this.Ptr));
+        }
+
+        public Temporal? ToTgeometry()
+        {
+            using var _held = MEOSHold.Of(this);
+
+            return MEOSFactory.WrapTemporal(Meos.Th3indexToTgeometry(this.Ptr));
         }
 
         public Temporal? ToTgeompoint()
@@ -468,7 +423,7 @@ namespace MEOS.NET.Types
             return new H3Index(Meos.Th3indexValue(this.Ptr));
         }
 
-        public H3Index? ValueAtTimestamptz(DateTime t, bool strict)
+        public H3Index? ValueAtTimestamp(DateTime t, bool strict)
         {
             using var _held = MEOSHold.Of(this);
 
@@ -603,6 +558,32 @@ namespace MEOS.NET.Types
             }
 
             return MEOSFactory.WrapTemporal(Meos.TemporalTaggFinalfn(_state));
+        }
+
+        public static TemporalStats? TemporalStats(TH3Index[] values, int nbins)
+        {
+            using var _held = MEOSHold.Of([.. values]);
+
+            IntPtr _state = IntPtr.Zero;
+            foreach (var _v in values)
+            {
+                _state = Meos.TemporalStatsTransfn(_state, _v.Ptr, nbins);
+            }
+
+            return MEOSFactory.WrapTemporalStats(Meos.TemporalStatsFinalfn(_state));
+        }
+
+        public static NDStats? TspatialStats(TH3Index[] values, int nbins)
+        {
+            using var _held = MEOSHold.Of([.. values]);
+
+            IntPtr _state = IntPtr.Zero;
+            foreach (var _v in values)
+            {
+                _state = Meos.TspatialStatsTransfn(_state, _v.Ptr, nbins);
+            }
+
+            return MEOSFactory.WrapNDStats(Meos.TspatialStatsFinalfn(_state));
         }
 
         public static Temporal? WCount(TH3Index[] values, Interval interv)
