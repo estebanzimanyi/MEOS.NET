@@ -143,10 +143,10 @@ namespace MEOS.NET.Functions
         public static IntPtr PoseFromGeopose(string json)
             => SafeExecution<IntPtr>(() => Native.PoseFromGeopose(json));
 
-        public static string PoseAsGeopose(IntPtr pose, int conformance, int precision)
+        public static string PoseAsGeopose(IntPtr pose, int conformance, int maxdd)
         {
             nuint _size = 0;
-            IntPtr _p = SafeExecution<IntPtr>(() => Native.PoseAsGeopose(pose, conformance, precision, out _size));
+            IntPtr _p = SafeExecution<IntPtr>(() => Native.PoseAsGeopose(pose, conformance, maxdd, out _size));
             if (_p == IntPtr.Zero)
             {
                 return null!;
@@ -165,10 +165,10 @@ namespace MEOS.NET.Functions
         public static IntPtr TposeFromGeopose(string json)
             => SafeExecution<IntPtr>(() => Native.TposeFromGeopose(json));
 
-        public static string TposeAsGeopose(IntPtr temp, int conformance, int precision)
+        public static string TposeAsGeopose(IntPtr temp, int conformance, int maxdd)
         {
             nuint _size = 0;
-            IntPtr _p = SafeExecution<IntPtr>(() => Native.TposeAsGeopose(temp, conformance, precision, out _size));
+            IntPtr _p = SafeExecution<IntPtr>(() => Native.TposeAsGeopose(temp, conformance, maxdd, out _size));
             if (_p == IntPtr.Zero)
             {
                 return null!;
@@ -184,10 +184,10 @@ namespace MEOS.NET.Functions
             }
         }
 
-        public static string TposeAsGeoposeStreamHeader(IntPtr temp, int precision)
+        public static string TposeAsGeoposeStreamHeader(IntPtr temp, int maxdd)
         {
             nuint _size = 0;
-            IntPtr _p = SafeExecution<IntPtr>(() => Native.TposeAsGeoposeStreamHeader(temp, precision, out _size));
+            IntPtr _p = SafeExecution<IntPtr>(() => Native.TposeAsGeoposeStreamHeader(temp, maxdd, out _size));
             if (_p == IntPtr.Zero)
             {
                 return null!;
@@ -203,10 +203,10 @@ namespace MEOS.NET.Functions
             }
         }
 
-        public static string TposeAsGeoposeStreamElement(IntPtr temp, IntPtr inst, int precision)
+        public static string TposeAsGeoposeStreamElement(IntPtr temp, IntPtr inst, int maxdd)
         {
             nuint _size = 0;
-            IntPtr _p = SafeExecution<IntPtr>(() => Native.TposeAsGeoposeStreamElement(temp, inst, precision, out _size));
+            IntPtr _p = SafeExecution<IntPtr>(() => Native.TposeAsGeoposeStreamElement(temp, inst, maxdd, out _size));
             if (_p == IntPtr.Zero)
             {
                 return null!;
@@ -222,10 +222,10 @@ namespace MEOS.NET.Functions
             }
         }
 
-        public static string TposeAsGeoposeStream(IntPtr temp, int precision)
+        public static string TposeAsGeoposeStream(IntPtr temp, int maxdd)
         {
             nuint _size = 0;
-            IntPtr _p = SafeExecution<IntPtr>(() => Native.TposeAsGeoposeStream(temp, precision, out _size));
+            IntPtr _p = SafeExecution<IntPtr>(() => Native.TposeAsGeoposeStream(temp, maxdd, out _size));
             if (_p == IntPtr.Zero)
             {
                 return null!;
@@ -346,6 +346,9 @@ namespace MEOS.NET.Functions
 
         public static IntPtr PoseToStbox(IntPtr pose)
             => SafeExecution<IntPtr>(() => Native.PoseToStbox(pose));
+
+        public static IntPtr PosearrPoints(IntPtr posearr, int count)
+            => SafeExecution<IntPtr>(() => Native.PosearrPoints(posearr, count));
 
         public static uint PoseHash(IntPtr pose)
             => SafeExecution<uint>(() => Native.PoseHash(pose));
@@ -525,6 +528,9 @@ namespace MEOS.NET.Functions
 
         public static IntPtr UnionSetPose(IntPtr s, IntPtr pose)
             => SafeExecution<IntPtr>(() => Native.UnionSetPose(s, pose));
+
+        public static double DistanceSetPose(IntPtr s, IntPtr pose)
+            => SafeExecution<double>(() => Native.DistanceSetPose(s, pose));
 
         public static double DistancePosesetPoseset(IntPtr s1, IntPtr s2)
             => SafeExecution<double>(() => Native.DistancePosesetPoseset(s1, s2));
@@ -981,10 +987,10 @@ namespace MEOS.NET.Functions
         public static IntPtr TposechainFromGeopose(string json)
             => SafeExecution<IntPtr>(() => Native.TposechainFromGeopose(json));
 
-        public static string TposechainAsGeopose(IntPtr temp, int precision)
+        public static string TposechainAsGeopose(IntPtr temp, int maxdd)
         {
             nuint _size = 0;
-            IntPtr _p = SafeExecution<IntPtr>(() => Native.TposechainAsGeopose(temp, precision, out _size));
+            IntPtr _p = SafeExecution<IntPtr>(() => Native.TposechainAsGeopose(temp, maxdd, out _size));
             if (_p == IntPtr.Zero)
             {
                 return null!;
@@ -1000,10 +1006,10 @@ namespace MEOS.NET.Functions
             }
         }
 
-        public static string TposechainarrAsGeopose(IntPtr temparr, int count, int precision)
+        public static string TposechainarrAsGeopose(IntPtr temparr, int count, int maxdd)
         {
             nuint _size = 0;
-            IntPtr _p = SafeExecution<IntPtr>(() => Native.TposechainarrAsGeopose(temparr, count, precision, out _size));
+            IntPtr _p = SafeExecution<IntPtr>(() => Native.TposechainarrAsGeopose(temparr, count, maxdd, out _size));
             if (_p == IntPtr.Zero)
             {
                 return null!;
@@ -1108,6 +1114,9 @@ namespace MEOS.NET.Functions
 
         public static IntPtr UnionSetPosechain(IntPtr s, IntPtr pc)
             => SafeExecution<IntPtr>(() => Native.UnionSetPosechain(s, pc));
+
+        public static double DistanceSetPosechain(IntPtr s, IntPtr pc)
+            => SafeExecution<double>(() => Native.DistanceSetPosechain(s, pc));
 
         public static double DistancePosechainsetPosechainset(IntPtr s1, IntPtr s2)
             => SafeExecution<double>(() => Native.DistancePosechainsetPosechainset(s1, s2));

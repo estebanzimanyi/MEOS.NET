@@ -12,7 +12,11 @@ namespace MEOS.NET.Types
     [System.CodeDom.Compiler.GeneratedCode("MEOS.NET.ObjectGen", "0.1.0")]
     public class TSpatial : Temporal
     {
-        internal TSpatial(IntPtr ptr, MEOSHandle? owner = null) : base(ptr, owner) { }
+        /// <summary>The value at <paramref name="ptr"/>, owned by
+        /// <paramref name="owner"/>, or by a new owner releasing it with
+        /// <c>meos_free</c> where none is given.</summary>
+        internal TSpatial(IntPtr ptr, MEOSHandle? owner = null)
+            : base(ptr, owner ?? new MEOSHandle(ptr, static p => Meos.MeosFree(p))) { }
 
         public bool Above(STBox bbox)
         {
@@ -392,6 +396,48 @@ namespace MEOS.NET.Types
             using var _held = MEOSHold.Of(this);
 
             return MEOSFactory.WrapTemporal(Meos.TspatialTransformPipeline(this.Ptr, pipelinestr, srid, is_forward));
+        }
+
+        public static byte[] AsEWKTArray(Temporal[] temparr, int maxdd)
+        {
+            using var _held = MEOSHold.Of([.. temparr]);
+
+            IntPtr[] _temparrValues = new IntPtr[temparr.Length];
+            for (int i = 0; i < temparr.Length; i++)
+            {
+                _temparrValues[i] = temparr[i].Ptr;
+            }
+
+            GCHandle _temparr = GCHandle.Alloc(_temparrValues, GCHandleType.Pinned);
+            try
+            {
+                return Meos.TspatialarrAsEwkt(_temparr.AddrOfPinnedObject(), temparr.Length, maxdd);
+            }
+            finally
+            {
+                _temparr.Free();
+            }
+        }
+
+        public new static byte[] AsTextArray(Temporal[] temparr, int maxdd)
+        {
+            using var _held = MEOSHold.Of([.. temparr]);
+
+            IntPtr[] _temparrValues = new IntPtr[temparr.Length];
+            for (int i = 0; i < temparr.Length; i++)
+            {
+                _temparrValues[i] = temparr[i].Ptr;
+            }
+
+            GCHandle _temparr = GCHandle.Alloc(_temparrValues, GCHandleType.Pinned);
+            try
+            {
+                return Meos.TspatialarrAsText(_temparr.AddrOfPinnedObject(), temparr.Length, maxdd);
+            }
+            finally
+            {
+                _temparr.Free();
+            }
         }
 
     }

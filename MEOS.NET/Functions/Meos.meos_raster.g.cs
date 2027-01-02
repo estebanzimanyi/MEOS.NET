@@ -415,6 +415,12 @@ namespace MEOS.NET.Functions
             finally { Marshal.FreeHGlobal(_cnt); }
         }
 
+        public static uint RasterValueCountValue(IntPtr rast, int band, bool exclude_nodata, double searchvalue, double roundto)
+            => SafeExecution<uint>(() => Native.RasterValueCountValue(rast, band, exclude_nodata, searchvalue, roundto));
+
+        public static double RasterValuePercentValue(IntPtr rast, int band, bool exclude_nodata, double searchvalue, double roundto)
+            => SafeExecution<double>(() => Native.RasterValuePercentValue(rast, band, exclude_nodata, searchvalue, roundto));
+
         public static IntPtr RasterSetValues(IntPtr rast, int band, int x, int y, int width, int height, IntPtr values, IntPtr nodata, IntPtr noset, int nosetwidth, int nosetheight, int count, bool keepnodata)
             => SafeExecution<IntPtr>(() => Native.RasterSetValues(rast, band, x, y, width, height, values, nodata, noset, nosetwidth, nosetheight, count, keepnodata));
 

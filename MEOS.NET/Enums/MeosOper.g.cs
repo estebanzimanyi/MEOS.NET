@@ -2,7 +2,7 @@
 
 namespace MEOS.NET.Enums
 {
-    /// <summary>The MEOS <c>MeosOper</c> enum, from <c>meos_catalog.h</c>.</summary>
+    /// <summary>The MEOS <c>MeosOper</c> enum, from <c>meos.h</c>.</summary>
     [System.CodeDom.Compiler.GeneratedCode("MEOS.NET.ObjectGen", "0.1.0")]
     public enum MeosOper
     {

@@ -62,28 +62,28 @@ namespace MEOS.NET.Functions
         public static IntPtr GeoAsEwkb(IntPtr gs, byte variant, IntPtr size)
             => SafeExecution<IntPtr>(() => Native.GeoAsEwkb(gs, variant, size));
 
-        public static byte[] GeoarrAsEwkt(IntPtr geoarr, int count, int precision)
+        public static byte[] GeoarrAsEwkt(IntPtr geoarr, int count, int maxdd)
         {
-            IntPtr _p = SafeExecution<IntPtr>(() => Native.GeoarrAsEwkt(geoarr, count, precision));
+            IntPtr _p = SafeExecution<IntPtr>(() => Native.GeoarrAsEwkt(geoarr, count, maxdd));
             int _n = count;
             byte[] _out = new byte[_n];
             Marshal.Copy(_p, _out, 0, _n);
             return _out;
         }
 
-        public static byte[] GeoarrAsText(IntPtr geoarr, int count, int precision)
+        public static byte[] GeoarrAsText(IntPtr geoarr, int count, int maxdd)
         {
-            IntPtr _p = SafeExecution<IntPtr>(() => Native.GeoarrAsText(geoarr, count, precision));
+            IntPtr _p = SafeExecution<IntPtr>(() => Native.GeoarrAsText(geoarr, count, maxdd));
             int _n = count;
             byte[] _out = new byte[_n];
             Marshal.Copy(_p, _out, 0, _n);
             return _out;
         }
 
-        public static string GeoAsEwkt(IntPtr gs, int precision)
+        public static string GeoAsEwkt(IntPtr gs, int maxdd)
         {
             nuint _size = 0;
-            IntPtr _p = SafeExecution<IntPtr>(() => Native.GeoAsEwkt(gs, precision, out _size));
+            IntPtr _p = SafeExecution<IntPtr>(() => Native.GeoAsEwkt(gs, maxdd, out _size));
             if (_p == IntPtr.Zero)
             {
                 return null!;
@@ -99,10 +99,10 @@ namespace MEOS.NET.Functions
             }
         }
 
-        public static string GeoAsGeojson(IntPtr gs, int option, int precision, string srs)
+        public static string GeoAsGeojson(IntPtr gs, int option, int maxdd, string srs)
         {
             nuint _size = 0;
-            IntPtr _p = SafeExecution<IntPtr>(() => Native.GeoAsGeojson(gs, option, precision, srs, out _size));
+            IntPtr _p = SafeExecution<IntPtr>(() => Native.GeoAsGeojson(gs, option, maxdd, srs, out _size));
             if (_p == IntPtr.Zero)
             {
                 return null!;
@@ -156,10 +156,29 @@ namespace MEOS.NET.Functions
             }
         }
 
-        public static string GeoAsText(IntPtr gs, int precision)
+        public static string GeoAsSvg(IntPtr gs, bool relative, int maxdd)
         {
             nuint _size = 0;
-            IntPtr _p = SafeExecution<IntPtr>(() => Native.GeoAsText(gs, precision, out _size));
+            IntPtr _p = SafeExecution<IntPtr>(() => Native.GeoAsSvg(gs, relative, maxdd, out _size));
+            if (_p == IntPtr.Zero)
+            {
+                return null!;
+            }
+
+            try
+            {
+                return Marshal.PtrToStringUTF8(_p, (int)_size - 1);
+            }
+            finally
+            {
+                Marshal.FreeCoTaskMem(_p);
+            }
+        }
+
+        public static string GeoAsText(IntPtr gs, int maxdd)
+        {
+            nuint _size = 0;
+            IntPtr _p = SafeExecution<IntPtr>(() => Native.GeoAsText(gs, maxdd, out _size));
             if (_p == IntPtr.Zero)
             {
                 return null!;
@@ -278,8 +297,8 @@ namespace MEOS.NET.Functions
         public static bool GeomAzimuth(IntPtr gs1, IntPtr gs2, IntPtr result)
             => SafeExecution<bool>(() => Native.GeomAzimuth(gs1, gs2, result));
 
-        public static int LineNumpoints(IntPtr gs)
-            => SafeExecution<int>(() => Native.LineNumpoints(gs));
+        public static int LineNumPoints(IntPtr gs)
+            => SafeExecution<int>(() => Native.LineNumPoints(gs));
 
         public static IntPtr LinePointN(IntPtr geom, int n)
             => SafeExecution<IntPtr>(() => Native.LinePointN(geom, n));
@@ -293,8 +312,8 @@ namespace MEOS.NET.Functions
         public static IntPtr GeoRotate(IntPtr gs, double angle, double x0, double y0)
             => SafeExecution<IntPtr>(() => Native.GeoRotate(gs, angle, x0, y0));
 
-        public static IntPtr GeoRotateGeo(IntPtr gs, double angle, IntPtr origin)
-            => SafeExecution<IntPtr>(() => Native.GeoRotateGeo(gs, angle, origin));
+        public static IntPtr GeoRotateOrigin(IntPtr gs, double angle, IntPtr origin)
+            => SafeExecution<IntPtr>(() => Native.GeoRotateOrigin(gs, angle, origin));
 
         public static IntPtr GeoRotateX(IntPtr gs, double angle)
             => SafeExecution<IntPtr>(() => Native.GeoRotateX(gs, angle));
@@ -332,6 +351,12 @@ namespace MEOS.NET.Functions
         public static int GeoSrid(IntPtr gs)
             => SafeExecution<int>(() => Native.GeoSrid(gs));
 
+        public static string? SridSrs(int srid, bool short_crs)
+            => Marshal.PtrToStringUTF8(SafeExecution<IntPtr>(() => Native.SridSrs(srid, short_crs)));
+
+        public static int SrsSrid(string srs)
+            => SafeExecution<int>(() => Native.SrsSrid(srs));
+
         public static IntPtr GeoTransform(IntPtr geom, int srid_to)
             => SafeExecution<IntPtr>(() => Native.GeoTransform(geom, srid_to));
 
@@ -347,11 +372,11 @@ namespace MEOS.NET.Functions
         public static int GeoNumPoints(IntPtr gs)
             => SafeExecution<int>(() => Native.GeoNumPoints(gs));
 
-        public static int GeoNumGeos(IntPtr gs)
-            => SafeExecution<int>(() => Native.GeoNumGeos(gs));
+        public static int GeoNumGeometries(IntPtr gs)
+            => SafeExecution<int>(() => Native.GeoNumGeometries(gs));
 
-        public static IntPtr GeoGeoN(IntPtr geom, int n)
-            => SafeExecution<IntPtr>(() => Native.GeoGeoN(geom, n));
+        public static IntPtr GeoGeometryN(IntPtr geom, int n)
+            => SafeExecution<IntPtr>(() => Native.GeoGeometryN(geom, n));
 
         public static IntPtr[] GeoPointarr(IntPtr gs)
         {
@@ -404,12 +429,6 @@ namespace MEOS.NET.Functions
         public static IntPtr GeomOrientedEnvelope(IntPtr gs)
             => SafeExecution<IntPtr>(() => Native.GeomOrientedEnvelope(gs));
 
-        public static IntPtr GeomShortestline2d(IntPtr gs1, IntPtr gs2)
-            => SafeExecution<IntPtr>(() => Native.GeomShortestline2d(gs1, gs2));
-
-        public static IntPtr GeomShortestline3d(IntPtr gs1, IntPtr gs2)
-            => SafeExecution<IntPtr>(() => Native.GeomShortestline3d(gs1, gs2));
-
         public static IntPtr GeomSymdifference2d(IntPtr gs1, IntPtr gs2)
             => SafeExecution<IntPtr>(() => Native.GeomSymdifference2d(gs1, gs2));
 
@@ -419,46 +438,34 @@ namespace MEOS.NET.Functions
         public static IntPtr GeomUnion2d(IntPtr gs1, IntPtr gs2)
             => SafeExecution<IntPtr>(() => Native.GeomUnion2d(gs1, gs2));
 
-        public static IntPtr LineInterpolatePoint(IntPtr gs, double distance_fraction, bool repeat)
-            => SafeExecution<IntPtr>(() => Native.LineInterpolatePoint(gs, distance_fraction, repeat));
+        public static IntPtr LineInterpolatePoint(IntPtr gs, double distance_fraction, bool repeat, bool spheroid)
+            => SafeExecution<IntPtr>(() => Native.LineInterpolatePoint(gs, distance_fraction, repeat, spheroid));
 
-        public static double LineLocatePoint(IntPtr gs1, IntPtr gs2)
-            => SafeExecution<double>(() => Native.LineLocatePoint(gs1, gs2));
+        public static double LineLocatePoint(IntPtr gs1, IntPtr gs2, bool spheroid)
+            => SafeExecution<double>(() => Native.LineLocatePoint(gs1, gs2, spheroid));
 
-        public static IntPtr LineSubstring(IntPtr gs, double origin, double to)
-            => SafeExecution<IntPtr>(() => Native.LineSubstring(gs, origin, to));
+        public static IntPtr LineSubstring(IntPtr gs, double origin, double to, bool spheroid)
+            => SafeExecution<IntPtr>(() => Native.LineSubstring(gs, origin, to, spheroid));
 
-        public static bool GeogDwithin(IntPtr g1, IntPtr g2, double tolerance, bool use_spheroid)
-            => SafeExecution<bool>(() => Native.GeogDwithin(g1, g2, tolerance, use_spheroid));
+        public static bool GeoContains(IntPtr gs1, IntPtr gs2)
+            => SafeExecution<bool>(() => Native.GeoContains(gs1, gs2));
 
-        public static bool GeogDisjoint(IntPtr gs1, IntPtr gs2, bool use_spheroid)
-            => SafeExecution<bool>(() => Native.GeogDisjoint(gs1, gs2, use_spheroid));
+        public static bool GeoCovers(IntPtr gs1, IntPtr gs2)
+            => SafeExecution<bool>(() => Native.GeoCovers(gs1, gs2));
 
-        public static bool GeogIntersects(IntPtr gs1, IntPtr gs2, bool use_spheroid)
-            => SafeExecution<bool>(() => Native.GeogIntersects(gs1, gs2, use_spheroid));
+        public static bool GeoDisjoint(IntPtr gs1, IntPtr gs2, bool spheroid)
+            => SafeExecution<bool>(() => Native.GeoDisjoint(gs1, gs2, spheroid));
 
-        public static bool GeomContains(IntPtr gs1, IntPtr gs2)
-            => SafeExecution<bool>(() => Native.GeomContains(gs1, gs2));
+        public static bool GeoDwithin(IntPtr gs1, IntPtr gs2, double dist, bool spheroid)
+            => SafeExecution<bool>(() => Native.GeoDwithin(gs1, gs2, dist, spheroid));
 
-        public static bool GeomCovers(IntPtr gs1, IntPtr gs2)
-            => SafeExecution<bool>(() => Native.GeomCovers(gs1, gs2));
+        public static bool GeoIntersects(IntPtr gs1, IntPtr gs2, bool spheroid)
+            => SafeExecution<bool>(() => Native.GeoIntersects(gs1, gs2, spheroid));
 
-        public static bool GeomDisjoint(IntPtr gs1, IntPtr gs2)
-            => SafeExecution<bool>(() => Native.GeomDisjoint(gs1, gs2));
-
-        public static bool GeomDisjoint2d(IntPtr gs1, IntPtr gs2)
-            => SafeExecution<bool>(() => Native.GeomDisjoint2d(gs1, gs2));
-
-        public static bool GeomDwithin(IntPtr gs1, IntPtr gs2, double dist)
-            => SafeExecution<bool>(() => Native.GeomDwithin(gs1, gs2, dist));
-
-        public static bool GeomIntersects(IntPtr gs1, IntPtr gs2)
-            => SafeExecution<bool>(() => Native.GeomIntersects(gs1, gs2));
-
-        public static string GeomRelate(IntPtr gs1, IntPtr gs2)
+        public static string GeoRelate(IntPtr gs1, IntPtr gs2)
         {
             nuint _size = 0;
-            IntPtr _p = SafeExecution<IntPtr>(() => Native.GeomRelate(gs1, gs2, out _size));
+            IntPtr _p = SafeExecution<IntPtr>(() => Native.GeoRelate(gs1, gs2, out _size));
             if (_p == IntPtr.Zero)
             {
                 return null!;
@@ -474,11 +481,11 @@ namespace MEOS.NET.Functions
             }
         }
 
-        public static bool GeomRelatePattern(IntPtr gs1, IntPtr gs2, string patt)
-            => SafeExecution<bool>(() => Native.GeomRelatePattern(gs1, gs2, patt));
+        public static bool GeoRelatePattern(IntPtr gs1, IntPtr gs2, string patt)
+            => SafeExecution<bool>(() => Native.GeoRelatePattern(gs1, gs2, patt));
 
-        public static bool GeomTouches(IntPtr gs1, IntPtr gs2)
-            => SafeExecution<bool>(() => Native.GeomTouches(gs1, gs2));
+        public static bool GeoTouches(IntPtr gs1, IntPtr gs2)
+            => SafeExecution<bool>(() => Native.GeoTouches(gs1, gs2));
 
         public static IntPtr[] GeoStboxes(IntPtr gs)
         {
@@ -573,23 +580,11 @@ namespace MEOS.NET.Functions
         public static double GeoDistance(IntPtr gs1, IntPtr gs2, bool spheroid)
             => SafeExecution<double>(() => Native.GeoDistance(gs1, gs2, spheroid));
 
+        public static double GeoMaxDistance(IntPtr gs1, IntPtr gs2)
+            => SafeExecution<double>(() => Native.GeoMaxDistance(gs1, gs2));
+
         public static IntPtr GeoShortestline(IntPtr gs1, IntPtr gs2, bool spheroid)
             => SafeExecution<IntPtr>(() => Native.GeoShortestline(gs1, gs2, spheroid));
-
-        public static double GeogDistance(IntPtr g1, IntPtr g2, bool use_spheroid)
-            => SafeExecution<double>(() => Native.GeogDistance(g1, g2, use_spheroid));
-
-        public static double GeomDistance(IntPtr gs1, IntPtr gs2)
-            => SafeExecution<double>(() => Native.GeomDistance(gs1, gs2));
-
-        public static double GeomDistance2d(IntPtr gs1, IntPtr gs2)
-            => SafeExecution<double>(() => Native.GeomDistance2d(gs1, gs2));
-
-        public static double GeomMaxDistance(IntPtr gs1, IntPtr gs2)
-            => SafeExecution<double>(() => Native.GeomMaxDistance(gs1, gs2));
-
-        public static double GeomDistance3d(IntPtr gs1, IntPtr gs2)
-            => SafeExecution<double>(() => Native.GeomDistance3d(gs1, gs2));
 
         public static int GeoEquals(IntPtr gs1, IntPtr gs2)
             => SafeExecution<int>(() => Native.GeoEquals(gs1, gs2));
@@ -671,6 +666,12 @@ namespace MEOS.NET.Functions
 
         public static IntPtr GeosetToGeo(IntPtr s)
             => SafeExecution<IntPtr>(() => Native.GeosetToGeo(s));
+
+        public static IntPtr SpatialsetToGeom(IntPtr s)
+            => SafeExecution<IntPtr>(() => Native.SpatialsetToGeom(s));
+
+        public static IntPtr SpatialsetToGeog(IntPtr s)
+            => SafeExecution<IntPtr>(() => Native.SpatialsetToGeog(s));
 
         public static IntPtr GeomsetToGeogset(IntPtr s)
             => SafeExecution<IntPtr>(() => Native.GeomsetToGeogset(s));
@@ -1064,6 +1065,114 @@ namespace MEOS.NET.Functions
         public static bool RightStboxStbox(IntPtr box1, IntPtr box2)
             => SafeExecution<bool>(() => Native.RightStboxStbox(box1, box2));
 
+        public static bool AdjacentStboxTstzspan(IntPtr bbox, IntPtr s)
+            => SafeExecution<bool>(() => Native.AdjacentStboxTstzspan(bbox, s));
+
+        public static bool AdjacentTstzspanStbox(IntPtr s, IntPtr bbox)
+            => SafeExecution<bool>(() => Native.AdjacentTstzspanStbox(s, bbox));
+
+        public static bool ContainedStboxTstzspan(IntPtr bbox, IntPtr s)
+            => SafeExecution<bool>(() => Native.ContainedStboxTstzspan(bbox, s));
+
+        public static bool ContainedTstzspanStbox(IntPtr s, IntPtr bbox)
+            => SafeExecution<bool>(() => Native.ContainedTstzspanStbox(s, bbox));
+
+        public static bool ContainsStboxTstzspan(IntPtr bbox, IntPtr s)
+            => SafeExecution<bool>(() => Native.ContainsStboxTstzspan(bbox, s));
+
+        public static bool ContainsTstzspanStbox(IntPtr s, IntPtr bbox)
+            => SafeExecution<bool>(() => Native.ContainsTstzspanStbox(s, bbox));
+
+        public static bool OverlapsStboxTstzspan(IntPtr bbox, IntPtr s)
+            => SafeExecution<bool>(() => Native.OverlapsStboxTstzspan(bbox, s));
+
+        public static bool OverlapsTstzspanStbox(IntPtr s, IntPtr bbox)
+            => SafeExecution<bool>(() => Native.OverlapsTstzspanStbox(s, bbox));
+
+        public static bool SameStboxTstzspan(IntPtr bbox, IntPtr s)
+            => SafeExecution<bool>(() => Native.SameStboxTstzspan(bbox, s));
+
+        public static bool SameTstzspanStbox(IntPtr s, IntPtr bbox)
+            => SafeExecution<bool>(() => Native.SameTstzspanStbox(s, bbox));
+
+        public static bool AfterStboxTstzspan(IntPtr bbox, IntPtr s)
+            => SafeExecution<bool>(() => Native.AfterStboxTstzspan(bbox, s));
+
+        public static bool AfterTstzspanStbox(IntPtr s, IntPtr bbox)
+            => SafeExecution<bool>(() => Native.AfterTstzspanStbox(s, bbox));
+
+        public static bool BeforeStboxTstzspan(IntPtr bbox, IntPtr s)
+            => SafeExecution<bool>(() => Native.BeforeStboxTstzspan(bbox, s));
+
+        public static bool BeforeTstzspanStbox(IntPtr s, IntPtr bbox)
+            => SafeExecution<bool>(() => Native.BeforeTstzspanStbox(s, bbox));
+
+        public static bool OverafterStboxTstzspan(IntPtr bbox, IntPtr s)
+            => SafeExecution<bool>(() => Native.OverafterStboxTstzspan(bbox, s));
+
+        public static bool OverafterTstzspanStbox(IntPtr s, IntPtr bbox)
+            => SafeExecution<bool>(() => Native.OverafterTstzspanStbox(s, bbox));
+
+        public static bool OverbeforeStboxTstzspan(IntPtr bbox, IntPtr s)
+            => SafeExecution<bool>(() => Native.OverbeforeStboxTstzspan(bbox, s));
+
+        public static bool OverbeforeTstzspanStbox(IntPtr s, IntPtr bbox)
+            => SafeExecution<bool>(() => Native.OverbeforeTstzspanStbox(s, bbox));
+
+        public static bool AdjacentStboxTstzspanset(IntPtr bbox, IntPtr ss)
+            => SafeExecution<bool>(() => Native.AdjacentStboxTstzspanset(bbox, ss));
+
+        public static bool AdjacentTstzspansetStbox(IntPtr ss, IntPtr bbox)
+            => SafeExecution<bool>(() => Native.AdjacentTstzspansetStbox(ss, bbox));
+
+        public static bool ContainedStboxTstzspanset(IntPtr bbox, IntPtr ss)
+            => SafeExecution<bool>(() => Native.ContainedStboxTstzspanset(bbox, ss));
+
+        public static bool ContainedTstzspansetStbox(IntPtr ss, IntPtr bbox)
+            => SafeExecution<bool>(() => Native.ContainedTstzspansetStbox(ss, bbox));
+
+        public static bool ContainsStboxTstzspanset(IntPtr bbox, IntPtr ss)
+            => SafeExecution<bool>(() => Native.ContainsStboxTstzspanset(bbox, ss));
+
+        public static bool ContainsTstzspansetStbox(IntPtr ss, IntPtr bbox)
+            => SafeExecution<bool>(() => Native.ContainsTstzspansetStbox(ss, bbox));
+
+        public static bool OverlapsStboxTstzspanset(IntPtr bbox, IntPtr ss)
+            => SafeExecution<bool>(() => Native.OverlapsStboxTstzspanset(bbox, ss));
+
+        public static bool OverlapsTstzspansetStbox(IntPtr ss, IntPtr bbox)
+            => SafeExecution<bool>(() => Native.OverlapsTstzspansetStbox(ss, bbox));
+
+        public static bool SameStboxTstzspanset(IntPtr bbox, IntPtr ss)
+            => SafeExecution<bool>(() => Native.SameStboxTstzspanset(bbox, ss));
+
+        public static bool SameTstzspansetStbox(IntPtr ss, IntPtr bbox)
+            => SafeExecution<bool>(() => Native.SameTstzspansetStbox(ss, bbox));
+
+        public static bool AfterStboxTstzspanset(IntPtr bbox, IntPtr ss)
+            => SafeExecution<bool>(() => Native.AfterStboxTstzspanset(bbox, ss));
+
+        public static bool AfterTstzspansetStbox(IntPtr ss, IntPtr bbox)
+            => SafeExecution<bool>(() => Native.AfterTstzspansetStbox(ss, bbox));
+
+        public static bool BeforeStboxTstzspanset(IntPtr bbox, IntPtr ss)
+            => SafeExecution<bool>(() => Native.BeforeStboxTstzspanset(bbox, ss));
+
+        public static bool BeforeTstzspansetStbox(IntPtr ss, IntPtr bbox)
+            => SafeExecution<bool>(() => Native.BeforeTstzspansetStbox(ss, bbox));
+
+        public static bool OverafterStboxTstzspanset(IntPtr bbox, IntPtr ss)
+            => SafeExecution<bool>(() => Native.OverafterStboxTstzspanset(bbox, ss));
+
+        public static bool OverafterTstzspansetStbox(IntPtr ss, IntPtr bbox)
+            => SafeExecution<bool>(() => Native.OverafterTstzspansetStbox(ss, bbox));
+
+        public static bool OverbeforeStboxTstzspanset(IntPtr bbox, IntPtr ss)
+            => SafeExecution<bool>(() => Native.OverbeforeStboxTstzspanset(bbox, ss));
+
+        public static bool OverbeforeTstzspansetStbox(IntPtr ss, IntPtr bbox)
+            => SafeExecution<bool>(() => Native.OverbeforeTstzspansetStbox(ss, bbox));
+
         public static IntPtr UnionStboxStbox(IntPtr box1, IntPtr box2, bool strict)
             => SafeExecution<IntPtr>(() => Native.UnionStboxStbox(box1, box2, strict));
 
@@ -1262,13 +1371,13 @@ namespace MEOS.NET.Functions
         public static IntPtr TgeompointToTgeometry(IntPtr temp)
             => SafeExecution<IntPtr>(() => Native.TgeompointToTgeometry(temp));
 
-        public static (IntPtr, long[])? TpointAsMvtgeom(IntPtr temp, IntPtr bounds, int extent, int buffer, bool clip_geom)
+        public static (IntPtr, long[])? TpointAsMvtgeom(IntPtr temp, IntPtr bounds, int extent, int buffer, bool clip_geom, bool syncdist)
         {
             IntPtr _out_timesarr = Marshal.AllocHGlobal(IntPtr.Size);
             IntPtr _count_count = Marshal.AllocHGlobal(sizeof(int));
             try
             {
-                IntPtr _value = SafeExecution<IntPtr>(() => Native.TpointAsMvtgeom(temp, bounds, extent, buffer, clip_geom, _out_timesarr, _count_count));
+                IntPtr _value = SafeExecution<IntPtr>(() => Native.TpointAsMvtgeom(temp, bounds, extent, buffer, clip_geom, syncdist, _out_timesarr, _count_count));
                 if (_value == IntPtr.Zero)
                 {
                     return null;
@@ -1289,6 +1398,9 @@ namespace MEOS.NET.Functions
 
         public static bool TpointTfloatToGeomeas(IntPtr tpoint, IntPtr measure, bool segmentize, IntPtr result)
             => SafeExecution<bool>(() => Native.TpointTfloatToGeomeas(tpoint, measure, segmentize, result));
+
+        public static IntPtr TgeoToGeomeas(IntPtr temp)
+            => SafeExecution<IntPtr>(() => Native.TgeoToGeomeas(temp));
 
         public static IntPtr TpointToGeomeas(IntPtr tpoint, bool segmentize)
             => SafeExecution<IntPtr>(() => Native.TpointToGeomeas(tpoint, segmentize));
@@ -1454,8 +1566,8 @@ namespace MEOS.NET.Functions
         public static IntPtr TgeoRotate(IntPtr temp, double angle, double x0, double y0)
             => SafeExecution<IntPtr>(() => Native.TgeoRotate(temp, angle, x0, y0));
 
-        public static IntPtr TgeoRotateGeo(IntPtr temp, double angle, IntPtr origin)
-            => SafeExecution<IntPtr>(() => Native.TgeoRotateGeo(temp, angle, origin));
+        public static IntPtr TgeoRotateOrigin(IntPtr temp, double angle, IntPtr origin)
+            => SafeExecution<IntPtr>(() => Native.TgeoRotateOrigin(temp, angle, origin));
 
         public static IntPtr TgeoRotateX(IntPtr temp, double angle)
             => SafeExecution<IntPtr>(() => Native.TgeoRotateX(temp, angle));
@@ -1628,12 +1740,12 @@ namespace MEOS.NET.Functions
             finally { Marshal.FreeHGlobal(_cnt); }
         }
 
-        public static IntPtr[] TgeoTimeBoxes(IntPtr temp, IntPtr duration, long torigin, bool bitmatrix, bool border_inc)
+        public static IntPtr[] TgeoTimeBoxes(IntPtr temp, IntPtr duration, long torigin, bool bitmatrix, bool border_inc, IntPtr zone)
         {
             IntPtr _cnt = Marshal.AllocHGlobal(sizeof(int));
             try
             {
-                IntPtr _p = SafeExecution<IntPtr>(() => Native.TgeoTimeBoxes(temp, duration, torigin, bitmatrix, border_inc, _cnt));
+                IntPtr _p = SafeExecution<IntPtr>(() => Native.TgeoTimeBoxes(temp, duration, torigin, bitmatrix, border_inc, zone, _cnt));
                 int _n = Marshal.ReadInt32(_cnt);
                 IntPtr[] _out = new IntPtr[_n];
                 for (int _i = 0; _i < _n; _i++)
@@ -1643,12 +1755,12 @@ namespace MEOS.NET.Functions
             finally { Marshal.FreeHGlobal(_cnt); }
         }
 
-        public static IntPtr[] TgeoSpaceTimeBoxes(IntPtr temp, double xsize, double ysize, double zsize, IntPtr duration, IntPtr sorigin, long torigin, bool bitmatrix, bool border_inc)
+        public static IntPtr[] TgeoSpaceTimeBoxes(IntPtr temp, double xsize, double ysize, double zsize, IntPtr duration, IntPtr sorigin, long torigin, bool bitmatrix, bool border_inc, IntPtr zone)
         {
             IntPtr _cnt = Marshal.AllocHGlobal(sizeof(int));
             try
             {
-                IntPtr _p = SafeExecution<IntPtr>(() => Native.TgeoSpaceTimeBoxes(temp, xsize, ysize, zsize, duration, sorigin, torigin, bitmatrix, border_inc, _cnt));
+                IntPtr _p = SafeExecution<IntPtr>(() => Native.TgeoSpaceTimeBoxes(temp, xsize, ysize, zsize, duration, sorigin, torigin, bitmatrix, border_inc, zone, _cnt));
                 int _n = Marshal.ReadInt32(_cnt);
                 IntPtr[] _out = new IntPtr[_n];
                 for (int _i = 0; _i < _n; _i++)
@@ -2408,6 +2520,12 @@ namespace MEOS.NET.Functions
         public static IntPtr TdistanceTgeoTgeo(IntPtr temp1, IntPtr temp2, bool spheroid)
             => SafeExecution<IntPtr>(() => Native.TdistanceTgeoTgeo(temp1, temp2, spheroid));
 
+        public static IntPtr DistanceTstzspanStbox(IntPtr s, IntPtr bbox)
+            => SafeExecution<IntPtr>(() => Native.DistanceTstzspanStbox(s, bbox));
+
+        public static IntPtr DistanceTstzspansetStbox(IntPtr ss, IntPtr bbox)
+            => SafeExecution<IntPtr>(() => Native.DistanceTstzspansetStbox(ss, bbox));
+
         public static double NadStboxGeo(IntPtr bbox, IntPtr gs, bool spheroid)
             => SafeExecution<double>(() => Native.NadStboxGeo(bbox, gs, spheroid));
 
@@ -2456,14 +2574,108 @@ namespace MEOS.NET.Functions
         public static IntPtr TspatialExtentTransfn(IntPtr state, IntPtr temp)
             => SafeExecution<IntPtr>(() => Native.TspatialExtentTransfn(state, temp));
 
+        public static IntPtr GeoStatsDeserialize(IntPtr bytes, ulong size)
+            => SafeExecution<IntPtr>(() => Native.GeoStatsDeserialize(bytes, size));
+
+        public static IntPtr GeoStatsFinalfn(IntPtr state)
+            => SafeExecution<IntPtr>(() => Native.GeoStatsFinalfn(state));
+
+        public static void GeoStatsFree(IntPtr stats)
+            => SafeExecution(() => Native.GeoStatsFree(stats));
+
+        public static (IntPtr[], double[]) GeoStatsHistogram(IntPtr stats)
+        {
+            IntPtr _out_values = Marshal.AllocHGlobal(IntPtr.Size);
+            IntPtr _count_count = Marshal.AllocHGlobal(sizeof(int));
+            try
+            {
+                IntPtr _resultPtr = SafeExecution<IntPtr>(() => Native.GeoStatsHistogram(stats, _out_values, _count_count));
+                int _n = Marshal.ReadInt32(_count_count);
+                IntPtr[] _resultArr = new IntPtr[_n];
+                for (int _i = 0; _i < _n; _i++)
+                { _resultArr[_i] = IntPtr.Add(_resultPtr, _i * 80); }
+                IntPtr __out_values_arr = Marshal.ReadIntPtr(_out_values);
+                double[] __out_values_out = new double[_n];
+                Marshal.Copy(__out_values_arr, __out_values_out, 0, _n);
+                return (_resultArr, __out_values_out);
+            }
+            finally
+            {
+            Marshal.FreeHGlobal(_out_values);
+            Marshal.FreeHGlobal(_count_count);
+            }
+        }
+
+        public static double GeoStatsJoinsel(IntPtr stats1, int oper, IntPtr stats2)
+            => SafeExecution<double>(() => Native.GeoStatsJoinsel(stats1, oper, stats2));
+
+        public static IntPtr GeoStatsMake(IntPtr geoarr, int count, int nbins)
+            => SafeExecution<IntPtr>(() => Native.GeoStatsMake(geoarr, count, nbins));
+
+        public static double GeoStatsSel(IntPtr stats, int oper, IntPtr bbox)
+            => SafeExecution<double>(() => Native.GeoStatsSel(stats, oper, bbox));
+
+        public static IntPtr GeoStatsSerialize(IntPtr stats, IntPtr size_out)
+            => SafeExecution<IntPtr>(() => Native.GeoStatsSerialize(stats, size_out));
+
+        public static IntPtr GeoStatsTransfn(IntPtr state, IntPtr gs, int nbins)
+            => SafeExecution<IntPtr>(() => Native.GeoStatsTransfn(state, gs, nbins));
+
+        public static IntPtr TspatialStatsDeserialize(IntPtr bytes, ulong size)
+            => SafeExecution<IntPtr>(() => Native.TspatialStatsDeserialize(bytes, size));
+
+        public static IntPtr TspatialStatsFinalfn(IntPtr state)
+            => SafeExecution<IntPtr>(() => Native.TspatialStatsFinalfn(state));
+
+        public static void TspatialStatsFree(IntPtr stats)
+            => SafeExecution(() => Native.TspatialStatsFree(stats));
+
+        public static (IntPtr[], double[]) TspatialStatsHistogram(IntPtr stats)
+        {
+            IntPtr _out_values = Marshal.AllocHGlobal(IntPtr.Size);
+            IntPtr _count_count = Marshal.AllocHGlobal(sizeof(int));
+            try
+            {
+                IntPtr _resultPtr = SafeExecution<IntPtr>(() => Native.TspatialStatsHistogram(stats, _out_values, _count_count));
+                int _n = Marshal.ReadInt32(_count_count);
+                IntPtr[] _resultArr = new IntPtr[_n];
+                for (int _i = 0; _i < _n; _i++)
+                { _resultArr[_i] = IntPtr.Add(_resultPtr, _i * 80); }
+                IntPtr __out_values_arr = Marshal.ReadIntPtr(_out_values);
+                double[] __out_values_out = new double[_n];
+                Marshal.Copy(__out_values_arr, __out_values_out, 0, _n);
+                return (_resultArr, __out_values_out);
+            }
+            finally
+            {
+            Marshal.FreeHGlobal(_out_values);
+            Marshal.FreeHGlobal(_count_count);
+            }
+        }
+
+        public static double TspatialStatsJoinsel(IntPtr space1, IntPtr time1, int oper, IntPtr space2, IntPtr time2)
+            => SafeExecution<double>(() => Native.TspatialStatsJoinsel(space1, time1, oper, space2, time2));
+
+        public static IntPtr TspatialStatsMake(IntPtr temparr, int count, int nbins)
+            => SafeExecution<IntPtr>(() => Native.TspatialStatsMake(temparr, count, nbins));
+
+        public static double TspatialStatsSel(IntPtr space, IntPtr time, int oper, IntPtr bbox)
+            => SafeExecution<double>(() => Native.TspatialStatsSel(space, time, oper, bbox));
+
+        public static IntPtr TspatialStatsSerialize(IntPtr stats, IntPtr size_out)
+            => SafeExecution<IntPtr>(() => Native.TspatialStatsSerialize(stats, size_out));
+
+        public static IntPtr TspatialStatsTransfn(IntPtr state, IntPtr temp, int nbins)
+            => SafeExecution<IntPtr>(() => Native.TspatialStatsTransfn(state, temp, nbins));
+
         public static IntPtr StboxGetSpaceTile(IntPtr point, double xsize, double ysize, double zsize, IntPtr sorigin)
             => SafeExecution<IntPtr>(() => Native.StboxGetSpaceTile(point, xsize, ysize, zsize, sorigin));
 
-        public static IntPtr StboxGetSpaceTimeTile(IntPtr point, long t, double xsize, double ysize, double zsize, IntPtr duration, IntPtr sorigin, long torigin)
-            => SafeExecution<IntPtr>(() => Native.StboxGetSpaceTimeTile(point, t, xsize, ysize, zsize, duration, sorigin, torigin));
+        public static IntPtr StboxGetSpaceTimeTile(IntPtr point, long t, double xsize, double ysize, double zsize, IntPtr duration, IntPtr sorigin, long torigin, IntPtr zone)
+            => SafeExecution<IntPtr>(() => Native.StboxGetSpaceTimeTile(point, t, xsize, ysize, zsize, duration, sorigin, torigin, zone));
 
-        public static IntPtr StboxGetTimeTile(long t, IntPtr duration, long torigin)
-            => SafeExecution<IntPtr>(() => Native.StboxGetTimeTile(t, duration, torigin));
+        public static IntPtr StboxGetTimeTile(long t, IntPtr duration, long torigin, IntPtr zone)
+            => SafeExecution<IntPtr>(() => Native.StboxGetTimeTile(t, duration, torigin, zone));
 
         public static IntPtr[] StboxSpaceTiles(IntPtr bounds, double xsize, double ysize, double zsize, IntPtr sorigin, bool border_inc)
         {
@@ -2480,12 +2692,12 @@ namespace MEOS.NET.Functions
             finally { Marshal.FreeHGlobal(_cnt); }
         }
 
-        public static IntPtr[] StboxSpaceTimeTiles(IntPtr bounds, double xsize, double ysize, double zsize, IntPtr duration, IntPtr sorigin, long torigin, bool border_inc)
+        public static IntPtr[] StboxSpaceTimeTiles(IntPtr bounds, double xsize, double ysize, double zsize, IntPtr duration, IntPtr sorigin, long torigin, bool border_inc, IntPtr zone)
         {
             IntPtr _cnt = Marshal.AllocHGlobal(sizeof(int));
             try
             {
-                IntPtr _p = SafeExecution<IntPtr>(() => Native.StboxSpaceTimeTiles(bounds, xsize, ysize, zsize, duration, sorigin, torigin, border_inc, _cnt));
+                IntPtr _p = SafeExecution<IntPtr>(() => Native.StboxSpaceTimeTiles(bounds, xsize, ysize, zsize, duration, sorigin, torigin, border_inc, zone, _cnt));
                 int _n = Marshal.ReadInt32(_cnt);
                 IntPtr[] _out = new IntPtr[_n];
                 for (int _i = 0; _i < _n; _i++)
@@ -2495,12 +2707,12 @@ namespace MEOS.NET.Functions
             finally { Marshal.FreeHGlobal(_cnt); }
         }
 
-        public static IntPtr[] StboxTimeTiles(IntPtr bounds, IntPtr duration, long torigin, bool border_inc)
+        public static IntPtr[] StboxTimeTiles(IntPtr bounds, IntPtr duration, long torigin, bool border_inc, IntPtr zone)
         {
             IntPtr _cnt = Marshal.AllocHGlobal(sizeof(int));
             try
             {
-                IntPtr _p = SafeExecution<IntPtr>(() => Native.StboxTimeTiles(bounds, duration, torigin, border_inc, _cnt));
+                IntPtr _p = SafeExecution<IntPtr>(() => Native.StboxTimeTiles(bounds, duration, torigin, border_inc, zone, _cnt));
                 int _n = Marshal.ReadInt32(_cnt);
                 IntPtr[] _out = new IntPtr[_n];
                 for (int _i = 0; _i < _n; _i++)
@@ -2534,14 +2746,14 @@ namespace MEOS.NET.Functions
             }
         }
 
-        public static (IntPtr[], IntPtr[], long[]) TgeoSpaceTimeSplit(IntPtr temp, double xsize, double ysize, double zsize, IntPtr duration, IntPtr sorigin, long torigin, bool bitmatrix, bool border_inc)
+        public static (IntPtr[], IntPtr[], long[]) TgeoSpaceTimeSplit(IntPtr temp, double xsize, double ysize, double zsize, IntPtr duration, IntPtr sorigin, long torigin, bool bitmatrix, bool border_inc, IntPtr zone)
         {
             IntPtr _out_space_bins = Marshal.AllocHGlobal(IntPtr.Size);
             IntPtr _out_time_bins = Marshal.AllocHGlobal(IntPtr.Size);
             IntPtr _count_count = Marshal.AllocHGlobal(sizeof(int));
             try
             {
-                IntPtr _resultPtr = SafeExecution<IntPtr>(() => Native.TgeoSpaceTimeSplit(temp, xsize, ysize, zsize, duration, sorigin, torigin, bitmatrix, border_inc, _out_space_bins, _out_time_bins, _count_count));
+                IntPtr _resultPtr = SafeExecution<IntPtr>(() => Native.TgeoSpaceTimeSplit(temp, xsize, ysize, zsize, duration, sorigin, torigin, bitmatrix, border_inc, zone, _out_space_bins, _out_time_bins, _count_count));
                 int _n = Marshal.ReadInt32(_count_count);
                 IntPtr[] _resultArr = new IntPtr[_n];
                 for (int _i = 0; _i < _n; _i++)

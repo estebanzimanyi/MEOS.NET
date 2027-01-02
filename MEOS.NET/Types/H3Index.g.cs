@@ -68,11 +68,14 @@ namespace MEOS.NET.Types
         public Geo? CellToBoundary()
             => MEOSFactory.WrapGeo(Meos.H3indexCellToBoundary(this.value));
 
+        public Set? CellToChildren(int resolution)
+            => MEOSFactory.WrapSet(Meos.H3CellToChildren(this.value, resolution));
+
         public Set? CellToCover(int resolution)
             => MEOSFactory.WrapSet(Meos.H3indexCellToCover(this.value, resolution));
 
-        public H3Index CellToParent(uint parent_resolution)
-            => new H3Index(Meos.H3indexCellToParent(this.value, parent_resolution));
+        public H3Index CellToParent(uint resolution)
+            => new H3Index(Meos.H3indexCellToParent(this.value, resolution));
 
         public Geo? CellToPoint()
             => MEOSFactory.WrapGeo(Meos.H3indexCellToPoint(this.value));
@@ -89,14 +92,41 @@ namespace MEOS.NET.Types
         public uint GetResolution()
             => Meos.H3indexGetResolution(this.value);
 
+        public Set? GridDisk(int k)
+            => MEOSFactory.WrapSet(Meos.H3GridDisk(this.value, k));
+
         public bool Gt(H3Index b)
             => Meos.H3indexGt(this.value, b.value);
+
+        public Set? H3CellToVertexes()
+            => MEOSFactory.WrapSet(Meos.H3CellToVertexes(this.value));
+
+        public Set? H3GetIcosahedronFaces()
+            => MEOSFactory.WrapSet(Meos.H3GetIcosahedronFaces(this.value));
+
+        public Set? H3GridPathCells(H3Index end)
+            => MEOSFactory.WrapSet(Meos.H3GridPathCells(this.value, end.value));
+
+        public Set? H3GridRing(int k)
+            => MEOSFactory.WrapSet(Meos.H3GridRing(this.value, k));
+
+        public Set? H3OriginToDirectedEdges()
+            => MEOSFactory.WrapSet(Meos.H3OriginToDirectedEdges(this.value));
 
         public uint Hash()
             => Meos.H3indexHash(this.value);
 
         public ulong HashExtended(ulong seed)
             => Meos.H3indexHashExtended(this.value, seed);
+
+        public bool IsValidCell()
+            => Meos.H3IsValidCell(this.value);
+
+        public bool IsValidDirectedEdge()
+            => Meos.H3IsValidDirectedEdge(this.value);
+
+        public bool IsValidVertex()
+            => Meos.H3IsValidVertex(this.value);
 
         public bool Le(H3Index b)
             => Meos.H3indexLe(this.value, b.value);
@@ -107,21 +137,11 @@ namespace MEOS.NET.Types
         public bool Ne(H3Index b)
             => Meos.H3indexNe(this.value, b.value);
 
-        public STBox? TimestamptzToStbox(DateTime t)
-            => MEOSFactory.WrapSTBox(Meos.H3indexTimestamptzToStbox(this.value, MEOSConvert.ToTimestampTz(t)));
-
         public Set? ToSet()
             => MEOSFactory.WrapSet(Meos.H3indexToSet(this.value));
 
         public STBox? ToStbox()
             => MEOSFactory.WrapSTBox(Meos.H3indexToStbox(this.value));
-
-        public STBox? TstzspanToStbox(Span s)
-        {
-            using var _held = MEOSHold.Of(s);
-
-            return MEOSFactory.WrapSTBox(Meos.H3indexTstzspanToStbox(this.value, s.Ptr));
-        }
 
         public static H3Index FromBinary(byte[] wkb)
         {

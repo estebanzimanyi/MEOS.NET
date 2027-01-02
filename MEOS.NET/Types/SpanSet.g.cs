@@ -12,7 +12,11 @@ namespace MEOS.NET.Types
     [System.CodeDom.Compiler.GeneratedCode("MEOS.NET.ObjectGen", "0.1.0")]
     public class SpanSet : Collection
     {
-        internal SpanSet(IntPtr ptr, MEOSHandle? owner = null) : base(ptr, owner) { }
+        /// <summary>The value at <paramref name="ptr"/>, owned by
+        /// <paramref name="owner"/>, or by a new owner releasing it with
+        /// <c>meos_free</c> where none is given.</summary>
+        internal SpanSet(IntPtr ptr, MEOSHandle? owner = null)
+            : base(ptr, owner ?? new MEOSHandle(ptr, static p => Meos.MeosFree(p))) { }
 
         /// <summary>The text MEOS writes this value as.</summary>
         public override string ToString()
@@ -160,6 +164,13 @@ namespace MEOS.NET.Types
             return Meos.SpansetHashExtended(this.Ptr, seed);
         }
 
+        public SpanSet? Intersection(Set set)
+        {
+            using var _held = MEOSHold.Of(this, set);
+
+            return MEOSFactory.WrapSpanSet(Meos.IntersectionSpansetSet(this.Ptr, set.Ptr));
+        }
+
         public SpanSet? Intersection(Span s)
         {
             using var _held = MEOSHold.Of(this, s);
@@ -235,6 +246,13 @@ namespace MEOS.NET.Types
             using var _held = MEOSHold.Of(this, query);
 
             return MEOSFactory.WrapSpanBlock(Meos.SpansetMergeQuerySpans(this.Ptr, query.Ptr));
+        }
+
+        public SpanSet? Minus(Set set)
+        {
+            using var _held = MEOSHold.Of(this, set);
+
+            return MEOSFactory.WrapSpanSet(Meos.MinusSpansetSet(this.Ptr, set.Ptr));
         }
 
         public SpanSet? Minus(Span s)
@@ -405,6 +423,13 @@ namespace MEOS.NET.Types
             using var _held = MEOSHold.Of(this);
 
             return MEOSFactory.WrapTBox(Meos.SpansetToTbox(this.Ptr));
+        }
+
+        public SpanSet? Union(Set set)
+        {
+            using var _held = MEOSHold.Of(this, set);
+
+            return MEOSFactory.WrapSpanSet(Meos.UnionSpansetSet(this.Ptr, set.Ptr));
         }
 
         public SpanSet? Union(Span s)

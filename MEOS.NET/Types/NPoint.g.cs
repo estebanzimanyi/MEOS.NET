@@ -12,20 +12,24 @@ namespace MEOS.NET.Types
     [System.CodeDom.Compiler.GeneratedCode("MEOS.NET.ObjectGen", "0.1.0")]
     public class NPoint : Value
     {
-        internal NPoint(IntPtr ptr, MEOSHandle? owner = null) : base(ptr, owner) { }
+        /// <summary>The value at <paramref name="ptr"/>, owned by
+        /// <paramref name="owner"/>, or by a new owner releasing it with
+        /// <c>meos_free</c> where none is given.</summary>
+        internal NPoint(IntPtr ptr, MEOSHandle? owner = null)
+            : base(ptr, owner ?? new MEOSHandle(ptr, static p => Meos.MeosFree(p))) { }
 
         /// <summary>The text MEOS writes this value as.</summary>
         public override string ToString()
             => this.AsText(15);
 
-        public int AlwaysEq(TNPoint temp)
+        public int AEqual(TNPoint temp)
         {
             using var _held = MEOSHold.Of(this, temp);
 
             return Meos.AlwaysEqNpointTnpoint(this.Ptr, temp.Ptr);
         }
 
-        public int AlwaysNe(TNPoint temp)
+        public int ANotEqual(TNPoint temp)
         {
             using var _held = MEOSHold.Of(this, temp);
 
@@ -148,25 +152,25 @@ namespace MEOS.NET.Types
             return MEOSFactory.WrapNPoint(Meos.NpointCopy(this.Ptr));
         }
 
-        public bool Eq(NPoint np2)
-        {
-            using var _held = MEOSHold.Of(this, np2);
-
-            return Meos.NpointEq(this.Ptr, np2.Ptr);
-        }
-
-        public int EverEq(TNPoint temp)
+        public int EEqual(TNPoint temp)
         {
             using var _held = MEOSHold.Of(this, temp);
 
             return Meos.EverEqNpointTnpoint(this.Ptr, temp.Ptr);
         }
 
-        public int EverNe(TNPoint temp)
+        public int ENotEqual(TNPoint temp)
         {
             using var _held = MEOSHold.Of(this, temp);
 
             return Meos.EverNeNpointTnpoint(this.Ptr, temp.Ptr);
+        }
+
+        public bool Eq(NPoint np2)
+        {
+            using var _held = MEOSHold.Of(this, np2);
+
+            return Meos.NpointEq(this.Ptr, np2.Ptr);
         }
 
         public bool Ge(NPoint np2)
@@ -267,13 +271,6 @@ namespace MEOS.NET.Types
             return Meos.SameRidNpointTnpoint(this.Ptr, temp.Ptr);
         }
 
-        public STBox? TimestamptzToStbox(DateTime t)
-        {
-            using var _held = MEOSHold.Of(this);
-
-            return MEOSFactory.WrapSTBox(Meos.NpointTimestamptzToStbox(this.Ptr, MEOSConvert.ToTimestampTz(t)));
-        }
-
         public Geo? ToGeog()
         {
             using var _held = MEOSHold.Of(this);
@@ -309,18 +306,53 @@ namespace MEOS.NET.Types
             return MEOSFactory.WrapSTBox(Meos.NpointToStbox(this.Ptr));
         }
 
-        public STBox? TstzspanToStbox(Span s)
-        {
-            using var _held = MEOSHold.Of(this, s);
-
-            return MEOSFactory.WrapSTBox(Meos.NpointTstzspanToStbox(this.Ptr, s.Ptr));
-        }
-
         public Set? Union(NPointSet s)
         {
             using var _held = MEOSHold.Of(this, s);
 
             return MEOSFactory.WrapSet(Meos.UnionNpointSet(this.Ptr, s.Ptr));
+        }
+
+        public static byte[] AsEWKTArray(NPoint[] nparr, int maxdd)
+        {
+            using var _held = MEOSHold.Of([.. nparr]);
+
+            IntPtr[] _nparrValues = new IntPtr[nparr.Length];
+            for (int i = 0; i < nparr.Length; i++)
+            {
+                _nparrValues[i] = nparr[i].Ptr;
+            }
+
+            GCHandle _nparr = GCHandle.Alloc(_nparrValues, GCHandleType.Pinned);
+            try
+            {
+                return Meos.NpointarrAsEwkt(_nparr.AddrOfPinnedObject(), nparr.Length, maxdd);
+            }
+            finally
+            {
+                _nparr.Free();
+            }
+        }
+
+        public static byte[] AsTextArray(NPoint[] nparr, int maxdd)
+        {
+            using var _held = MEOSHold.Of([.. nparr]);
+
+            IntPtr[] _nparrValues = new IntPtr[nparr.Length];
+            for (int i = 0; i < nparr.Length; i++)
+            {
+                _nparrValues[i] = nparr[i].Ptr;
+            }
+
+            GCHandle _nparr = GCHandle.Alloc(_nparrValues, GCHandleType.Pinned);
+            try
+            {
+                return Meos.NpointarrAsText(_nparr.AddrOfPinnedObject(), nparr.Length, maxdd);
+            }
+            finally
+            {
+                _nparr.Free();
+            }
         }
 
         public static NPoint? FromBinary(byte[] wkb)
@@ -342,11 +374,18 @@ namespace MEOS.NET.Types
         public static NPoint? FromEWKT(string str)
             => NPoint.FromText(str);
 
-        public static NPoint? FromGeompoint(Geo gs, double tolerance)
+        public static NPoint? FromGeompoint(Geo gs)
         {
             using var _held = MEOSHold.Of(gs);
 
-            return MEOSFactory.WrapNPoint(Meos.GeompointToNpoint(gs.Ptr, tolerance));
+            return MEOSFactory.WrapNPoint(Meos.GeompointToNpoint(gs.Ptr));
+        }
+
+        public static NPoint? FromGeompointTolerance(Geo gs, double tolerance)
+        {
+            using var _held = MEOSHold.Of(gs);
+
+            return MEOSFactory.WrapNPoint(Meos.GeompointToNpointTolerance(gs.Ptr, tolerance));
         }
 
         public static NPoint? FromHexEWKB(string hexwkb)

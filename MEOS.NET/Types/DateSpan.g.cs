@@ -12,7 +12,11 @@ namespace MEOS.NET.Types
     [System.CodeDom.Compiler.GeneratedCode("MEOS.NET.ObjectGen", "0.1.0")]
     public class DateSpan : Span
     {
-        internal DateSpan(IntPtr ptr, MEOSHandle? owner = null) : base(ptr, owner) { }
+        /// <summary>The value at <paramref name="ptr"/>, owned by
+        /// <paramref name="owner"/>, or by a new owner releasing it with
+        /// <c>meos_free</c> where none is given.</summary>
+        internal DateSpan(IntPtr ptr, MEOSHandle? owner = null)
+            : base(ptr, owner ?? new MEOSHandle(ptr, static p => Meos.MeosFree(p))) { }
 
         public bool Adjacent(DateOnly d)
         {
@@ -128,6 +132,13 @@ namespace MEOS.NET.Types
             return MEOSFactory.WrapSpan(Meos.IntersectionSpanDate(this.Ptr, MEOSConvert.ToDateADT(d)));
         }
 
+        public SpanSet? Intersection(DateSet set)
+        {
+            using var _held = MEOSHold.Of(this, set);
+
+            return MEOSFactory.WrapSpanSet(Meos.IntersectionSpanSet(this.Ptr, set.Ptr));
+        }
+
         public Span? Intersection(DateSpan s2)
         {
             using var _held = MEOSHold.Of(this, s2);
@@ -168,6 +179,13 @@ namespace MEOS.NET.Types
             using var _held = MEOSHold.Of(this);
 
             return MEOSFactory.WrapSpanSet(Meos.MinusSpanDate(this.Ptr, MEOSConvert.ToDateADT(d)));
+        }
+
+        public SpanSet? Minus(DateSet set)
+        {
+            using var _held = MEOSHold.Of(this, set);
+
+            return MEOSFactory.WrapSpanSet(Meos.MinusSpanSet(this.Ptr, set.Ptr));
         }
 
         public SpanSet? Minus(DateSpan s2)
@@ -289,6 +307,13 @@ namespace MEOS.NET.Types
             return MEOSFactory.WrapSpanSet(Meos.UnionSpanDate(this.Ptr, MEOSConvert.ToDateADT(d)));
         }
 
+        public SpanSet? Union(DateSet set)
+        {
+            using var _held = MEOSHold.Of(this, set);
+
+            return MEOSFactory.WrapSpanSet(Meos.UnionSpanSet(this.Ptr, set.Ptr));
+        }
+
         public SpanSet? Union(DateSpan s2)
         {
             using var _held = MEOSHold.Of(this, s2);
@@ -308,6 +333,13 @@ namespace MEOS.NET.Types
             using var _held = MEOSHold.Of(this);
 
             return MEOSConvert.ToDateOnly(Meos.DatespanUpper(this.Ptr));
+        }
+
+        public Set? Weekdays(int weekdays)
+        {
+            using var _held = MEOSHold.Of(this);
+
+            return MEOSFactory.WrapSet(Meos.DatespanWeekdays(this.Ptr, weekdays));
         }
 
         public static Span? FromDate(DateOnly d)

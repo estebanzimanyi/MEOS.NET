@@ -259,8 +259,11 @@ namespace MEOS.NET.Functions
         public static IntPtr NsegmentMake(long rid, double pos1, double pos2)
             => SafeExecution<IntPtr>(() => Native.NsegmentMake(rid, pos1, pos2));
 
-        public static IntPtr GeompointToNpoint(IntPtr gs, double tolerance)
-            => SafeExecution<IntPtr>(() => Native.GeompointToNpoint(gs, tolerance));
+        public static IntPtr GeompointToNpoint(IntPtr gs)
+            => SafeExecution<IntPtr>(() => Native.GeompointToNpoint(gs));
+
+        public static IntPtr GeompointToNpointTolerance(IntPtr gs, double tolerance)
+            => SafeExecution<IntPtr>(() => Native.GeompointToNpointTolerance(gs, tolerance));
 
         public static IntPtr GeomToNsegment(IntPtr gs)
             => SafeExecution<IntPtr>(() => Native.GeomToNsegment(gs));
@@ -370,6 +373,12 @@ namespace MEOS.NET.Functions
         public static bool NsegmentGt(IntPtr ns1, IntPtr ns2)
             => SafeExecution<bool>(() => Native.NsegmentGt(ns1, ns2));
 
+        public static uint NsegmentHash(IntPtr ns)
+            => SafeExecution<uint>(() => Native.NsegmentHash(ns));
+
+        public static ulong NsegmentHashExtended(IntPtr ns, ulong seed)
+            => SafeExecution<ulong>(() => Native.NsegmentHashExtended(ns, seed));
+
         public static bool NsegmentLe(IntPtr ns1, IntPtr ns2)
             => SafeExecution<bool>(() => Native.NsegmentLe(ns1, ns2));
 
@@ -444,6 +453,9 @@ namespace MEOS.NET.Functions
 
         public static IntPtr UnionSetNpoint(IntPtr s, IntPtr np)
             => SafeExecution<IntPtr>(() => Native.UnionSetNpoint(s, np));
+
+        public static double DistanceSetNpoint(IntPtr s, IntPtr np)
+            => SafeExecution<double>(() => Native.DistanceSetNpoint(s, np));
 
         public static double DistanceNpointsetNpointset(IntPtr s1, IntPtr s2)
             => SafeExecution<double>(() => Native.DistanceNpointsetNpointset(s1, s2));

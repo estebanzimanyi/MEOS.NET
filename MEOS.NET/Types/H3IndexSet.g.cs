@@ -12,17 +12,28 @@ namespace MEOS.NET.Types
     [System.CodeDom.Compiler.GeneratedCode("MEOS.NET.ObjectGen", "0.1.0")]
     public class H3IndexSet : SpatialSet
     {
-        internal H3IndexSet(IntPtr ptr, MEOSHandle? owner = null) : base(ptr, owner) { }
+        /// <summary>The value at <paramref name="ptr"/>, owned by
+        /// <paramref name="owner"/>, or by a new owner releasing it with
+        /// <c>meos_free</c> where none is given.</summary>
+        internal H3IndexSet(IntPtr ptr, MEOSHandle? owner = null)
+            : base(ptr, owner ?? new MEOSHandle(ptr, static p => Meos.MeosFree(p))) { }
 
         /// <summary>The text MEOS writes this value as.</summary>
         public override string ToString()
             => this.AsText(15);
 
-        public int AlwaysEq(TH3Index th3idx)
+        public int AEqual(TH3Index th3idx)
         {
             using var _held = MEOSHold.Of(this, th3idx);
 
             return Meos.AlwaysEqH3indexsetTh3index(this.Ptr, th3idx.Ptr);
+        }
+
+        public Set? CompactCells()
+        {
+            using var _held = MEOSHold.Of(this);
+
+            return MEOSFactory.WrapSet(Meos.H3CompactCells(this.Ptr));
         }
 
         public bool Contained(H3IndexSet s2)
@@ -53,18 +64,18 @@ namespace MEOS.NET.Types
             return MEOSFactory.WrapSet(Meos.H3indexsetCoverCells(this.Ptr, resolution));
         }
 
+        public int EEqual(TH3Index th3idx)
+        {
+            using var _held = MEOSHold.Of(this, th3idx);
+
+            return Meos.EverEqH3indexsetTh3index(this.Ptr, th3idx.Ptr);
+        }
+
         public H3Index EndValue()
         {
             using var _held = MEOSHold.Of(this);
 
             return new H3Index(Meos.H3indexsetEndValue(this.Ptr));
-        }
-
-        public int EverEq(TH3Index th3idx)
-        {
-            using var _held = MEOSHold.Of(this, th3idx);
-
-            return Meos.EverEqH3indexsetTh3index(this.Ptr, th3idx.Ptr);
         }
 
         public Set? GridDisk(int k)
@@ -114,6 +125,13 @@ namespace MEOS.NET.Types
             using var _held = MEOSHold.Of(this);
 
             return new H3Index(Meos.H3indexsetStartValue(this.Ptr));
+        }
+
+        public Set? UncompactCells(int resolution)
+        {
+            using var _held = MEOSHold.Of(this);
+
+            return MEOSFactory.WrapSet(Meos.H3UncompactCells(this.Ptr, resolution));
         }
 
         public Set? Union(H3Index cell)

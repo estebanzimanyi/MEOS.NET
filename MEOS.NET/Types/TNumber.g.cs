@@ -12,20 +12,24 @@ namespace MEOS.NET.Types
     [System.CodeDom.Compiler.GeneratedCode("MEOS.NET.ObjectGen", "0.1.0")]
     public class TNumber : Temporal
     {
-        internal TNumber(IntPtr ptr, MEOSHandle? owner = null) : base(ptr, owner) { }
+        /// <summary>The value at <paramref name="ptr"/>, owned by
+        /// <paramref name="owner"/>, or by a new owner releasing it with
+        /// <c>meos_free</c> where none is given.</summary>
+        internal TNumber(IntPtr ptr, MEOSHandle? owner = null)
+            : base(ptr, owner ?? new MEOSHandle(ptr, static p => Meos.MeosFree(p))) { }
+
+        public int AOverlaps(TBox bbox)
+        {
+            using var _held = MEOSHold.Of(this, bbox);
+
+            return Meos.AlwaysOverlapsTnumberTbox(this.Ptr, bbox.Ptr);
+        }
 
         public Temporal? Abs()
         {
             using var _held = MEOSHold.Of(this);
 
             return MEOSFactory.WrapTemporal(Meos.TnumberAbs(this.Ptr));
-        }
-
-        public Temporal? Add(TNumber tnumber2)
-        {
-            using var _held = MEOSHold.Of(this, tnumber2);
-
-            return MEOSFactory.WrapTemporal(Meos.AddTnumberTnumber(this.Ptr, tnumber2.Ptr));
         }
 
         public bool Adjacent(Span s)
@@ -68,13 +72,6 @@ namespace MEOS.NET.Types
             using var _held = MEOSHold.Of(this, temp2);
 
             return Meos.AfterTnumberTnumber(this.Ptr, temp2.Ptr);
-        }
-
-        public int AlwaysOverlaps(TBox bbox)
-        {
-            using var _held = MEOSHold.Of(this, bbox);
-
-            return Meos.AlwaysOverlapsTnumberTbox(this.Ptr, bbox.Ptr);
         }
 
         public Temporal? AngularDifference()
@@ -189,14 +186,7 @@ namespace MEOS.NET.Types
             return MEOSFactory.WrapTemporal(Meos.TnumberDeltaValue(this.Ptr));
         }
 
-        public Temporal? Div(TNumber tnumber2)
-        {
-            using var _held = MEOSHold.Of(this, tnumber2);
-
-            return MEOSFactory.WrapTemporal(Meos.DivTnumberTnumber(this.Ptr, tnumber2.Ptr));
-        }
-
-        public int EverOverlaps(TBox bbox)
+        public int EOverlaps(TBox bbox)
         {
             using var _held = MEOSHold.Of(this, bbox);
 
@@ -271,13 +261,6 @@ namespace MEOS.NET.Types
             using var _held = MEOSHold.Of(this, bbox);
 
             return MEOSFactory.WrapTemporal(Meos.TnumberMinusTbox(this.Ptr, bbox.Ptr));
-        }
-
-        public Temporal? Mul(TNumber tnumber2)
-        {
-            using var _held = MEOSHold.Of(this, tnumber2);
-
-            return MEOSFactory.WrapTemporal(Meos.MulTnumberTnumber(this.Ptr, tnumber2.Ptr));
         }
 
         public bool Overafter(TBox bbox)
@@ -441,11 +424,11 @@ namespace MEOS.NET.Types
             return MEOSFactory.WrapTBoxBlock(Meos.TnumberSplitNTboxes(this.Ptr, box_count));
         }
 
-        public Temporal? Sub(TNumber tnumber2)
+        public Temporal? TAdd(TNumber tnumber2)
         {
             using var _held = MEOSHold.Of(this, tnumber2);
 
-            return MEOSFactory.WrapTemporal(Meos.SubTnumberTnumber(this.Ptr, tnumber2.Ptr));
+            return MEOSFactory.WrapTemporal(Meos.AddTnumberTnumber(this.Ptr, tnumber2.Ptr));
         }
 
         public Temporal? TDistance(TNumber temp2)
@@ -453,6 +436,27 @@ namespace MEOS.NET.Types
             using var _held = MEOSHold.Of(this, temp2);
 
             return MEOSFactory.WrapTemporal(Meos.TdistanceTnumberTnumber(this.Ptr, temp2.Ptr));
+        }
+
+        public Temporal? TDiv(TNumber tnumber2)
+        {
+            using var _held = MEOSHold.Of(this, tnumber2);
+
+            return MEOSFactory.WrapTemporal(Meos.DivTnumberTnumber(this.Ptr, tnumber2.Ptr));
+        }
+
+        public Temporal? TMul(TNumber tnumber2)
+        {
+            using var _held = MEOSHold.Of(this, tnumber2);
+
+            return MEOSFactory.WrapTemporal(Meos.MulTnumberTnumber(this.Ptr, tnumber2.Ptr));
+        }
+
+        public Temporal? TSub(TNumber tnumber2)
+        {
+            using var _held = MEOSHold.Of(this, tnumber2);
+
+            return MEOSFactory.WrapTemporal(Meos.SubTnumberTnumber(this.Ptr, tnumber2.Ptr));
         }
 
         public TBox?[] Tboxes()

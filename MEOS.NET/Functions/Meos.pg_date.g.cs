@@ -12,8 +12,8 @@ namespace MEOS.NET.Functions
         public static int AddDateInt(int date, int days)
             => SafeExecution<int>(() => Native.AddDateInt(date, days));
 
-        public static int AddDateInterval(int date, IntPtr interv)
-            => SafeExecution<int>(() => Native.AddDateInterval(date, interv));
+        public static long AddDateInterval(int date, IntPtr interv)
+            => SafeExecution<long>(() => Native.AddDateInterval(date, interv));
 
         public static int CmpDateTimestamp(int date, long ts)
             => SafeExecution<int>(() => Native.CmpDateTimestamp(date, ts));
@@ -141,8 +141,8 @@ namespace MEOS.NET.Functions
         public static int MinusDateInt(int date, int days)
             => SafeExecution<int>(() => Native.MinusDateInt(date, days));
 
-        public static int MinusDateInterval(int date, IntPtr span)
-            => SafeExecution<int>(() => Native.MinusDateInterval(date, span));
+        public static long MinusDateInterval(int date, IntPtr span)
+            => SafeExecution<long>(() => Native.MinusDateInterval(date, span));
 
         public static bool NeDateDate(int date1, int date2)
             => SafeExecution<bool>(() => Native.NeDateDate(date1, date2));

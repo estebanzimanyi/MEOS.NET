@@ -201,12 +201,12 @@ namespace MEOS.NET.Functions
             finally { Marshal.FreeHGlobal(_cnt); }
         }
 
-        public static IntPtr[] TrgeometryTimeBoxes(IntPtr temp, IntPtr duration, long torigin, bool bitmatrix, bool border_inc)
+        public static IntPtr[] TrgeometryTimeBoxes(IntPtr temp, IntPtr duration, long torigin, bool bitmatrix, bool border_inc, IntPtr zone)
         {
             IntPtr _cnt = Marshal.AllocHGlobal(sizeof(int));
             try
             {
-                IntPtr _p = SafeExecution<IntPtr>(() => Native.TrgeometryTimeBoxes(temp, duration, torigin, bitmatrix, border_inc, _cnt));
+                IntPtr _p = SafeExecution<IntPtr>(() => Native.TrgeometryTimeBoxes(temp, duration, torigin, bitmatrix, border_inc, zone, _cnt));
                 int _n = Marshal.ReadInt32(_cnt);
                 IntPtr[] _out = new IntPtr[_n];
                 for (int _i = 0; _i < _n; _i++)
@@ -216,12 +216,12 @@ namespace MEOS.NET.Functions
             finally { Marshal.FreeHGlobal(_cnt); }
         }
 
-        public static IntPtr[] TrgeometrySpaceTimeBoxes(IntPtr temp, double xsize, double ysize, double zsize, IntPtr duration, IntPtr sorigin, long torigin, bool bitmatrix, bool border_inc)
+        public static IntPtr[] TrgeometrySpaceTimeBoxes(IntPtr temp, double xsize, double ysize, double zsize, IntPtr duration, IntPtr sorigin, long torigin, bool bitmatrix, bool border_inc, IntPtr zone)
         {
             IntPtr _cnt = Marshal.AllocHGlobal(sizeof(int));
             try
             {
-                IntPtr _p = SafeExecution<IntPtr>(() => Native.TrgeometrySpaceTimeBoxes(temp, xsize, ysize, zsize, duration, sorigin, torigin, bitmatrix, border_inc, _cnt));
+                IntPtr _p = SafeExecution<IntPtr>(() => Native.TrgeometrySpaceTimeBoxes(temp, xsize, ysize, zsize, duration, sorigin, torigin, bitmatrix, border_inc, zone, _cnt));
                 int _n = Marshal.ReadInt32(_cnt);
                 IntPtr[] _out = new IntPtr[_n];
                 for (int _i = 0; _i < _n; _i++)
@@ -423,6 +423,24 @@ namespace MEOS.NET.Functions
         public static IntPtr ShortestlineTrgeometryTrgeometry(IntPtr temp1, IntPtr temp2)
             => SafeExecution<IntPtr>(() => Native.ShortestlineTrgeometryTrgeometry(temp1, temp2));
 
+        public static IntPtr TcontainsGeoTrgeometry(IntPtr gs, IntPtr temp)
+            => SafeExecution<IntPtr>(() => Native.TcontainsGeoTrgeometry(gs, temp));
+
+        public static IntPtr TcontainsTrgeometryGeo(IntPtr temp, IntPtr gs)
+            => SafeExecution<IntPtr>(() => Native.TcontainsTrgeometryGeo(temp, gs));
+
+        public static IntPtr TcontainsTrgeometryTrgeometry(IntPtr temp1, IntPtr temp2)
+            => SafeExecution<IntPtr>(() => Native.TcontainsTrgeometryTrgeometry(temp1, temp2));
+
+        public static IntPtr TcoversGeoTrgeometry(IntPtr gs, IntPtr temp)
+            => SafeExecution<IntPtr>(() => Native.TcoversGeoTrgeometry(gs, temp));
+
+        public static IntPtr TcoversTrgeometryGeo(IntPtr temp, IntPtr gs)
+            => SafeExecution<IntPtr>(() => Native.TcoversTrgeometryGeo(temp, gs));
+
+        public static IntPtr TcoversTrgeometryTrgeometry(IntPtr temp1, IntPtr temp2)
+            => SafeExecution<IntPtr>(() => Native.TcoversTrgeometryTrgeometry(temp1, temp2));
+
         public static IntPtr TdisjointGeoTrgeometry(IntPtr gs, IntPtr temp)
             => SafeExecution<IntPtr>(() => Native.TdisjointGeoTrgeometry(gs, temp));
 
@@ -440,6 +458,15 @@ namespace MEOS.NET.Functions
 
         public static IntPtr TintersectsTrgeometryTrgeometry(IntPtr temp1, IntPtr temp2)
             => SafeExecution<IntPtr>(() => Native.TintersectsTrgeometryTrgeometry(temp1, temp2));
+
+        public static IntPtr TtouchesGeoTrgeometry(IntPtr gs, IntPtr temp)
+            => SafeExecution<IntPtr>(() => Native.TtouchesGeoTrgeometry(gs, temp));
+
+        public static IntPtr TtouchesTrgeometryGeo(IntPtr temp, IntPtr gs)
+            => SafeExecution<IntPtr>(() => Native.TtouchesTrgeometryGeo(temp, gs));
+
+        public static IntPtr TtouchesTrgeometryTrgeometry(IntPtr temp1, IntPtr temp2)
+            => SafeExecution<IntPtr>(() => Native.TtouchesTrgeometryTrgeometry(temp1, temp2));
 
         public static IntPtr TdwithinGeoTrgeometry(IntPtr gs, IntPtr temp, double dist)
             => SafeExecution<IntPtr>(() => Native.TdwithinGeoTrgeometry(gs, temp, dist));
@@ -516,6 +543,18 @@ namespace MEOS.NET.Functions
         public static int AcontainsGeoTrgeometry(IntPtr gs, IntPtr temp)
             => SafeExecution<int>(() => Native.AcontainsGeoTrgeometry(gs, temp));
 
+        public static int EcontainsTrgeometryGeo(IntPtr temp, IntPtr gs)
+            => SafeExecution<int>(() => Native.EcontainsTrgeometryGeo(temp, gs));
+
+        public static int AcontainsTrgeometryGeo(IntPtr temp, IntPtr gs)
+            => SafeExecution<int>(() => Native.AcontainsTrgeometryGeo(temp, gs));
+
+        public static int EcontainsTrgeometryTrgeometry(IntPtr temp1, IntPtr temp2)
+            => SafeExecution<int>(() => Native.EcontainsTrgeometryTrgeometry(temp1, temp2));
+
+        public static int AcontainsTrgeometryTrgeometry(IntPtr temp1, IntPtr temp2)
+            => SafeExecution<int>(() => Native.AcontainsTrgeometryTrgeometry(temp1, temp2));
+
         public static int EcoversGeoTrgeometry(IntPtr gs, IntPtr temp)
             => SafeExecution<int>(() => Native.EcoversGeoTrgeometry(gs, temp));
 
@@ -527,6 +566,12 @@ namespace MEOS.NET.Functions
 
         public static int AcoversTrgeometryGeo(IntPtr temp, IntPtr gs)
             => SafeExecution<int>(() => Native.AcoversTrgeometryGeo(temp, gs));
+
+        public static int EcoversTrgeometryTrgeometry(IntPtr temp1, IntPtr temp2)
+            => SafeExecution<int>(() => Native.EcoversTrgeometryTrgeometry(temp1, temp2));
+
+        public static int AcoversTrgeometryTrgeometry(IntPtr temp1, IntPtr temp2)
+            => SafeExecution<int>(() => Native.AcoversTrgeometryTrgeometry(temp1, temp2));
 
         public static int EdisjointTrgeometryGeo(IntPtr temp, IntPtr gs)
             => SafeExecution<int>(() => Native.EdisjointTrgeometryGeo(temp, gs));
@@ -545,6 +590,12 @@ namespace MEOS.NET.Functions
 
         public static int AtouchesTrgeometryGeo(IntPtr temp, IntPtr gs)
             => SafeExecution<int>(() => Native.AtouchesTrgeometryGeo(temp, gs));
+
+        public static int EtouchesTrgeometryTrgeometry(IntPtr temp1, IntPtr temp2)
+            => SafeExecution<int>(() => Native.EtouchesTrgeometryTrgeometry(temp1, temp2));
+
+        public static int AtouchesTrgeometryTrgeometry(IntPtr temp1, IntPtr temp2)
+            => SafeExecution<int>(() => Native.AtouchesTrgeometryTrgeometry(temp1, temp2));
 
         public static int EdwithinTrgeometryGeo(IntPtr temp, IntPtr gs, double dist)
             => SafeExecution<int>(() => Native.EdwithinTrgeometryGeo(temp, gs, dist));
